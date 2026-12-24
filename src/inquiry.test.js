@@ -40,13 +40,31 @@ afterEach(() => {
 test.each(["index", "schedule-session", "thank-you"])("%s fires one initial PageView and no Lead", page => {
   const doc = new DOMParser().parseFromString(html(page), "text/html");
   // Only inline scripts, with fbq already mocked so the Pixel loader exits.
-  doc.querySelectorAll("script:not([src])").forEach(script => {
+  doc.querySelectorAll("script:not([src]):not([type='application/ld+json'])").forEach(script => {
     new Function(script.textContent)();
   });
   window.dispatchEvent(new Event("DOMContentLoaded"));
   if (page !== "thank-you") expect(doc.querySelector('script[src="/inquiry.js"]')).toBeTruthy();
   if (page === "index") act(() => root.render(<StrictMode><App /></StrictMode>));
   expect(window.fbq.mock.calls.filter(([type]) => type === "track")).toEqual([["track", "PageView"]]);
+});
+
+test("section links do not duplicate PageViews and questionnaire transitions count once", () => {
+  const scroll = jest.spyOn(window, "scrollTo").mockImplementation(() => {});
+  act(() => root.render(<App />));
+  function visit(hash) {
+    const oldURL = window.location.href;
+    window.history.replaceState(null, "", "/" + hash);
+    act(() => window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL })));
+  }
+  visit("#request");
+  visit("#subjects");
+  expect(window.fbq).not.toHaveBeenCalled();
+  visit("#student");
+  visit("#parent");
+  visit("");
+  scroll.mockRestore();
+  expect(window.fbq.mock.calls).toEqual(Array(3).fill(["track", "PageView"]));
 });
 
 function clickStep(index = 0) {
