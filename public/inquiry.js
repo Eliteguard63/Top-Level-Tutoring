@@ -55,6 +55,20 @@
     const schedule = template.content.querySelector("form[data-schedule]");
     const level = schedule.elements.namedItem("level");
     const confirmation = schedule.elements.namedItem("guardianConfirmed");
+    if (new URLSearchParams(location.search).get("subject") === "math") {
+      const subject = schedule.elements.namedItem("subject");
+      subject.value = "Mathematics";
+      subject.disabled = false;
+      subject.closest("label").hidden = false;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem("math-level"));
+        sessionStorage.removeItem("math-level");
+        if (saved && Math.abs(Date.now() - saved.time) < 60000) {
+          const option = [...level.options].find(item => item.dataset.level === saved.choice);
+          if (option) level.value = option.value;
+        }
+      } catch { /* Ask for the level normally when storage is unavailable. */ }
+    }
     let previousGuardian;
     function updateContact() {
       const guardian = level.selectedOptions[0]?.hasAttribute("data-guardian") || false;

@@ -113,6 +113,7 @@ export function SubjectExplorer() {
     <div id="subject-panel" ref={panel} role="region" aria-label={topic[0]}>
       <div className="lab-intro" aria-live="polite">
         <h3>{topic[1]}</h3><p>{topic[2]}</p>
+        {topic[0] === "Math" && <a href="/math-tutoring">Explore Math Tutoring →</a>}
       </div>
       {ready ? <Suspense fallback={placeholder}><Lab subject={topic[0]} /></Suspense> : placeholder}
     </div>
@@ -151,8 +152,9 @@ export function Footer() {
   return <footer className="frame">
     <span>© {new Date().getFullYear()} {business.name}</span>
     <div className="links">
-      <a href="tel:+15306832309">530-683-2309</a>
-      <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>
+      <a href="/math-tutoring">Math tutoring</a>
+      <a href={`tel:${business.phone}`}>530-683-2309</a>
+      <a href={`mailto:${business.email}`}>{business.email}</a>
     </div>
     <div className="links">
       <a href="/privacy-policy.html">Privacy policy</a>

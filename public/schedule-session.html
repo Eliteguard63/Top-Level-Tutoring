@@ -70,10 +70,10 @@
             <span>Educational level</span>
             <select id="level" name="level" required>
               <option value="">Select a level</option>
-              <option data-guardian>Elementary School (K–5)</option>
-              <option data-guardian>Middle School (6–8)</option>
-              <option>High School (9–12)</option>
-              <option>College / University</option>
+              <option data-level="elementary" data-guardian>Elementary School (K–5)</option>
+              <option data-level="middle" data-guardian>Middle School (6–8)</option>
+              <option data-level="high">High School (9–12)</option>
+              <option data-level="college">College / University</option>
             </select>
           </label>
           <label hidden data-guardian-confirmation>
@@ -104,6 +104,10 @@
             </select>
           </label>
 
+          <label for="subject" hidden>
+            <span>Subject</span>
+            <input id="subject" name="subject" type="text" disabled>
+          </label>
           <label for="message">
             <span>What would you like help with?</span>
             <textarea id="message" name="message" rows="5" required></textarea>

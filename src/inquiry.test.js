@@ -158,6 +158,45 @@ test.each([
   expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
 });
 
+test("homepage links to math in the selected subject and footer", async () => {
+  act(() => root.render(<App />));
+  const link = '.lab-intro a[href="/math-tutoring"]';
+  expect(find(link).textContent).toBe("Explore Math Tutoring →");
+  expect(find('footer a[href="/math-tutoring"]')).toBeTruthy();
+  await act(async () => { find(".tabs button:nth-child(2)").click(); });
+  expect(find(link)).toBeNull();
+  expect(find('footer a[href="/math-tutoring"]')).toBeTruthy();
+});
+
+test.each(["elementary", "middle", "high", "college", null])("math handoff for %s is editable and guarded", async choice => {
+  window.history.replaceState(null, "", "/schedule-session.html?subject=math");
+  if (choice) sessionStorage.setItem("math-level", JSON.stringify({ choice, time: Date.now() }));
+  const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
+  document.body.append(doc.querySelector("#schedule-contact"), doc.querySelector("#schedule-template"));
+  jest.isolateModules(() => require("../public/inquiry"));
+  window.history.replaceState(null, "", "/");
+  const form = find("form");
+  const select = find("#level");
+  expect(sessionStorage.getItem("math-level")).toBeNull();
+  expect(find("#subject").value).toBe("Mathematics");
+  expect(select.selectedOptions[0].dataset.level || null).toBe(choice);
+  expect(find("[name=guardianConfirmed]").required).toBe(["elementary", "middle"].includes(choice));
+  selectOption(select, levels[0].label);
+  fillContact(form);
+  find("#subject").value = "Algebra";
+  selectOption(find("#tutoringFormat"), "Online");
+  expect(form.checkValidity()).toBe(false);
+  find("[name=guardianConfirmed]").click();
+  window.fetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+  await act(async () => { form.querySelector("button").click(); });
+  const payload = window.fetch.mock.calls[0][1].body;
+  expect(payload.get("subject")).toBe("Algebra");
+  expect(payload.get("level")).toBe(levels[0].label);
+  expect(payload.get("contactRole")).toBe("Parent or guardian");
+  expect(payload.get("tutoringFormat")).toBe("Online");
+  expect(window.fbq).toHaveBeenCalledTimes(1);
+});
+
 test("without JavaScript the scheduler offers adult contact and no active submission path", () => {
   const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
   expect(doc.querySelector("form, [formaction], button[type=submit]")).toBeNull();

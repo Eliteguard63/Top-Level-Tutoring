@@ -71,6 +71,11 @@ button:disabled { opacity:.6; cursor:default }
 .lab-intro { padding:14px 3%; background:#0e2b4b }
 .site .lab-intro :is(h3,p) { display:inline; font-size:clamp(15px,1vw,18px); line-height:1.5; letter-spacing:normal; margin:0 }
 .site .lab-intro h3 { margin-right:.7em }
+.lab-intro a { display:inline-block; margin-left:.7em; color:var(--mint); font-size:15px; font-weight:bold; padding:3px 0 }
+.lab-intro a:hover { text-decoration:underline }
+@media(max-width:800px) {
+  .lab-intro a { display:table; margin:6px 0 0 }
+}
 .lab-loading { min-height:650px; padding:24px 3% }
 @media (max-width:860px) {
   .lab-loading { min-height:990px }
