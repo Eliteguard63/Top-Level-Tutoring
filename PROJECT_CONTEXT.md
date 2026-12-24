@@ -24,4 +24,10 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Design mobile-first, support reduced motion and prioritize accessibility, performance and conversion.
 - Simplify onboarding and keep Request a Session easy to find. Preserve Google Reviews and keep the readiness quiz optional.
 
+## Phase 4B search and inquiry direction
+
+- Keep React and CRA. Serve useful HTML immediately with absolute production canonicals under `https://www.topleveltutoring.com`. The static homepage summary is replaced when React mounts. Keep it, the scheduler and the JSON-LD consistent with `src/business.js`. Keep the Pixel initialization outside the React root.
+- Future subject and service-area destinations use clean paths such as `/math-tutoring` and `/folsom-tutoring`. These are reserved examples only. Prefer a shared build-time HTML template and published-page inventory with distinct content, links, metadata and sitemap entries. Add exact path mappings only for real documents. Preserve existing `.html` destinations, hashes, API routes and true 404s. No browser automation in the production build.
+- Keep K–8 adult confirmation on all four forms. When the scheduler cannot initialize validation, show direct adult contact instructions without a submittable form. Browser checks alone cannot enforce provider acceptance.
+
 See [PROGRESS.md](PROGRESS.md) for implementation status.
