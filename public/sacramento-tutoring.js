@@ -79,8 +79,9 @@
       tab.setAttribute("aria-pressed", tab === active);
       byId(tab.getAttribute("aria-controls")).hidden = tab !== active;
     }
-    byId("math-link").hidden = active !== tabs[0];
-    byId("chemistry-link").hidden = active.getAttribute("aria-controls") !== "chemistry";
+    for (const link of document.querySelectorAll(".subject-link")) {
+      link.hidden = link.id !== active.getAttribute("aria-controls") + "-link";
+    }
   }
   for (const tab of tabs) {
     tab.addEventListener("click", () => {

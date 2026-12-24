@@ -114,6 +114,7 @@ export function SubjectExplorer() {
       <div className="lab-intro" aria-live="polite">
         <h3>{topic[1]}</h3><p>{topic[2]}</p>
         {topic[0] === "Math" && <a href="/math-tutoring">Explore Math Tutoring →</a>}
+        {topic[0] === "Biology" && <a href="/biology-tutoring">Explore Biology Tutoring →</a>}
         {topic[0] === "Chemistry" && <a href="/chemistry-tutoring">Explore Chemistry Tutoring →</a>}
       </div>
       {ready ? <Suspense fallback={placeholder}><Lab subject={topic[0]} /></Suspense> : placeholder}
@@ -154,6 +155,7 @@ export function Footer() {
     <span>© {new Date().getFullYear()} {business.name}</span>
     <div className="links">
       <a href="/math-tutoring">Math tutoring</a>
+      <a href="/biology-tutoring">Biology Tutoring</a>
       <a href="/chemistry-tutoring">Chemistry Tutoring</a>
       <a href="/sacramento-tutoring">Service areas</a>
       <a href={`tel:${business.phone}`}>530-683-2309</a>

@@ -158,7 +158,7 @@ test.each([
   expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
 });
 
-test("homepage links to math and chemistry in their selected subjects and footer", async () => {
+test("homepage links to the published subjects in their selected panels and footer", async () => {
   act(() => root.render(<App />));
   const link = '.lab-intro a[href="/math-tutoring"]';
   expect(find(link).textContent).toBe("Explore Math Tutoring →");
@@ -166,6 +166,8 @@ test("homepage links to math and chemistry in their selected subjects and footer
   expect(find('#request a[href="/sacramento-tutoring"]').textContent).toContain("Explore our service areas");
   expect(find('footer a[href="/sacramento-tutoring"]')).toBeTruthy();
   await act(async () => { find(".tabs button:nth-child(2)").click(); });
+  expect(find('.lab-intro a[href="/biology-tutoring"]').textContent).toBe("Explore Biology Tutoring →");
+  expect(find('footer a[href="/biology-tutoring"]')).toBeTruthy();
   expect(find(link)).toBeNull();
   expect(find('footer a[href="/math-tutoring"]')).toBeTruthy();
   await act(async () => { find(".tabs button:nth-child(3)").click(); });
@@ -173,7 +175,7 @@ test("homepage links to math and chemistry in their selected subjects and footer
   expect(find('footer a[href="/chemistry-tutoring"]')).toBeTruthy();
 });
 
-test.each(["math", "chemistry"].flatMap(subject =>
+test.each(["math", "chemistry", "biology"].flatMap(subject =>
   ["elementary", "middle", "high", "college", null].map(choice => [subject, choice])
 ))("%s handoff for %s is editable and guarded", async (subject, choice) => {
   window.history.replaceState(null, "", "/schedule-session.html?subject=" + subject);
@@ -185,7 +187,7 @@ test.each(["math", "chemistry"].flatMap(subject =>
   const form = find("form");
   const select = find("#level");
   expect(sessionStorage.getItem(subject + "-level")).toBeNull();
-  expect(find("#subject").value).toBe(subject === "math" ? "Mathematics" : "Chemistry");
+  expect(find("#subject").value).toBe({ math: "Mathematics", chemistry: "Chemistry", biology: "Biology" }[subject]);
   expect(select.selectedOptions[0].dataset.level || null).toBe(choice);
   expect(find("[name=guardianConfirmed]").required).toBe(["elementary", "middle"].includes(choice));
   selectOption(select, levels[0].label);
