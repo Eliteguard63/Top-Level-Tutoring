@@ -9,7 +9,8 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Every session costs **$50 per hour**, including the first. No introductory discounts or free tutoring.
 - Give both formats equal prominence and the same price. In-person tutoring serves the local community. Online tutoring uses Zoom and interactive whiteboards.
 - Collect and submit the customer's preference for In-person, Online or Either / No preference.
-- Serve Elementary (K–5), Middle School (6–8), High School (9–12) and College.
+- Serve Elementary School (K–5), Middle School (6–8), High School (9–12) and College / University. Tailor subject suggestions and questions to each level. Use parent or guardian contact information for K–8.
+- Identify Arie as Founder and Lead Tutor. Do not imply additional instructors are currently available.
 
 ## Approved design direction
 
