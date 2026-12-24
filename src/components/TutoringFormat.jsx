@@ -1,4 +1,4 @@
-export const RATE = "$50 per hour";
+import { business, RATE } from "../business";
 
 export default function TutoringFormat({ value, onChange }) {
   return (
@@ -10,9 +10,7 @@ export default function TutoringFormat({ value, onChange }) {
         onChange={onChange}
         className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-4 py-3"
       >
-        <option>Either / No preference</option>
-        <option>In-person</option>
-        <option>Online</option>
+        {business.formats.map(format => <option key={format}>{format}</option>)}
       </select>
     </label>
   );

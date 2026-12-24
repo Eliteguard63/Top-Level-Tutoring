@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import ParentFlow from "./components/ParentFlow";
 import StudentFlow from "./components/StudentFlow";
-import { RATE } from "./components/TutoringFormat";
+import { business, levels, RATE } from "./business";
 
 jest.mock("./components/GoogleReviews", () => () => null);
 jest.mock("framer-motion", () => ({
@@ -49,7 +49,24 @@ function clickStep(index = 0) {
   act(() => document.querySelectorAll("button")[index].click());
 }
 
-function openForm(path) {
+function selectOption(input, value) {
+  act(() => {
+    input.value = value;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
+function fillContact(form) {
+  act(() => {
+    for (const input of form.querySelectorAll("input[required]:not([type=checkbox]), textarea[required]")) {
+      const value = input.type === "email" ? "test@example.com" : "1234567890";
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value").set.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+}
+
+function openForm(path, index = path === "student" ? 2 : 3, goal = path === "student" ? 1 : 2) {
   if (path === "schedule") {
     const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
     expect(doc.body.textContent).toContain(RATE);
@@ -60,8 +77,8 @@ function openForm(path) {
   } else {
     act(() => root.render(path === "student" ? <StudentFlow /> : <ParentFlow />));
     clickStep();
-    clickStep(path === "student" ? 0 : 1);
-    clickStep(path === "student" ? 1 : 2);
+    clickStep(index);
+    clickStep(goal);
     const previous = find("h1").textContent;
     clickStep();
     clickStep(1);
@@ -69,7 +86,11 @@ function openForm(path) {
     clickStep();
     clickStep();
   }
-  return find("form");
+  const form = find("form");
+  if (path === "schedule" || path === "contact") {
+    selectOption(form.elements.namedItem("level"), levels[index].label);
+  }
+  return form;
 }
 
 test.each([
@@ -80,15 +101,8 @@ test.each([
   const selector = form.elements.namedItem("tutoringFormat");
   const button = form.querySelector('[type="submit"]');
   const submit = () => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-  act(() => {
-    for (const input of form.querySelectorAll("[required]")) {
-      const value = input.type === "email" ? "test@example.com" : "1234567890";
-      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value").set.call(input, value);
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-    selector.value = format;
-    selector.dispatchEvent(new Event("change", { bubbles: true }));
-  });
+  fillContact(form);
+  selectOption(selector, format);
   expect(form.checkValidity()).toBe(true);
   window.fetch.mockRejectedValueOnce(new Error("offline"))
     .mockResolvedValueOnce({ ok: false, status: 500 })
@@ -114,6 +128,58 @@ test.each([
   submit();
   expect(window.fetch).toHaveBeenCalledTimes(4);
   expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
+});
+
+const cases = ["student", "parent", "schedule", "contact"].flatMap(path =>
+  levels.flatMap(({ label }, index) =>
+    business.formats.map((format, goal) => [path, label, format, index, goal])
+  )
+);
+
+test.each(cases)("%s submits %s / %s", async (path, label, format, index, goal) => {
+  const form = openForm(path, index, goal);
+  if (path === "student" || path === "parent") {
+    expect(find('[role="progressbar"]').getAttribute("aria-valuenow")).toBe("100");
+  }
+  fillContact(form);
+  selectOption(form.elements.namedItem("tutoringFormat"), format);
+  if (index < 2) {
+    expect(form.checkValidity()).toBe(false);
+    const confirm = form.elements.namedItem("guardianConfirmed");
+    expect(confirm.required).toBe(true);
+    act(() => form.querySelector('[type="submit"]').click());
+    expect(window.fetch).not.toHaveBeenCalled();
+    act(() => confirm.click());
+  }
+  expect(form.checkValidity()).toBe(true);
+  window.fetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+  await act(async () => { form.querySelector('[type="submit"]').click(); });
+  expect(window.fetch).toHaveBeenCalledTimes(1);
+  const data = window.fetch.mock.calls[0][1].body;
+  expect(data.get("level")).toBe(label);
+  expect(data.get("tutoringFormat")).toBe(format);
+  expect(data.get("email")).toBe("test@example.com");
+  if (index < 2 || path === "parent") expect(data.get("contactRole")).toBe("Parent or guardian");
+  if (path === "student" || path === "parent") expect(data.get("role")).toBe(path);
+  expect(window.fbq).toHaveBeenCalledTimes(1);
+});
+
+test.each(["student", "parent"])("%s can backtrack to change level and switch goals", path => {
+  const form = openForm(path, 3, 0);
+  fillContact(form);
+  for (const progress of [80, 60, 40, 20]) {
+    const back = Array.from(document.querySelectorAll("button")).find(b => b.textContent.trim().endsWith("Back"));
+    act(() => back.click());
+    expect(find('[role="progressbar"]').getAttribute("aria-valuenow")).toBe(String(progress));
+  }
+  clickStep(0);
+  clickStep(2);
+  expect(find("h1").textContent).toBe(levels[0].study);
+  clickStep();
+  clickStep();
+  expect(find("form").checkValidity()).toBe(false);
+  expect(find('[name="guardianConfirmed"]').required).toBe(true);
+  if (path === "student") expect(find('[type="email"]').value).toBe("");
 });
 
 test("quiz reaches 100% on its last answer", () => {

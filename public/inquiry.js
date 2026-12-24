@@ -3,9 +3,10 @@
   async function submitInquiry(event, payload) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (form.getAttribute("aria-busy") === "true") return;
+    if (form.getAttribute("aria-busy") === "true" || !form.reportValidity()) return;
 
     const data = payload || new FormData(form);
+    if (data.has("guardianConfirmed")) data.set("contactRole", "Parent or guardian");
     const submit = form.querySelector('button[type="submit"]');
     const error = form.querySelector('[role="alert"]');
     const label = submit.textContent;
@@ -49,5 +50,28 @@
   }
 
   window.submitInquiry = submitInquiry;
-  document.querySelector("form[data-schedule]")?.addEventListener("submit", submitInquiry);
+  const schedule = document.querySelector("form[data-schedule]");
+  if (schedule) {
+    const level = schedule.elements.namedItem("level");
+    const confirmation = schedule.elements.namedItem("guardianConfirmed");
+    let previousGuardian;
+    function updateContact() {
+      const guardian = level.selectedOptions[0]?.hasAttribute("data-guardian") || false;
+      if (guardian === previousGuardian) return;
+      previousGuardian = guardian;
+      confirmation.closest("label").hidden = !guardian;
+      confirmation.required = guardian;
+      confirmation.disabled = !guardian;
+      confirmation.checked = false;
+      for (const [field, label] of [["name", "Name"], ["email", "Email"], ["phone", "Phone Number"]]) {
+        const input = schedule.elements.namedItem(field);
+        if (guardian) input.value = "";
+        schedule.querySelector('label[for="' + field + '"] span').textContent =
+          (guardian ? "Parent or guardian " : "Your ") + label;
+      }
+    }
+    level.addEventListener("change", updateContact);
+    updateContact();
+    schedule.addEventListener("submit", submitInquiry);
+  }
 })();

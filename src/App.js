@@ -1,4 +1,5 @@
-import TutoringFormat, { RATE } from "./components/TutoringFormat";
+import { business, levels, localArea, RATE } from "./business";
+import TutoringFormat from "./components/TutoringFormat";
 import StudentFlow from "./components/StudentFlow";
 import GoogleReviews from "./components/GoogleReviews";
 import ParentFlow from "./components/ParentFlow";
@@ -527,6 +528,8 @@ const [showParentFlow, setShowParentFlow] = useState(false);
 const [navOpen, setNavOpen] = useState(false);
 const [showQuiz, setShowQuiz] = useState(false);
 const quizRef = useRef(null);
+const [contactLevel, setContactLevel] = useState("General inquiry");
+const guardian = levels.some(item => item.label === contactLevel && item.guardian);
 
 // when showQuiz flips true, scroll to the quiz section after it mounts
 useEffect(() => {
@@ -575,7 +578,7 @@ function BrandFlip({ className = "" }) {
   return (
     <a
       href="/"
-      aria-label="Top Level Tutoring — home"
+      aria-label={business.name + " — home"}
       className={`relative inline-block ${className}`}
       onMouseEnter={() => setFlipped(true)}
       onMouseLeave={() => setFlipped(false)}
@@ -601,7 +604,7 @@ function BrandFlip({ className = "" }) {
           </span>
         </span>
         {/* Spacer to reserve width */}
-        <span className="invisible">Top Level Tutoring</span>
+        <span className="invisible">{business.name}</span>
       </motion.span>
     </a>
   );
@@ -860,7 +863,7 @@ function NavLinkFancy({ href, children }) {
             Tutoring That Works For You
           </h2>
           <p className="mb-4 text-[clamp(14px,3.8vw,20px)] md:text-[20px] leading-relaxed md:leading-relaxed">
-            Meet in person in the Folsom community or online via Zoom with interactive whiteboards. Get one-on-one help with coursework, test prep and study skills.
+            Meet in person in {localArea}, or online via Zoom with interactive whiteboards. Get one-on-one help with coursework, test prep and study skills.
           </p>
 
           {/* CTA row */}
@@ -1039,15 +1042,7 @@ function NavLinkFancy({ href, children }) {
     <div className="order-2 lg:order-1 w-full min-w-0">
       <h3 className="text-2xl font-bold text-cyan-300 mb-4 tracking-tight">Subject Areas</h3>
       <ul className="space-y-3 text-cyan-100/90">
-        {[
-          "Algebra I & II, Advanced Algebra II",
-          "Pre-Calculus, AP Calc (AB/BC), Calc I/II",
-          "Geometry & Trigonometry",
-          "General Chemistry 1/2 and AP Chem",
-          "Biology and AP Bio",
-          "General Physics & AP Physics (1/2 & C)",
-          "Physical Earth Science and Geology",
-        ].map((item, i) => (
+        {levels.flatMap(level => level.subjects).map((item, i) => (
           <li key={i} className="flex gap-3 items-start">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" />
             <span className="leading-relaxed">{item}</span>
@@ -1077,7 +1072,7 @@ function NavLinkFancy({ href, children }) {
         <iframe
           className="absolute inset-0 w-full h-full"
           src="https://www.youtube-nocookie.com/embed/BJMI5NYQ3yg"
-          title="Top Level Tutoring - A Personalized Approach"
+          title={business.name + " - A Personalized Approach"}
           frameBorder="0"
           // Give explicit fullscreen permission (some browsers require both)
           allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -1090,7 +1085,7 @@ function NavLinkFancy({ href, children }) {
   </motion.div>
 
   <div className="mt-4 text-center text-sm text-cyan-100/80">
-    Choose in-person tutoring in the Folsom community or online tutoring via Zoom with interactive whiteboards.
+    Choose in-person tutoring in {localArea}, or online tutoring via Zoom with interactive whiteboards.
   </div>
     </div>
 
@@ -1123,7 +1118,7 @@ function NavLinkFancy({ href, children }) {
       <div>
         <p className="font-semibold text-emerald-200">Step 3</p>
         <p className="leading-relaxed">
-          Turn these scenarios into potential test questions—and even have the student teach them back to me.
+          Turn these scenarios into potential test questions—and even have the student teach them in their own words.
         </p>
       </div>
     </li>
@@ -1271,13 +1266,14 @@ function NavLinkFancy({ href, children }) {
 >
   <div className="max-w-4xl mx-auto text-center">
     <h2 className="text-3xl font-bold text-cyan-300 mb-4">
-      About Top Level Tutoring
+      About {business.name}
     </h2>
     <p className="text-lg text-slate-100 leading-relaxed">
-      Founded by a local, Folsom-based molecular bio major, this service is
-      dedicated to providing compassionate, effective support for learners at
-      all levels. My personal mission is rooted in mentorship, accessibility,
-      and educational success.
+      {business.founder} is the {business.founderRole} of {business.name}.
+      Based in Folsom, Arie brings a background in molecular biology to one-on-one tutoring
+      for students from elementary school through college. Arie helps students break down
+      difficult problems and build the confidence to solve the next one independently.
+      Sessions are available in person in {localArea}, and online via Zoom with interactive whiteboards.
     </p>
   </div>
 </section>
@@ -1303,7 +1299,7 @@ function NavLinkFancy({ href, children }) {
       {/* Left rail (lg+) */}
       <aside className="hidden lg:flex min-w-0 flex-col gap-4 text-white/90">
         <div className="rounded-xl border border-white/15 bg-white/5 backdrop-blur p-4">
-          <p className="text-base font-semibold">Reach me</p>
+          <p className="text-base font-semibold">Reach Arie</p>
           <p className="text-base mt-1 whitespace-normal xl:whitespace-nowrap">📞 530-683-2309</p>
           <p className="text-base flex items-center gap-2 whitespace-normal xl:whitespace-nowrap">
             <span className="shrink-0">✉️</span>
@@ -1320,9 +1316,9 @@ function NavLinkFancy({ href, children }) {
 
       {/* Form card */}
       <div className="relative rounded-2xl border border-white/20 bg-white/95 text-slate-800 shadow-2xl backdrop-blur p-6 sm:p-8">
-        <h2 className="text-3xl font-bold mb-2 text-cyan-700 text-center">Contact Me</h2>
+        <h2 className="text-3xl font-bold mb-2 text-cyan-700 text-center">Contact {business.name}</h2>
         <p className="text-center text-base text-slate-600 mb-6">
-          I'm here to help. Reach out to request a session or ask a question.
+          Request a session or send {business.founder} a question.
         </p>
 
         <form
@@ -1335,17 +1331,33 @@ function NavLinkFancy({ href, children }) {
           <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 
           {/* Optional subject for Formspree */}
-          <input type="hidden" name="_subject" value="New message from Top Level Tutoring" />
+          <input type="hidden" name="_subject" value={"New message from " + business.name} />
+          <label className="block mb-4">
+            Educational level
+            <select name="level" value={contactLevel} onChange={event => setContactLevel(event.target.value)}
+              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-4 py-3">
+              <option>General inquiry</option>
+              {levels.map(item => <option key={item.label}>{item.label}</option>)}
+            </select>
+          </label>
+          {guardian && (
+            <label className="block mb-4">
+              <input type="checkbox" name="guardianConfirmed" required className="mr-2" />
+              I am the parent or guardian and these are my contact details.
+            </label>
+          )}
 
           <div className="mb-4">
             <input
-              type="text" name="name" placeholder="Your Name" required
+              type="text" name="name" key={"Name" + guardian} aria-label={guardian ? "Parent or guardian name" : "Your Name"}
+              placeholder={guardian ? "Parent or guardian name" : "Your Name"} required
               className="w-full rounded-md border border-slate-300 px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-cyan-400"
             />
           </div>
           <div className="mb-4">
             <input
-              type="email" name="email" placeholder="Your Email" required
+              type="email" name="email" key={"Email" + guardian} aria-label={guardian ? "Parent or guardian email" : "Your Email"}
+              placeholder={guardian ? "Parent or guardian email" : "Your Email"} required
               className="w-full rounded-md border border-slate-300 px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-cyan-400"
             />
           </div>
@@ -1404,7 +1416,7 @@ function NavLinkFancy({ href, children }) {
 
       {/* Footer */}
 <footer className="bg-gray-100 text-center py-6 text-sm text-gray-600">
-  <p>&copy; {new Date().getFullYear()} Top Level Tutoring. All rights reserved.</p>
+  <p>&copy; {new Date().getFullYear()} {business.name}. All rights reserved.</p>
 
   <p className="mt-2">
     <a 
