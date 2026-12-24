@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { business, levels, RATE } from "../business";
 import MoleculeViewer from "./MoleculeViewer";
 
@@ -75,6 +75,11 @@ export function Hero({ reviews }) {
   </div>;
 }
 
+// A failed chunk download should leave subject descriptions and inquiries available.
+const Laboratory = lazy(() => import("./lab/Laboratory").catch(() => ({
+  default: () => <p role="alert">The interactive lab couldn’t load. Refresh the page to try again.</p>,
+})));
+
 const topics = [
   ["Math", "From fractions to calculus", "Draw a fraction, solve an equation or see what a derivative tells you about a curve."],
   ["Biology", "From cells to ecosystems", "Trace a trait through a family tree or work through an AP Biology data question."],
@@ -84,15 +89,21 @@ const topics = [
 
 export function SubjectExplorer() {
   const [topic, setTopic] = useState(topics[0]);
+  const interactive = topic[0] === "Biology" || topic[0] === "Chemistry";
   return <section id="subjects" className="frame band">
     <span className="tag">What we're working on</span>
     <h2>Bring the problem that stumped you.</h2>
     <div className="tabs" role="group" aria-label="Explore subjects">
-      {topics.map(item => <button key={item[0]} aria-pressed={item === topic}
+      {topics.map(item => <button key={item[0]} aria-pressed={item === topic} aria-controls="subject-panel"
         onClick={() => setTopic(item)}>{item[0]}</button>)}
     </div>
-    <div className="subject" aria-live="polite">
-      <h3>{topic[1]}</h3><p>{topic[2]}</p>
+    <div id="subject-panel" role="region" aria-label={topic[0]}>
+      <div className={interactive ? "lab-intro" : "subject"} aria-live="polite">
+        <h3>{topic[1]}</h3><p>{topic[2]}</p>
+      </div>
+      {interactive && <Suspense fallback={<div className="lab-loading" role="status">Loading {topic[0]} lab…</div>}>
+        <Laboratory subject={topic[0]} />
+      </Suspense>}
     </div>
     <details id="services">
       <summary>All subjects and study skills by level</summary>
