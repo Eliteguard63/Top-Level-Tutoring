@@ -43,4 +43,9 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Keep map and crawlable place names together in `pages/sacramento-communities.json`. Preserve [Census place](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt) and [water](https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Water&year=2024) credits and the [Mapzen/AWS](https://registry.opendata.aws/terrain-tiles/) and [USGS/NOAA attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) in `scripts/sacramento.js`.
 - Future location pages require separate approval and useful, distinct local content. Use the shared `scripts/pages.js` inventory, initial HTML, a service linked to the same organization, a unique canonical, internal links, sitemap entry, exact rewrite and alias redirects. Keep unpublished destinations including Folsom and El Dorado Hills as genuine 404s.
 
+## Phase 4C.4 chemistry direction
+
+- Preserve the approved `design-reference/Chemistry-Tutoring.html` design for `/chemistry-tutoring`, including “See how chemistry fits together.”, the rotating planar benzene ring, toggleable schematic π density, four course exercises, water/CO₂ polarity and the shared eight-molecule laboratory. Keep the orbital illustration qualitative and retain the laboratory’s measurement caveats.
+- Use the subject-page template, lazy React lab and editable Chemistry scheduling preset. Only an explicit High school course selection specifies a single academic level. Foundations, AP & college and Organic leave the level open. Use one-time session storage for the level, expire it after 60 seconds and preserve the K–8 guardian check on edits. Keep student information out of URLs.
+
 See [PROGRESS.md](PROGRESS.md) for implementation status.
