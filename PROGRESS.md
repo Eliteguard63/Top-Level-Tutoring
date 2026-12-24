@@ -1,8 +1,19 @@
 # Project progress
 
-## Repository baseline
+## Phase 4C — Production through Physics
 
-Phase 2A went live on December 23, 2026 (Pacific time). GitHub and local `main` and `website-redesign` point to `b995b4f` after a fast-forward merge. All four tags are local and on GitHub. `phase-2a-release` marks `b995b4f`, `phase-2-approved` marks `8de8c12`, `pre-visual-redesign` marks `c1f1f66`, and `pre-redesign-backup` marks the prior production commit `c72b317` with outdated pricing. The original [audit](WEBSITE_AUDIT.md) remains untracked.
+[Production](https://www.topleveltutoring.com/) and GitHub `main` reached `b6ff1b8` on `phase-4c-release.1` ([Vercel status](https://api.github.com/repos/Eliteguard63/Top-Level-Tutoring/deployments/8814908234/statuses)). The growth branch contains the same application. The first rollout, `phase-4c-release` at `02f9ae8`, improved review link names, touch targets and scheduling link visibility. It exposed a Vercel fallback that served the homepage with HTTP 200 for missing URLs. The follow-up routes unmatched pages to the branded HTTP 404 handler. The previous production baseline is `phase-3-release` at `a84c60b`.
+
+- Verified existing subject links, service areas and footer navigation for Math, Sacramento, Chemistry, Biology and Physics. All nine public documents, canonical URLs, sitemap, assets, redirects, Google Reviews and unpublished-location 404s checked on the live domain.
+- Production build and 248 tests across 16 suites passed. ESLint had two existing warnings in TypewriterList and the inquiry test. Browserslist and fs.F_OK warnings remain. Local homepage Lighthouse scored 100 for performance, accessibility and SEO on both profiles.
+- Chrome checks covered 375, 390, 768, 1024, 1440 and 1920 CSS pixels, labs, quiz, navigation and guarded inquiries. Formspree and analytics were mocked or blocked. Meta PageView and success-only Lead behavior passed. No GA4 or GTM installation was found.
+- Next, inspect the live sitemap and indexing in Search Console. LinkedIn blocked automated verification. Real delivery, provider-side guardian enforcement and advertising attribution remain unverified. No further pages started.
+
+## Earlier repository baseline
+
+Phase 3 went live on [Top Level Tutoring](https://www.topleveltutoring.com/) on December 23, 2026 (Pacific time). At release, local and GitHub `main`, `phase-3-interactive-stem` and `phase-3-release` pointed to `a84c60b`. Vercel reported success for preview and [production](https://api.github.com/repos/Eliteguard63/Top-Level-Tutoring/deployments/8811777409/statuses) after a fast-forward release.
+
+The previous production checkpoint is `phase-2a-release` at `b995b4f`, also preserved on `website-redesign`. Earlier checkpoints remain at `phase-2-approved` (`8de8c12`), `pre-visual-redesign` (`c1f1f66`) and `pre-redesign-backup` (`c72b317`, outdated pricing). The original [audit](WEBSITE_AUDIT.md) remains untracked.
 
 The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `npm start` for the preview at http://localhost:3000. The React app and standalone scheduling, confirmation and privacy pages share `public/stem.css`.
 
@@ -34,19 +45,30 @@ The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `n
 
 ## Phase 3 — Interactive STEM
 
-The owner approved Phase 3A. Local tag `phase-3a-approved` preserves `eea28fc` on `phase-3-interactive-stem`. Production remains at `b995b4f`.
+The owner approved both Phase 3A and 3B. Local tag `phase-3a-approved` preserves `eea28fc`.
 
 - `447fe05` ported the 21-pair B-DNA schematic, eight molecular conformers, connectivity, shading and angle calculations. `380661f` added the lazy React panels, shared controls, keyboard and touch input, inspector text and animation cleanup. Inactive labs unmount. The canvas pauses offscreen and in hidden tabs. Reduced motion starts paused.
 - All coordinates and bonds match the supplied data. The inspector uses the first two bonded neighbors. Added model caveats without changing geometry. Water rounds to 104.0° here versus [104.5° experimentally](https://cccbdb.nist.gov/listangleexp3x.asp?bi=7&descript=aHOH&mi=71). CO₂ is linear but its C–O distances are about 1.405 Å versus [1.162 Å experimentally](https://cccbdb.nist.gov/badbondlengths2x.asp?basis=20&method=4). Checked [B-DNA geometry](https://www.ncbi.nlm.nih.gov/books/NBK6545/) and [pairing](https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet). The white link represents all hydrogen bonds in a pair.
 - Production build and 81 tests passed. CRA reported initial JavaScript of 100.98 kB gzip vs 99.45 kB before. The shared 7.64 kB JS and 1.61 kB CSS load on first lab selection. No new dependencies. Existing build warnings remain.
 - Chrome compared both labs with the prototype at 320, 360, 390, 400, 430, 768, 1024, 1280, 1440, 1920, 2560 and 3840 CSS pixels. No horizontal overflow or console errors. At equal 700×620 canvas size the three DNA states and all 16 molecule/mode images matched exactly. The integrated panels use the homepage frame and compact introductions. Verified direct selection, unzipping, rotation, playback, reset, zoom, keyboard, emulated touch scrolling and DPR changes (2× rendering cap). Analytics and forms were blocked or mocked.
 
-### Phase 3B — Awaiting owner visual approval
+### Phase 3B — Released
 
-- [Local subject explorer](http://localhost:3000/#subjects). `de7eed7` added slope and trajectory calculations. `ca2ff47` integrated the two labs and regression tests. Nothing pushed or deployed. Phase 3C has not started.
+- [Production subject explorer](https://www.topleveltutoring.com/#subjects). `de7eed7` added slope and trajectory calculations. `ca2ff47` integrated the two labs and regression tests.
 - The four curves show live derivatives and secants, with the latter undefined at h = 0. Earth, Moon, Mars and custom gravity use equal spatial scales. Playback requires an explicit action, pauses offscreen or in hidden tabs and stops on subject changes.
 - Build and 91 tests passed. A separate sweep of all 58,973,904 math and 7,083,126 projectile slider combinations matched analytic checks within 1.3 × 10⁻¹². Initial JS grew from 100.98 to 101.12 kB gzip. The new 6.60 kB JS and 2.27 kB CSS load near the explorer or on selection. No dependencies added.
 - Compared the prototype and integrated labs in Chrome at the same 12 widths as Phase 3A. No horizontal overflow or console errors in the final checks. Preserved the homepage frame, adjusted graph labels near points and kept the range label clear of steep-flight vectors. Verified all four labs, keyboard, touch scrolling, 1–3× DPR, scrub, quarter speed, reset, replay and lazy loading. Tracking and submissions were blocked or mocked.
+
+### Phase 3 release verification
+
+- Production build and all 91 tests passed. Scans of the 20 changed files and 34 production assets found no recognized credentials, environment files or design references. The Google listing fallback worked under a simulated outage.
+- Live checks at 1440 and 390 CSS pixels verified all four labs, hero animation, reduced motion, navigation, reviews, $50 pricing and the inquiry paths. Both questionnaires reached the guardian contact form. Analytics and real submissions were blocked. The live lab bundles matched the local build. The main bundle differed only in its filename reference and Windows carriage returns in CSS class strings.
+
+### Phase 4A — Website audit completed locally
+
+- [Phase 4A audit](PHASE_4A_AUDIT.md) reviewed the deployed Phase 3 release at `a84c60b`. Production build and 91 tests passed. Local Lighthouse performance scored 97 mobile and 100 desktop, with accessibility 89 on both. Analytics and real submissions were blocked.
+- Production returned the homepage for robots.txt, sitemap.xml and missing paths. The audit also found metadata parsing risks, missing guardian confirmation when the standalone scheduler runs without JavaScript, a shared Lead source across forms and accessibility issues. Provider enforcement, account settings and field performance remain unverified.
+- Recommendations for 4B–4E await owner review. No implementation, campaign changes or deployment occurred.
 
 ## Phase 4B — Local implementation, awaiting review
 
