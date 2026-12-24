@@ -2,7 +2,7 @@
 
 ## Repository baseline
 
-Phase 2A is implemented locally on `website-redesign`. Local `main` and `pre-redesign-backup` remain at `c72b317`. The `pre-visual-redesign` tag points to `c1f1f66`. The `phase-2-approved` tag preserves the owner-approved Phase 2 at `8de8c12`. No push, deployment or merge was performed. The original [audit](WEBSITE_AUDIT.md) remains untracked.
+Phase 2A went live on December 23, 2026 (Pacific time). GitHub and local `main` and `website-redesign` point to `b995b4f` after a fast-forward merge. All four tags are local and on GitHub. `phase-2a-release` marks `b995b4f`, `phase-2-approved` marks `8de8c12`, `pre-visual-redesign` marks `c1f1f66`, and `pre-redesign-backup` marks the prior production commit `c72b317` with outdated pricing. The original [audit](WEBSITE_AUDIT.md) remains untracked.
 
 The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `npm start` for the preview at http://localhost:3000. The React app and standalone scheduling, confirmation and privacy pages share `public/stem.css`.
 
@@ -20,6 +20,8 @@ The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `n
 
 ## Validation and open issues
 
+- The release build and 69 tests passed. Vercel reported successful Preview and Production deployments. The live homepage and bundle matched the build. Verified the animated models, $50 hourly pricing, session navigation, live Google Reviews and API, and layouts at 360, 390, 430 and 1440 CSS pixels with tracking and submissions blocked.
+
 - Phase 2A production build and all 69 tests passed. Chrome comparisons showed unchanged content widths at 360, 390, 400, 430, 768, 1024 and 1280 CSS pixels. At 1440, 1600, 1920, 2048, 2560 and 3840, the previous 1160px frame now measures 1220, 1340, 1500, 1532, 1650 and 1650px respectively. No horizontal overflow observed.
 - Checked 390×844 and 360×800, landscape, 1–3× emulated pixel densities, all three models, mouse, keyboard, touch, scrolling, pause, reduced motion and offscreen rendering. The rating jumped to live reviews with one request and no extra PageView.
 - Chrome mobile emulation showed no console error. Before the change React Strict Mode canceled the first of two development review requests. This cancellation was eliminated. The owner's original error indicator remains unattributed without its console message. Pixel and Formspree were mocked.
@@ -30,7 +32,16 @@ The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `n
 - Verified a fresh `npm start` at `http://localhost:3000`. The homepage and reviews API returned HTTP 200 with the expected HTML and live JSON. Both rejected an untrusted Host header. The production build and all 62 tests passed again.
 - Build warnings remain for Node's deprecated fs.F_OK and outdated Browserslist data. Legacy public media is still copied during builds even though the homepage no longer autoplays video.
 
-## Planned work
+## Phase 3 — Interactive STEM
+
+The owner approved the deployed Phase 2A site and the Phase 3A prototype. The local branch `phase-3-interactive-stem` starts at the verified production release `b995b4f`. Phase 3A is implemented locally and awaits owner visual approval at [the subject explorer](http://localhost:3000/#subjects). No Phase 3 deployment or Phase 3B work.
+
+- `447fe05` ported the 21-pair B-DNA schematic, eight molecular conformers, connectivity, shading and angle calculations. `380661f` added the lazy React panels, shared controls, keyboard and touch input, inspector text and animation cleanup. Inactive labs unmount. The canvas pauses offscreen and in hidden tabs. Reduced motion starts paused.
+- All coordinates and bonds match the supplied data. The inspector uses the first two bonded neighbors. Added model caveats without changing geometry. Water rounds to 104.0° here versus [104.5° experimentally](https://cccbdb.nist.gov/listangleexp3x.asp?bi=7&descript=aHOH&mi=71). CO₂ is linear but its C–O distances are about 1.405 Å versus [1.162 Å experimentally](https://cccbdb.nist.gov/badbondlengths2x.asp?basis=20&method=4). Checked [B-DNA geometry](https://www.ncbi.nlm.nih.gov/books/NBK6545/) and [pairing](https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet). The white link represents all hydrogen bonds in a pair.
+- Production build and 81 tests passed. CRA reported initial JavaScript of 100.98 kB gzip vs 99.45 kB before. The shared 7.64 kB JS and 1.61 kB CSS load on first lab selection. No new dependencies. Existing build warnings remain.
+- Chrome compared both labs with the prototype at 320, 360, 390, 400, 430, 768, 1024, 1280, 1440, 1920, 2560 and 3840 CSS pixels. No horizontal overflow or console errors. At equal 700×620 canvas size the three DNA states and all 16 molecule/mode images matched exactly. The integrated panels use the homepage frame and compact introductions. Verified direct selection, unzipping, rotation, playback, reset, zoom, keyboard, emulated touch scrolling and DPR changes (2× rendering cap). Analytics and forms were blocked or mocked.
+
+## Other planned work
 
 1. Review physical devices, Safari/Firefox, screen readers and embedded video content. Confirm live Formspree delivery and Meta attribution only with authorization.
-2. Review unused media before removal. Obtain explicit approval before pushing or deploying.
+2. Review unused media before removal. Obtain fresh authorization for future pushes and deployments.
