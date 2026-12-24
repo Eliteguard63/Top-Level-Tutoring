@@ -6,6 +6,11 @@
     if (form.getAttribute("aria-busy") === "true" || !form.reportValidity()) return;
 
     const data = payload || new FormData(form);
+    if (data.has("community")) {
+      const town = data.get("community").trim();
+      if (town) data.set("community", town);
+      else data.delete("community");
+    }
     if (data.has("guardianConfirmed")) data.set("contactRole", "Parent or guardian");
     const submit = form.querySelector('button[type="submit"]');
     const error = form.querySelector('[role="alert"]');
@@ -55,7 +60,7 @@
     const schedule = template.content.querySelector("form[data-schedule]");
     const level = schedule.elements.namedItem("level");
     const confirmation = schedule.elements.namedItem("guardianConfirmed");
-    if (new URLSearchParams(location.search).get("subject") === "math") {
+    if (schedule.querySelector("#subject") && new URLSearchParams(location.search).get("subject") === "math") {
       const subject = schedule.elements.namedItem("subject");
       subject.value = "Mathematics";
       subject.disabled = false;
@@ -87,7 +92,22 @@
     }
     level.addEventListener("change", updateContact);
     updateContact();
+    const next = schedule.querySelector("[data-continue]");
+    const details = schedule.querySelector("[data-contact]");
+    function showContact() {
+      if (!schedule.reportValidity()) return;
+      updateContact();
+      details.hidden = details.disabled = false;
+      next.hidden = true;
+      details.querySelector("input:enabled").focus();
+    }
+    next?.addEventListener("click", showContact);
     schedule.addEventListener("submit", event => {
+      if (details?.hidden) {
+        event.preventDefault();
+        showContact();
+        return;
+      }
       // Recheck a restored or autofilled level even if no change event fired.
       updateContact();
       submitInquiry(event);
