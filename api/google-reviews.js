@@ -5,7 +5,7 @@ export async function GET() {
 
     if (!apiKey) {
       return Response.json(
-        { error: "Google Places API key is not configured." },
+        { error: "Reviews unavailable." },
         { status: 500 }
       );
     }
@@ -21,13 +21,8 @@ export async function GET() {
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-
       return Response.json(
-        {
-          error: "Google Places request failed.",
-          details: errorText,
-        },
+        { error: "Reviews unavailable." },
         { status: response.status }
       );
     }

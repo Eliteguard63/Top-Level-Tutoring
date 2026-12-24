@@ -1383,7 +1383,7 @@ function NavLinkFancy({ href, children }) {
           </ul>
         </div>
         <div className="rounded-xl border border-white/15 bg-white/5 backdrop-blur p-4">
-          <p className="text-base whitespace-normal xl:whitespace-nowrap">⭐ 5/5 from recent students</p>
+          <a href="#google-reviews" className="text-base hover:underline">Read Google reviews</a>
         </div>
       </aside>
     </div>

@@ -10,9 +10,11 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+// Public reviewsUri from the business's Google Places listing.
+const listing = "https://www.google.com/maps/place//data=!4m4!3m3!1s0x49234d275d676131:0xe98ae127fa1bb9d3!9m1!1b1?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA";
+
 export default function GoogleReviews() {
   const [data, setData] = useState(null);
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -26,25 +28,37 @@ export default function GoogleReviews() {
      LOAD GOOGLE REVIEW DATA
      ========================= */
   useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    let active = true;
     async function loadReviews() {
       try {
-        const response = await fetch("/api/google-reviews");
-
-        if (!response.ok) {
-          throw new Error(`API returned ${response.status}`);
-        }
-
+        const response = await fetch("/api/google-reviews", {
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
         const json = await response.json();
-        setData(json);
-      } catch (err) {
-        console.error("Google reviews fetch failed:", err);
-        setError(err.message);
+        if (!Array.isArray(json?.reviews)) return;
+        const reviews = json.reviews.filter(review =>
+          Number.isInteger(review?.rating) && review.rating >= 1 && review.rating <= 5 &&
+          typeof review.text?.text === "string" && review.text.text.trim()
+        );
+        if (active && reviews.length) setData({ ...json, reviews });
+      } catch {
+        // Network, timeout or invalid JSON: show the direct Google link.
       } finally {
-        setLoading(false);
+        clearTimeout(timeout);
+        if (active) setLoading(false);
       }
     }
 
     loadReviews();
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
 
   const reviews = data?.reviews || [];
@@ -242,7 +256,7 @@ export default function GoogleReviews() {
   ]);
 
   return (
-    <section
+    <section id="google-reviews"
       className="
         relative overflow-hidden
         bg-[linear-gradient(to_right,_#c7d2fe,_#e9d5ff,_#bae6fd)]
@@ -290,10 +304,11 @@ export default function GoogleReviews() {
                 </p>
               )}
 
-              {error && (
-                <div className="mx-auto mt-4 max-w-xl rounded-xl bg-red-100 p-4 text-red-800">
-                  Google reviews error: {error}
-                </div>
+              {!loading && !data && (
+                <a href={listing} target="_blank" rel="noopener noreferrer"
+                  className="mt-5 inline-flex rounded-full bg-cyan-700 px-5 py-3 font-semibold text-white hover:bg-cyan-800">
+                  Read our reviews on Google
+                </a>
               )}
 
               {data && (
@@ -307,6 +322,7 @@ export default function GoogleReviews() {
                   />
 
                   {/* RATING */}
+                  {Number.isFinite(data.rating) && data.rating >= 1 && data.rating <= 5 && (
                   <div className="mt-2 flex items-center justify-center gap-2.5">
                     <span className="text-lg font-bold text-slate-900">
                       {data.rating} / 5
@@ -316,18 +332,21 @@ export default function GoogleReviews() {
                       className="text-lg tracking-wide text-amber-400"
                       aria-label={`${data.rating} out of 5 stars`}
                     >
-                      ★★★★★
+                      ★
                     </div>
                   </div>
+                  )}
 
+                  {Number.isInteger(data.userRatingCount) && data.userRatingCount > 0 && (
                   <a
-                    href={data.googleMapsLinks?.reviewsUri}
+                    href={data.googleMapsLinks?.reviewsUri || listing}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-0.5 text-xs font-medium text-slate-500 hover:text-cyan-700 hover:underline"
                   >
                     Based on {data.userRatingCount} Google reviews
                   </a>
+                  )}
                 </div>
               )}
             </div>

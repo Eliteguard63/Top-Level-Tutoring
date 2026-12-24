@@ -2,7 +2,7 @@
   "name": "folsom-academic-solutions",
   "version": "0.1.0",
   "private": true,
-  "proxy": "https://topleveltutoring.com",
+  "proxy": "https://www.topleveltutoring.com",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
