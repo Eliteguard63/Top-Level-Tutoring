@@ -99,7 +99,7 @@ footer a { text-decoration:underline }
 .pin text { pointer-events:bounding-box }
 .pin:focus-visible text { text-decoration:underline }
 .pin line { pointer-events:none }
-#math-link { display:inline-block; color:var(--m); margin-left:1.25em }
+#math-link,#chemistry-link { display:inline-block; color:var(--m); margin-left:1.25em }
 #request form { min-width:0 }
 #contact-details { margin:1.5em 0 0; padding:0; border:0; min-width:0 }
 #contact-details legend { color:var(--m); font-weight:bold }
@@ -111,7 +111,7 @@ button:disabled { cursor:wait; opacity:.75 }
 .note a { text-decoration:underline }
 .credits { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:13px }
 @media(max-width:620px) {
-  #math-link { margin:10px 0 0; width:100% }
+  #math-link,#chemistry-link { margin:10px 0 0; width:100% }
 }
 @media(scripting:none) {
   .pin { cursor:default }

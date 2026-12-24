@@ -80,6 +80,7 @@
       byId(tab.getAttribute("aria-controls")).hidden = tab !== active;
     }
     byId("math-link").hidden = active !== tabs[0];
+    byId("chemistry-link").hidden = active.getAttribute("aria-controls") !== "chemistry";
   }
   for (const tab of tabs) {
     tab.addEventListener("click", () => {
