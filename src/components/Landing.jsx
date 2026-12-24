@@ -44,7 +44,19 @@ export function Navigation() {
   );
 }
 
-export function Hero() {
+function HeroRating({ data }) {
+  const { rating, userRatingCount: count } = data || {};
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5 || !Number.isInteger(count) || count < 1) return null;
+
+  return <a className="hero-rating" href="#google-reviews"
+    aria-label={`Read ${count} Google ${count === 1 ? "review" : "reviews"}, rated ${rating} out of 5`}>
+    <strong>{rating.toFixed(1)}</strong>
+    <span className="stars" aria-hidden="true" style={{ "--filled": `${rating * 20}%` }}>★★★★★</span>
+    <span>{count} Google {count === 1 ? "review" : "reviews"}</span>
+  </a>;
+}
+
+export function Hero({ reviews }) {
   return <div className="hero frame">
     <div>
       <span className="tag">{business.serviceAreas[0]} &nbsp; / &nbsp; Online</span>
@@ -54,7 +66,10 @@ export function Hero() {
         <a className="cta" href="#request">Request a Session &nbsp; ↗</a>
         <a href="#subjects">Explore subjects ↓</a>
       </div>
-      <small>{RATE} &nbsp; · &nbsp; In person or online</small>
+      <div className="hero-meta">
+        <small>{RATE} &nbsp; · &nbsp; In person or online</small>
+        <HeroRating data={reviews} />
+      </div>
     </div>
     <MoleculeViewer />
   </div>;

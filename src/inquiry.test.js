@@ -7,6 +7,7 @@ import StudentFlow from "./components/StudentFlow";
 import { business, levels, RATE } from "./business";
 
 jest.mock("./components/GoogleReviews", () => () => null);
+jest.mock("./components/useGoogleReviews", () => () => ({ data: null, loading: false }));
 jest.mock("framer-motion", () => ({
   ...jest.requireActual("framer-motion"),
   AnimatePresence: ({ children }) => children,

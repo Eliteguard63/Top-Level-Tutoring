@@ -34,6 +34,16 @@ button:disabled { opacity:.6; cursor:default }
 .actions { display:flex; align-items:center; gap:22px; margin:28px 0 17px; flex-wrap:wrap }
 .actions a+a { font-size:15px; font-weight:bold }
 .site small { font-size:smaller; color:#a9bdd3 }
+.hero-meta { display:flex; align-items:center; flex-wrap:wrap; gap:4px 1.2em; min-height:26px }
+.hero-rating { display:inline-flex; align-items:center; gap:.45em; font-size:.84em; color:#cfdeef; min-height:26px }
+.hero-rating strong { color:#fff }
+.hero-rating:hover { color:var(--mint) }
+.hero-rating .stars { position:relative; line-height:1; letter-spacing:.04em; color:#587389 }
+.hero-rating .stars::before { content:"★★★★★"; position:absolute; inset:0; width:var(--filled); overflow:hidden; color:#fbbf24 }
+@media(max-width:560px), (min-width:801px) and (max-width:1120px) {
+  .hero-meta { flex-direction:column; align-items:flex-start; min-height:54px; justify-content:center }
+  .hero-rating { min-height:28px }
+}
 .viewer { position:relative; margin:0; min-width:0; text-align:center; isolation:isolate }
 .viewer:before {
   content:""; position:absolute; inset:-6%;
@@ -119,6 +129,52 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 #google-reviews .dots .dot::after { content:""; height:9px; width:9px; border-radius:100%; background:#7c94ae }
 #google-reviews .dots .dot[aria-current=true]::after { background:var(--mint) }
 #google-reviews .links { justify-content:center; font-size:15px }
+
+/* CSS viewport widths, independent of the monitor's physical resolution.
+   Ease the growth from 1160px through 1340px and 1500px to a 1650px cap. */
+@media(min-width:1367px) {
+  .site {
+    --frame:clamp(1160px, min(75vw + 140px, 50vw + 540px, 25vw + 1020px), 1650px);
+    --body:clamp(17px, .45vw + 11px, 21px);
+    --space:clamp(78px, 5.7vw, 112px);
+    font-size:var(--body);
+  }
+  .frame { width:var(--frame) }
+  .site header { font-size:calc(var(--body) - 2px); padding-block:1.4em }
+  .site nav { gap:1.6em }
+  .logo { font-size:1.33em; gap:.5em }
+  .logo img { width:1.9em; height:auto }
+  .site .cta { font-size:calc(var(--body) - 1px); padding:.875em 1.375em }
+  .site header .cta { font-size:calc(var(--body) - 3px); padding:.72em 1.15em }
+  .site .hero h1 { font-size:clamp(82px, var(--frame) * .0705, 116px) }
+  .site h2 { font-size:clamp(54px, var(--frame) * .046, 74px) }
+  .site h3 { font-size:1.82em }
+  .hero { padding-block:clamp(65px, 4.8vw, 95px) }
+  .hero p { font-size:clamp(20px, var(--frame) * .0172, 26px) }
+  .tag { font-size:calc(var(--body) - 5px) }
+  .actions { margin:1.65em 0 1em; gap:1.3em }
+  .actions a+a,summary,#request .links,#google-reviews .links { font-size:calc(var(--body) - 2px) }
+  .viewer figcaption { font-size:calc(var(--body) - 4px) }
+  .viewer button { font-size:calc(var(--body) - 3px); padding:.58em .95em; margin:.95em .18em 0 }
+  .viewer:before { background-size:2.5em 2.5em,2.5em 2.5em,100% 100% }
+  .band { padding-block:var(--space) }
+  .tabs { gap:.6em; margin-top:2em }
+  .tabs button { font-size:1.12em; padding:.74em }
+  .subject { padding-block:1.4em; min-height:11em }
+  .subject p { max-width:75ch }
+  .portrait { height:clamp(440px, var(--frame) * .38, 626px) }
+  .site .paper p { max-width:56ch }
+  #google-reviews { padding-block:calc(var(--space) * .8) }
+  #google-reviews article { height:18.25em; padding:1.2em }
+  #google-reviews article :is(p,.text-sm) { font-size:.84em; line-height:1.55 }
+  #google-reviews article .text-xs { font-size:.72em; line-height:1.4 }
+  #google-reviews article span { font-size:.68em }
+  #request,main.split,#quiz { max-width:1340px }
+  .request-form,.flow-panel { padding:1.65em }
+  .site :is(select,input:not([type=checkbox]),textarea) { font-size:min(var(--body),18px); padding:.75em }
+  .price { font-size:1.65em }
+  .site footer { font-size:clamp(14px, .3vw + 10px, 16px) }
+}
 @media(max-width:900px) {
   .site header,.site nav { gap:15px }
   .hero h1 { font-size:clamp(46px,5.7vw,52px) }
@@ -163,6 +219,11 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
   .hero .actions { gap:8px 12px }
   .tabs button { padding:14px 6px }
 }
+/* Fit the rating into the existing phone hero rhythm without shrinking the model. */
+@media(min-width:375px) and (max-width:560px) {
+  .hero { padding-top:38px; gap:23px }
+  .hero .actions { margin:22px 0 9px }
+}
 @media(max-width:374px) {
   .logo { font-size:14px; max-width:108px }
   .logo img { width:24px }
@@ -170,8 +231,10 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
   .viewer button { font-size:13px; padding:6px 6px }
   .hero .actions a { min-height:44px; display:flex; align-items:center }
   .site select { padding-inline:6px; font-size:16px }
-  .hero { padding-top:32px; gap:20px }
-  .hero .actions { margin:20px 0 8px; row-gap:0 }
+  .hero { padding-top:26px; gap:16px }
+  .site .hero h1 { margin:16px 0 }
+  .hero .actions { margin:17px 0 4px; row-gap:0 }
+  .hero-meta { gap:0; min-height:50px }
 }
 @media(prefers-reduced-motion:reduce) {
   html,.site * { scroll-behavior:auto !important; transition:none !important; animation:none !important }

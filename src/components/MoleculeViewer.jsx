@@ -66,13 +66,21 @@ export default function MoleculeViewer() {
     observer?.observe(node);
     const size = window.ResizeObserver && new ResizeObserver(resize);
     size?.observe(node);
+    // Switching displays or emulated devices can change DPR without a CSS resize.
+    let density;
+    function watchDensity() {
+      density = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      density.addEventListener("change", watchDensity, { once: true });
+      resize();
+    }
     window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", refresh);
-    resize();
+    watchDensity();
     return () => {
       invalidate.current = null;
       observer?.disconnect();
       size?.disconnect();
+      density.removeEventListener("change", watchDensity);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", refresh);
       cancelAnimationFrame(frame);

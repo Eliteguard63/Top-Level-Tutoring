@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navigation, Hero, SubjectExplorer, Founder, Footer } from "./components/Landing";
 import GoogleReviews from "./components/GoogleReviews";
+import useGoogleReviews from "./components/useGoogleReviews";
 import Request from "./components/Request";
 import ReadinessQuiz from "./components/ReadinessQuiz";
 import StudentFlow from "./components/StudentFlow";
@@ -9,6 +10,23 @@ import ParentFlow from "./components/ParentFlow";
 
 const currentRoute = () => window.location.hash.slice(1).toLowerCase();
 const page = route => ["student", "parent"].includes(route) ? route : "home";
+
+function Home({ route }) {
+  const { data, loading } = useGoogleReviews();
+  return <div className="site" id="top">
+    <a className="skip" href="#main">Skip to content</a>
+    <Navigation />
+    <main id="main">
+      <Hero reviews={data} />
+      <SubjectExplorer />
+      <Founder />
+      <GoogleReviews data={data} loading={loading} />
+      <Request showContact={route === "contact"} />
+      <ReadinessQuiz />
+    </main>
+    <Footer />
+  </div>;
+}
 
 export default function App() {
   const [route, setRoute] = useState(currentRoute);
@@ -31,19 +49,6 @@ export default function App() {
   }, [route]);
 
   return <MotionConfig reducedMotion="user">
-    {route === "student" ? <StudentFlow /> : route === "parent" ? <ParentFlow /> :
-      <div className="site" id="top">
-        <a className="skip" href="#main">Skip to content</a>
-        <Navigation />
-        <main id="main">
-          <Hero />
-          <SubjectExplorer />
-          <Founder />
-          <GoogleReviews />
-          <Request showContact={route === "contact"} />
-          <ReadinessQuiz />
-        </main>
-        <Footer />
-      </div>}
+    {route === "student" ? <StudentFlow /> : route === "parent" ? <ParentFlow /> : <Home route={route} />}
   </MotionConfig>;
 }

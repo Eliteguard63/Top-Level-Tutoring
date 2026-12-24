@@ -2,7 +2,7 @@
 
 ## Repository baseline
 
-Phase 2 is implemented locally on `website-redesign`. Local `main` and `pre-redesign-backup` remain at `c72b317`. The `pre-visual-redesign` tag points to `c1f1f66` after Phase 1B and the startup fix. No push, deployment or merge was performed. The original [audit](WEBSITE_AUDIT.md) remains untracked.
+Phase 2A is implemented locally on `website-redesign`. Local `main` and `pre-redesign-backup` remain at `c72b317`. The `pre-visual-redesign` tag points to `c1f1f66`. The `phase-2-approved` tag preserves the owner-approved Phase 2 at `8de8c12`. No push, deployment or merge was performed. The original [audit](WEBSITE_AUDIT.md) remains untracked.
 
 The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `npm start` for the preview at http://localhost:3000. The React app and standalone scheduling, confirmation and privacy pages share `public/stem.css`.
 
@@ -16,9 +16,13 @@ The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `n
 - `9a83f7a` ported the three Canvas models and extracted Arie's original JPEG. The local prototype is ignored and excluded from the build.
 - `05997ee` implemented the Immersive STEM homepage, subject explorer, live reviews, questionnaires and optional quiz. Continue opens contact fields. Section jumps no longer record extra PageViews. The overview video loads on demand. Removed the broad Tailwind safelist.
 - `32c0d89` applied the shared styles to standalone pages and removed their external CSS dependencies.
+- Phase 2A expanded desktop sizing while keeping the inquiry form under 624px on desktop. The hero and carousel share a single reviews request. Invalid or missing rating data hides the hero indicator. The canvas now updates when pixel density changes without a CSS resize.
 
 ## Validation and open issues
 
+- Phase 2A production build and all 69 tests passed. Chrome comparisons showed unchanged content widths at 360, 390, 400, 430, 768, 1024 and 1280 CSS pixels. At 1440, 1600, 1920, 2048, 2560 and 3840, the previous 1160px frame now measures 1220, 1340, 1500, 1532, 1650 and 1650px respectively. No horizontal overflow observed.
+- Checked 390×844 and 360×800, landscape, 1–3× emulated pixel densities, all three models, mouse, keyboard, touch, scrolling, pause, reduced motion and offscreen rendering. The rating jumped to live reviews with one request and no extra PageView.
+- Chrome mobile emulation showed no console error. Before the change React Strict Mode canceled the first of two development review requests. This cancellation was eliminated. The owner's original error indicator remains unattributed without its console message. Pixel and Formspree were mocked.
 - Phase 2 production build and 65 tests passed, including 48 mocked path/level/format combinations, guardian checks, Back navigation, retries, Pixel events, quiz progress, review fallbacks and molecular geometry.
 - Compared the local reference and app in headless Chrome at all 12 requested widths (320–3840px). No horizontal page overflow or console errors observed. Checked mobile navigation, keyboard, mouse, emulated touch and scrolling, reduced motion, offscreen pause, simulated tab visibility, live reviews and all four forms. Formspree and Pixel were mocked. No real inquiries or analytics were sent in testing.
 - Local preview and `/api/google-reviews` returned HTTP 200 without redirects. The deployed Vercel endpoint returned live Places JSON. CRA proxies to it, so no local Places key is needed. The local GET handler passed separate mocked checks for missing configuration, upstream errors and JSON success.

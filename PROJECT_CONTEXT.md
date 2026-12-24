@@ -15,6 +15,7 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 ## Approved design direction
 
 - The approved **Immersive STEM** reference is `design-reference/Top-Level-STEM.html`. Keep that local file out of Git and the production build. Preserve its stair-step mark, midnight navy (#061326), luminous teal (#57f3dc), Arial and monospace hierarchy, illuminated grid, light founder section and dark inquiry panel.
+- The owner approved the Phase 2 design, including mobile, at `phase-2-approved`. Preserve the mobile and tablet layout. Size larger desktops by CSS viewport width, with a 1650px maximum content width and narrower forms. The hero rating links to the Google Reviews section and uses the same live data.
 - Keep the hero headline “Math and science, made clear.” and interactive Math, Biology, Chemistry and Physics explorer. The Canvas viewer currently covers methane, water and staggered ethane only. Graphs, DNA and other demonstrations remain future ideas.
 - Use the original embedded JPEG extracted to `public/arie-keuning.jpg`. Preserve Arie's authentic appearance. Responsive cropping is appropriate. No facial reconstruction, skin smoothing or replacement photography.
 - Design mobile-first, support reduced motion and prioritize accessibility, performance and conversion.
