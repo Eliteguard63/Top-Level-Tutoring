@@ -74,7 +74,7 @@ function openForm(path, index = path === "student" ? 2 : 3, goal = path === "stu
   if (path === "schedule") {
     const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
     expect(doc.body.textContent).toContain(RATE);
-    document.body.append(doc.querySelector("form"));
+    document.body.append(doc.querySelector("#schedule-contact"), doc.querySelector("#schedule-template"));
     jest.isolateModules(() => require("../public/inquiry"));
   } else if (path === "contact") {
     act(() => root.render(<App />));
@@ -140,6 +140,27 @@ test.each([
   expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
 });
 
+test("without JavaScript the scheduler offers adult contact and no active submission path", () => {
+  const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
+  expect(doc.querySelector("form, [formaction], button[type=submit]")).toBeNull();
+  const fallback = doc.querySelector("#schedule-contact");
+  expect(fallback.textContent).toMatch(/K–8, a parent or guardian must/);
+  expect(fallback.querySelector('a[href^="tel:"]')).toBeTruthy();
+  expect(fallback.querySelector('a[href^="mailto:"]')).toBeTruthy();
+});
+
+test.each([0, 1])("scheduler rechecks restored K–8 level %i before sending", index => {
+  const form = openForm("schedule", 3);
+  expect(find("#schedule-contact")).toBeNull();
+  fillContact(form);
+  form.elements.namedItem("level").value = levels[index].label;
+  act(() => form.querySelector('[type="submit"]').click());
+  expect(form.elements.namedItem("guardianConfirmed").required).toBe(true);
+  expect(form.elements.namedItem("email").value).toBe("");
+  expect(window.fetch).not.toHaveBeenCalled();
+  expect(window.fbq).not.toHaveBeenCalled();
+});
+
 const cases = ["student", "parent", "schedule", "contact"].flatMap(path =>
   levels.flatMap(({ label }, index) =>
     business.formats.map((format, goal) => [path, label, format, index, goal])
@@ -157,8 +178,10 @@ test.each(cases)("%s submits %s / %s", async (path, label, format, index, goal) 
     expect(form.checkValidity()).toBe(false);
     const confirm = form.elements.namedItem("guardianConfirmed");
     expect(confirm.required).toBe(true);
+    expect(form.textContent).toMatch(/parent or guardian/i);
     act(() => form.querySelector('[type="submit"]').click());
     expect(window.fetch).not.toHaveBeenCalled();
+    expect(window.fbq).not.toHaveBeenCalled();
     act(() => confirm.click());
   }
   expect(form.checkValidity()).toBe(true);

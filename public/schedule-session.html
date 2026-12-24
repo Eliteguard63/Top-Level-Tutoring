@@ -35,65 +35,75 @@
       <p>Meet in Greater Sacramento, including Folsom and El Dorado Hills, or work online via Zoom with interactive whiteboards. Both formats cost the same.</p>
       <p>Arie Keuning, founder and lead tutor, will follow up to confirm availability. For K–8, a parent or guardian should make the request.</p>
     </div>
-    <form class="request-form"
-      action="https://formspree.io/f/xblonwwg"
-      method="POST"
-      data-schedule
-    >
+    <div class="request-form" id="schedule-contact">
+      <h2>Request by phone or email</h2>
+      <p>If the online form is unavailable, call <a href="tel:+15306832309">530-683-2309</a>
+        or email <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>.</p>
+      <p>For K–8, a parent or guardian must make the request using their own contact information.
+        Please leave out the student’s personal details.</p>
+    </div>
+    <!-- Template contents cannot be submitted before the guardian checks are ready. -->
+    <template id="schedule-template">
+      <form class="request-form"
+        action="https://formspree.io/f/xblonwwg"
+        method="POST"
+        data-schedule
+      >
 
-      <div>
-        <label for="level">
-          <span>Educational level</span>
-          <select id="level" name="level" required>
-            <option value="">Select a level</option>
-            <option data-guardian>Elementary School (K–5)</option>
-            <option data-guardian>Middle School (6–8)</option>
-            <option>High School (9–12)</option>
-            <option>College / University</option>
-          </select>
-        </label>
-        <label hidden data-guardian-confirmation>
-          <input type="checkbox" name="guardianConfirmed" />
-          I am the parent or guardian and these are my contact details.
-        </label>
-        <label for="name">
-          <span>Your Name</span>
-          <input id="name" name="name" type="text" required />
-        </label>
+        <div>
+          <label for="level">
+            <span>Educational level</span>
+            <select id="level" name="level" required>
+              <option value="">Select a level</option>
+              <option data-guardian>Elementary School (K–5)</option>
+              <option data-guardian>Middle School (6–8)</option>
+              <option>High School (9–12)</option>
+              <option>College / University</option>
+            </select>
+          </label>
+          <label hidden data-guardian-confirmation>
+            <input type="checkbox" name="guardianConfirmed" />
+            I am the parent or guardian and these are my contact details.
+          </label>
+          <label for="name">
+            <span>Your Name</span>
+            <input id="name" name="name" type="text" required />
+          </label>
 
-        <label for="email">
-          <span>Your Email</span>
-          <input id="email" name="email" type="email" required />
-        </label>
+          <label for="email">
+            <span>Your Email</span>
+            <input id="email" name="email" type="email" required />
+          </label>
 
-        <label for="phone">
-          <span>Phone Number</span>
-          <input id="phone" name="phone" type="tel" required />
-        </label>
+          <label for="phone">
+            <span>Phone Number</span>
+            <input id="phone" name="phone" type="tel" required />
+          </label>
 
-        <label for="tutoringFormat">
-          <span>Preferred tutoring format</span>
-          <select id="tutoringFormat" name="tutoringFormat">
-            <option>Either / No preference</option>
-            <option>In-person</option>
-            <option>Online</option>
-          </select>
-        </label>
+          <label for="tutoringFormat">
+            <span>Preferred tutoring format</span>
+            <select id="tutoringFormat" name="tutoringFormat">
+              <option>Either / No preference</option>
+              <option>In-person</option>
+              <option>Online</option>
+            </select>
+          </label>
 
-        <label for="message">
-          <span>What would you like help with?</span>
-          <textarea id="message" name="message" rows="5" required></textarea>
-        </label>
-      </div>
+          <label for="message">
+            <span>What would you like help with?</span>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </label>
+        </div>
 
-      <p role="alert" tabindex="-1"></p>
-      <div>
-        <button class="cta" type="submit">
-          Submit Request
-        </button>
+        <p role="alert" tabindex="-1"></p>
+        <div>
+          <button class="cta" type="submit">
+            Submit Request
+          </button>
 
-      </div>
-    </form>
+        </div>
+      </form>
+    </template>
   </main>
   <footer class="frame">
     © 2026 Top Level Tutoring

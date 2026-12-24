@@ -50,8 +50,9 @@
   }
 
   window.submitInquiry = submitInquiry;
-  const schedule = document.querySelector("form[data-schedule]");
-  if (schedule) {
+  const template = document.getElementById("schedule-template");
+  if (template) {
+    const schedule = template.content.querySelector("form[data-schedule]");
     const level = schedule.elements.namedItem("level");
     const confirmation = schedule.elements.namedItem("guardianConfirmed");
     let previousGuardian;
@@ -72,6 +73,12 @@
     }
     level.addEventListener("change", updateContact);
     updateContact();
-    schedule.addEventListener("submit", submitInquiry);
+    schedule.addEventListener("submit", event => {
+      // Recheck a restored or autofilled level even if no change event fired.
+      updateContact();
+      submitInquiry(event);
+    });
+    document.getElementById("schedule-contact").replaceWith(schedule);
+    template.remove();
   }
 })();
