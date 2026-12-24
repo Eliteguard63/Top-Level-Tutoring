@@ -1,4 +1,5 @@
 // src/components/ParentFlow.jsx
+import TutoringFormat from "./TutoringFormat";
 import React, { useState, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -41,6 +42,7 @@ export default function ParentFlow() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [format, setFormat] = useState("Either / No preference");
   const [canCall, setCanCall] = useState(false);
 
   const [studySubjects, setStudySubjects] = useState("");
@@ -59,6 +61,7 @@ export default function ParentFlow() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData();
+    formData.append("tutoringFormat", format);
     formData.append("subject", subject);
     formData.append("topicDetails", topicDetails);
     formData.append("time", `${time} ${ampm}`);
@@ -601,6 +604,7 @@ export default function ParentFlow() {
                       className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg mb-4"
                     />
 
+                    <TutoringFormat value={format} onChange={(e) => setFormat(e.target.value)} />
                     <label className="flex items-center text-lg mb-6">
                       <input
                         type="checkbox"
@@ -659,7 +663,7 @@ export default function ParentFlow() {
 
             <ul className="mt-6 list-none space-y-4 text-lg text-gray-800">
               {[
-                "Online tutoring has been proven to boost academic performance with flexible, personalized support.",
+                "Meet in person in the Folsom community or online via Zoom with interactive whiteboards.",
                 "Students benefit most when matched with a tutor who understands their unique goals and challenges.",
                 "The right tutor can build confidence, reduce stress, and make learning enjoyable again.",
               ].map((t, i) => (

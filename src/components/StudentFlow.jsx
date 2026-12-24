@@ -1,4 +1,5 @@
 // src/components/StudentFlow.jsx
+import TutoringFormat from "./TutoringFormat";
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -41,6 +42,7 @@ export default function StudentFlow() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [format, setFormat] = useState("Either / No preference");
   const [canCall, setCanCall] = useState(false);
 
   const [studySubjects, setStudySubjects] = useState("");
@@ -60,6 +62,7 @@ export default function StudentFlow() {
     e.preventDefault();
 
     const formData = new FormData();
+    formData.append("tutoringFormat", format);
     formData.append("subject", subject);
     formData.append("topicDetails", topicDetails);
     formData.append("time", `${time} ${ampm}`);
@@ -613,6 +616,7 @@ export default function StudentFlow() {
                       className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg mb-4"
                     />
 
+                    <TutoringFormat value={format} onChange={(e) => setFormat(e.target.value)} />
                     <label className="flex items-center text-lg mb-6">
                       <input
                         type="checkbox"
@@ -671,7 +675,7 @@ export default function StudentFlow() {
 
             <ul className="mt-6 list-none space-y-4 text-lg text-gray-800">
               {[
-                "Personalized tutoring helps you master tough topics faster.",
+                "Meet in person in the Folsom community or online via Zoom with interactive whiteboards.",
                 "Build confidence with problem-solving reps and targeted feedback.",
                 "Learn study/test strategies that actually stick for exam day.",
               ].map((t, i) => (

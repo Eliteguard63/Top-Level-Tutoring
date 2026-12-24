@@ -1,3 +1,4 @@
+import TutoringFormat, { RATE } from "./components/TutoringFormat";
 import StudentFlow from "./components/StudentFlow";
 import GoogleReviews from "./components/GoogleReviews";
 import ParentFlow from "./components/ParentFlow";
@@ -342,7 +343,7 @@ function ReadinessQuiz({ visible = false, onStudent, onParent, innerRef }) {
                   href="/schedule-session.html"
                   className="inline-flex items-center gap-2 rounded-full bg-cyan-600 px-5 py-3 font-semibold text-white hover:bg-cyan-500"
                 >
-                  Book your first session
+                  Request a Session
                 </a>
                 <button
                   onClick={reset}
@@ -703,7 +704,7 @@ function NavLinkFancy({ href, children }) {
           href="/schedule-session.html"
           className="hidden lg:inline-flex items-center rounded-full bg-cyan-600 px-4 py-2 text-white font-semibold hover:bg-cyan-700 shadow-sm"
         >
-          New Students!
+          Request a Session
         </a>
       </div>
     </div>
@@ -816,7 +817,7 @@ function NavLinkFancy({ href, children }) {
             onClick={() => setNavOpen(false)}
             className="inline-flex w-full items-center justify-center rounded-full bg-cyan-600 py-3 text-white font-semibold shadow-sm hover:bg-cyan-700 active:scale-[0.99] transition"
           >
-            Book your first session
+            Request a Session
           </a>
         </div>
       </aside>
@@ -858,8 +859,7 @@ function NavLinkFancy({ href, children }) {
             Tutoring That Works For You
           </h2>
           <p className="mb-4 text-[clamp(14px,3.8vw,20px)] md:text-[20px] leading-relaxed md:leading-relaxed">
-            Get personalized support from a local tutor who understands your goals. Whether you or your
-            student need help with a specific class or want to build strong academic habits, we are here to help.
+            Meet in person in the Folsom community or online via Zoom with interactive whiteboards. Get one-on-one help with coursework, test prep and study skills.
           </p>
 
           {/* CTA row */}
@@ -868,7 +868,7 @@ function NavLinkFancy({ href, children }) {
               href="/schedule-session.html"
               className="inline-block bg-cyan-500 text-white px-5 sm:px-6 py-2.5 rounded font-semibold hover:bg-blue-900 text-[clamp(14px,3.6vw,18px)] md:text-lg"
             >
-              Schedule Your First Tutoring Session !
+              Request a Session
             </a>
 
             {/* Overview button — hidden on mobile, shown ≥ sm */}
@@ -949,8 +949,7 @@ function NavLinkFancy({ href, children }) {
     after:bg-gradient-to-r after:from-indigo-500 after:to-purple-400
   "
 >
-  Studies show that online tutoring with interactive whiteboard tools
-  can be just as effective—if not more effective—than in-person teaching.
+  Work through problems together in person locally or online with Zoom and interactive whiteboards.
 </div>
   </div>
 </div>
@@ -1090,7 +1089,7 @@ function NavLinkFancy({ href, children }) {
   </motion.div>
 
   <div className="mt-4 text-center text-sm text-cyan-100/80">
-    Studies show that well-designed online tutoring with interactive tools can be as effective as in-person—sometimes more.
+    Choose in-person tutoring in the Folsom community or online tutoring via Zoom with interactive whiteboards.
   </div>
     </div>
 
@@ -1161,12 +1160,11 @@ function NavLinkFancy({ href, children }) {
   <div className="group relative rounded-2xl bg-white/40 ring-1 ring-black/5 p-5 shadow-sm backdrop-blur transition hover:shadow-lg">
     <h3 className="text-2xl font-bold text-emerald-600 flex items-center gap-2">
       <span className="inline-block h-2 w-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" />
-      Online Tutoring
+      In-Person and Online Tutoring
     </h3>
     <div className="mt-2 h-1 w-16 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 group-hover:w-24" />
     <p className="mt-3 text-lg text-slate-800 leading-relaxed">
-      We offer flexible, remote sessions using Zoom and collaborative tools to make distance learning interactive and
-      highly effective.
+      Meet locally for in-person tutoring or join online via Zoom. In both formats, we work through problems together, using interactive whiteboards online.
     </p>
   </div>
 
@@ -1187,12 +1185,11 @@ function NavLinkFancy({ href, children }) {
   <div className="group relative rounded-2xl bg-white/40 ring-1 ring-black/5 p-5 shadow-sm backdrop-blur transition hover:shadow-lg">
     <h3 className="text-2xl font-bold text-emerald-600 flex items-center gap-2">
       <span className="inline-block h-2 w-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" />
-      Affordable Pricing
+      Tutoring Rate
     </h3>
     <div className="mt-2 h-1 w-16 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 group-hover:w-24" />
     <p className="mt-3 text-lg text-slate-800 leading-relaxed">
-      After your first $20 hour, ongoing sessions are just $40 per hour—a rate that reflects both quality instruction
-      and accessibility. We strive to make high-quality tutoring available to all students.
+      Every session costs {RATE}, including your first. The same rate applies in person and online.
     </p>
   </div>
     </div>
@@ -1223,8 +1220,8 @@ function NavLinkFancy({ href, children }) {
       <li className="flex gap-3">
         <span className="mt-1">✅</span>
         <div>
-          <p className="font-semibold text-slate-900">Live Zoom tutoring</p>
-          <p className="text-slate-600 text-sm">Interactive whiteboard & screen share.</p>
+          <p className="font-semibold text-slate-900">In-person or online tutoring</p>
+          <p className="text-slate-600 text-sm">Meet locally or use Zoom and interactive whiteboards.</p>
         </div>
       </li>
       <li className="flex gap-3">
@@ -1243,22 +1240,16 @@ function NavLinkFancy({ href, children }) {
       </li>
     </ul>
 
-    <div className="mt-6 grid grid-cols-2 gap-3">
-      <div className="rounded-xl p-4 text-center bg-gradient-to-br from-indigo-500 to-cyan-500 text-white">
-        <div className="text-sm opacity-90">First Hour</div>
-        <div className="text-lg font-semibold">ONLY $20</div>
-      </div>
-      <div className="rounded-xl p-4 text-center bg-slate-900 text-white">
-        <div className="text-sm opacity-90">Ongoing Rate</div>
-        <div className="text-lg font-semibold">$40 / hr</div>
-      </div>
+    <div className="mt-6 rounded-xl p-4 text-center bg-gradient-to-br from-indigo-500 to-cyan-500 text-white">
+      <div className="text-sm opacity-90">In person or online</div>
+      <div className="text-lg font-semibold">{RATE}</div>
     </div>
 
     <a
   href="/schedule-session.html"
   className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-cyan-600 px-5 py-3 text-white font-semibold shadow hover:bg-cyan-700 transition"
 >
-  Schedule Your First Session!
+  Request a Session
 </a>
 
     <p className="mt-2 text-xs text-slate-500 text-center">
@@ -1330,7 +1321,7 @@ function NavLinkFancy({ href, children }) {
       <div className="relative rounded-2xl border border-white/20 bg-white/95 text-slate-800 shadow-2xl backdrop-blur p-6 sm:p-8">
         <h2 className="text-3xl font-bold mb-2 text-cyan-700 text-center">Contact Me</h2>
         <p className="text-center text-base text-slate-600 mb-6">
-          I'm here to help. Reach out to book a session or ask a question.
+          I'm here to help. Reach out to request a session or ask a question.
         </p>
 
         <form
@@ -1378,6 +1369,7 @@ function NavLinkFancy({ href, children }) {
               className="w-full rounded-md border border-slate-300 px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-cyan-400"
             />
           </div>
+          <TutoringFormat />
           <button
             type="submit"
             className="w-full rounded-lg bg-cyan-600 px-4 py-3 text-white font-semibold hover:bg-cyan-700"
@@ -1400,7 +1392,7 @@ function NavLinkFancy({ href, children }) {
           <ul className="mt-2 space-y-1 text-base">
             <li className="whitespace-normal xl:whitespace-nowrap">✅ Personalized study plan</li>
             <li className="whitespace-normal xl:whitespace-nowrap">✅ Weekly progress check</li>
-            <li className="whitespace-normal xl:whitespace-nowrap">✅ Interactive whiteboard</li>
+            <li className="whitespace-normal xl:whitespace-nowrap">✅ In person or online</li>
           </ul>
         </div>
         <div className="rounded-xl border border-white/15 bg-white/5 backdrop-blur p-4">
