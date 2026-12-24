@@ -173,9 +173,12 @@ test("homepage links to the published subjects in their selected panels and foot
   await act(async () => { find(".tabs button:nth-child(3)").click(); });
   expect(find('.lab-intro a[href="/chemistry-tutoring"]').textContent).toBe("Explore Chemistry Tutoring →");
   expect(find('footer a[href="/chemistry-tutoring"]')).toBeTruthy();
+  await act(async () => { find(".tabs button:nth-child(4)").click(); });
+  expect(find('.lab-intro a[href="/physics-tutoring"]').textContent).toBe("Explore Physics Tutoring →");
+  expect(find('footer a[href="/physics-tutoring"]')).toBeTruthy();
 });
 
-test.each(["math", "chemistry", "biology"].flatMap(subject =>
+test.each(["math", "chemistry", "biology", "physics"].flatMap(subject =>
   ["elementary", "middle", "high", "college", null].map(choice => [subject, choice])
 ))("%s handoff for %s is editable and guarded", async (subject, choice) => {
   window.history.replaceState(null, "", "/schedule-session.html?subject=" + subject);
@@ -187,7 +190,7 @@ test.each(["math", "chemistry", "biology"].flatMap(subject =>
   const form = find("form");
   const select = find("#level");
   expect(sessionStorage.getItem(subject + "-level")).toBeNull();
-  expect(find("#subject").value).toBe({ math: "Mathematics", chemistry: "Chemistry", biology: "Biology" }[subject]);
+  expect(find("#subject").value).toBe({ math: "Mathematics", chemistry: "Chemistry", biology: "Biology", physics: "Physics" }[subject]);
   expect(select.selectedOptions[0].dataset.level || null).toBe(choice);
   expect(find("[name=guardianConfirmed]").required).toBe(["elementary", "middle"].includes(choice));
   selectOption(select, levels[0].label);

@@ -129,8 +129,7 @@ test("only explicit subject choices populate the form and remain editable", () =
     button.click();
     expect(get("sub").value).toBe(button.textContent);
     const activeLink = document.querySelector(".subject-link:not([hidden])");
-    if (button.textContent === "Physics") expect(activeLink).toBeNull();
-    else expect(activeLink.getAttribute("href")).toBe("/" + button.textContent.toLowerCase() + "-tutoring");
+    expect(activeLink.getAttribute("href")).toBe("/" + button.textContent.toLowerCase() + "-tutoring");
     expect(get(button.getAttribute("aria-controls")).hidden).toBe(false);
     expect(button.getAttribute("aria-pressed")).toBe("true");
   }
