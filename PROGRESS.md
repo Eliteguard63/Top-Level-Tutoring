@@ -34,12 +34,19 @@ The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Run `n
 
 ## Phase 3 — Interactive STEM
 
-The owner approved the deployed Phase 2A site and the Phase 3A prototype. The local branch `phase-3-interactive-stem` starts at the verified production release `b995b4f`. Phase 3A is implemented locally and awaits owner visual approval at [the subject explorer](http://localhost:3000/#subjects). No Phase 3 deployment or Phase 3B work.
+The owner approved Phase 3A. Local tag `phase-3a-approved` preserves `eea28fc` on `phase-3-interactive-stem`. Production remains at `b995b4f`.
 
 - `447fe05` ported the 21-pair B-DNA schematic, eight molecular conformers, connectivity, shading and angle calculations. `380661f` added the lazy React panels, shared controls, keyboard and touch input, inspector text and animation cleanup. Inactive labs unmount. The canvas pauses offscreen and in hidden tabs. Reduced motion starts paused.
 - All coordinates and bonds match the supplied data. The inspector uses the first two bonded neighbors. Added model caveats without changing geometry. Water rounds to 104.0° here versus [104.5° experimentally](https://cccbdb.nist.gov/listangleexp3x.asp?bi=7&descript=aHOH&mi=71). CO₂ is linear but its C–O distances are about 1.405 Å versus [1.162 Å experimentally](https://cccbdb.nist.gov/badbondlengths2x.asp?basis=20&method=4). Checked [B-DNA geometry](https://www.ncbi.nlm.nih.gov/books/NBK6545/) and [pairing](https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet). The white link represents all hydrogen bonds in a pair.
 - Production build and 81 tests passed. CRA reported initial JavaScript of 100.98 kB gzip vs 99.45 kB before. The shared 7.64 kB JS and 1.61 kB CSS load on first lab selection. No new dependencies. Existing build warnings remain.
 - Chrome compared both labs with the prototype at 320, 360, 390, 400, 430, 768, 1024, 1280, 1440, 1920, 2560 and 3840 CSS pixels. No horizontal overflow or console errors. At equal 700×620 canvas size the three DNA states and all 16 molecule/mode images matched exactly. The integrated panels use the homepage frame and compact introductions. Verified direct selection, unzipping, rotation, playback, reset, zoom, keyboard, emulated touch scrolling and DPR changes (2× rendering cap). Analytics and forms were blocked or mocked.
+
+### Phase 3B — Awaiting owner visual approval
+
+- [Local subject explorer](http://localhost:3000/#subjects). `de7eed7` added slope and trajectory calculations. `ca2ff47` integrated the two labs and regression tests. Nothing pushed or deployed. Phase 3C has not started.
+- The four curves show live derivatives and secants, with the latter undefined at h = 0. Earth, Moon, Mars and custom gravity use equal spatial scales. Playback requires an explicit action, pauses offscreen or in hidden tabs and stops on subject changes.
+- Build and 91 tests passed. A separate sweep of all 58,973,904 math and 7,083,126 projectile slider combinations matched analytic checks within 1.3 × 10⁻¹². Initial JS grew from 100.98 to 101.12 kB gzip. The new 6.60 kB JS and 2.27 kB CSS load near the explorer or on selection. No dependencies added.
+- Compared the prototype and integrated labs in Chrome at the same 12 widths as Phase 3A. No horizontal overflow or console errors in the final checks. Preserved the homepage frame, adjusted graph labels near points and kept the range label clear of steep-flight vectors. Verified all four labs, keyboard, touch scrolling, 1–3× DPR, scrub, quarter speed, reset, replay and lazy loading. Tracking and submissions were blocked or mocked.
 
 ## Other planned work
 
