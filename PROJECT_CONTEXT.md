@@ -54,4 +54,10 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - The right-handed V2 hero has 25 pairs at about 10.5 pairs per turn. Keep bases anchored to continuous backbones, with two dotted bonds for A–T and three for G–C. At maximum opening nine pairs remain joined to show the fork. Show antiparallel templates, continuous leading synthesis and discontinuous lagging synthesis, both 5′ to 3′.
 - Preset editable Biology. Carry explicit Elementary, Middle school and High school choices through the shared one-time handoff. The default example and combined AP & college tab leave the grade open. Preserve K–8 guardian safeguards.
 
+## Phase 4C.6 physics direction
+
+- Preserve the approved `design-reference/Physics-Tutoring.html` design at `/physics-tutoring`, including “What keeps a satellite in orbit?”, illuminated Earth, timed trajectory, three presets, four course exercises, founder photo and shared projectile lab. Keep physics-specific animation code off the homepage.
+- Use horizontal launch 6,371 km above a sphere of radius 6,371 km with GM = 398,600.44 km³/s². Fit the complete bound trajectory, stop impacts at the surface, and explain when an escape path continues out of view. Keep illustrative sizes and time acceleration distinct from the physical calculations. Retain the shared projectile model’s equal spatial scales and assumptions.
+- Use editable Physics and carry only explicit Elementary, Middle school or High school choices. The initial example and combined AP & college choice leave level open. Preserve K–8 checks, both formats and the shared $50 hourly rate.
+
 See [PROGRESS.md](PROGRESS.md) for implementation status.
