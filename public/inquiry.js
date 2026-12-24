@@ -60,20 +60,25 @@
     const schedule = template.content.querySelector("form[data-schedule]");
     const level = schedule.elements.namedItem("level");
     const confirmation = schedule.elements.namedItem("guardianConfirmed");
-    const preset = new URLSearchParams(location.search).get("subject");
+    const params = new URLSearchParams(location.search);
+    const preset = params.get("subject");
+    const fromSchool = params.get("from") === "school";
     const subjects = new Map([["math", "Mathematics"], ["chemistry", "Chemistry"], ["biology", "Biology"], ["physics", "Physics"]]);
-    if (schedule.querySelector("#subject") && subjects.has(preset)) {
+    if (schedule.querySelector("#subject") && (fromSchool || subjects.has(preset))) {
       const subject = schedule.elements.namedItem("subject");
-      subject.value = subjects.get(preset);
+      subject.value = subjects.get(preset) || "";
       subject.disabled = false;
       subject.closest("label").hidden = false;
       try {
-        const key = preset + "-level";
+        const key = fromSchool ? "school-level" : preset + "-level";
         const saved = JSON.parse(sessionStorage.getItem(key));
         sessionStorage.removeItem(key);
         if (saved && Math.abs(Date.now() - saved.time) < 60000) {
           const option = [...level.options].find(item => item.dataset.level === saved.choice);
-          if (option) level.value = option.value;
+          if (option && (!fromSchool || saved.choice !== "college")) {
+            level.value = option.value;
+            if (fromSchool) subject.value = subjects.get(saved.course) || "";
+          }
         }
       } catch { /* Ask for the level normally when storage is unavailable. */ }
     }

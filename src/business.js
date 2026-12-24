@@ -8,6 +8,7 @@ export const localArea = `${business.serviceAreas[0]}, including ${business.serv
 export const levels = [
   {
     label: "Elementary School (K–5)",
+    page: "/elementary-tutoring",
     guardian: true,
     subjects: ["Counting, addition and subtraction", "Multiplication, fractions and basic science"],
     example: "Adding numbers, times tables or plants",
@@ -18,6 +19,7 @@ export const levels = [
   },
   {
     label: "Middle School (6–8)",
+    page: "/middle-school-tutoring",
     guardian: true,
     subjects: ["Ratios, percentages and pre-algebra", "Life and earth science"],
     example: "Ratios, equations or ecosystems",
@@ -28,6 +30,7 @@ export const levels = [
   },
   {
     label: "High School (9–12)",
+    page: "/high-school-tutoring",
     subjects: ["Algebra I & II, Advanced Algebra II", "Geometry, trigonometry and pre-calculus",
       "AP Calculus AB/BC, AP Chemistry, AP Biology and AP Physics 1/2 & C"],
     example: "Algebra II, biology or AP Chemistry",

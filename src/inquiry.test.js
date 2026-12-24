@@ -160,6 +160,10 @@ test.each([
 
 test("homepage links to the published subjects in their selected panels and footer", async () => {
   act(() => root.render(<App />));
+  for (const { page } of levels.slice(0, 3)) {
+    expect(find(`#services a[href="${page}"]`)).toBeTruthy();
+    expect(find(`footer a[href="${page}"]`)).toBeTruthy();
+  }
   const link = '.lab-intro a[href="/math-tutoring"]';
   expect(find(link).textContent).toBe("Explore Math Tutoring →");
   expect(find('footer a[href="/math-tutoring"]')).toBeTruthy();
@@ -207,6 +211,38 @@ test.each(["math", "chemistry", "biology", "physics"].flatMap(subject =>
   expect(payload.get("contactRole")).toBe("Parent or guardian");
   expect(payload.get("tutoringFormat")).toBe("Online");
   expect(window.fbq).toHaveBeenCalledTimes(1);
+});
+
+test.each(["elementary", "middle", "high"].flatMap((choice, index) =>
+  business.formats.map(format => [choice, index, format])
+))("school request for %s (%i) with %s uses guarded, editable fields", async (choice, index, format) => {
+  sessionStorage.setItem("school-level", JSON.stringify({ choice, time: Date.now(), course: index === 2 ? "physics" : null }));
+  window.history.replaceState(null, "", "/schedule-session.html?from=school");
+  const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
+  document.body.append(doc.querySelector("#schedule-contact"), doc.querySelector("#schedule-template"));
+  jest.isolateModules(() => require("../public/inquiry"));
+  window.history.replaceState(null, "", "/");
+  expect(sessionStorage.getItem("school-level")).toBeNull();
+  expect(find("#level").value).toBe(levels[index].label);
+  expect(find("#subject").value).toBe(index === 2 ? "Physics" : "");
+  const form = find("form");
+  fillContact(form);
+  selectOption(find("#tutoringFormat"), format);
+  const guard = find("[name=guardianConfirmed]");
+  expect(guard.required).toBe(index < 2);
+  if (index < 2) {
+    form.querySelector("button").click();
+    expect(window.fetch).not.toHaveBeenCalled();
+    expect(window.fbq).not.toHaveBeenCalled();
+    guard.click();
+  }
+  window.fetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+  await act(async () => { form.querySelector("button").click(); });
+  const body = window.fetch.mock.calls[0][1].body;
+  expect(body.get("level")).toBe(levels[index].label);
+  expect(body.get("tutoringFormat")).toBe(format);
+  if (index < 2) expect(body.get("contactRole")).toBe("Parent or guardian");
+  expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
 });
 
 test("without JavaScript the scheduler offers adult contact and no active submission path", () => {

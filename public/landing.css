@@ -59,6 +59,7 @@ h2 { font-size: clamp(35px,3.7vw,60px); margin: 14px 0 25px }
 .sample { background: #102c4b; padding: clamp(25px,4vw,58px); border-radius: 0 0 15px 15px; min-height: 320px }
 .sample h3 { font-size: clamp(25px,2.3vw,38px); line-height: 1.15; letter-spacing: -.035em }
 .sample p { font-size: 17px }
+.sample .school-link { display:block; width:fit-content; margin-top:12px; font-size:15px }
 .sheet { background: #071c35; padding: 25px; border-radius: 12px }
 .bars { display: flex; gap: 3px; margin: 12px 0 }
 .bars i { flex: 1; background: #224366; height: 32px; border-radius: 3px }

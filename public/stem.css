@@ -85,6 +85,7 @@ button:disabled { opacity:.6; cursor:default }
 summary { font-weight:700; color:var(--mint); padding:12px 0; font-size:15px }
 summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 #services { margin-bottom:-47px }
+#services strong a { display:inline-block; padding:5px 0; text-decoration:underline; text-underline-offset:4px }
 .site fieldset { min-width:0; padding:0; margin:0; border:0 }
 .site .request-form, #request p { overflow-wrap:anywhere }
 #video iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px }

@@ -1,0 +1,36 @@
+/* The school prototypes share the landing page frame, practice panels and portrait. */
+body { background:radial-gradient(ellipse 45% 570px at 73% 270px,#094549,transparent),#061326 }
+button,summary,header .cta { min-height:44px }
+.split > * { min-width:0 }
+.visual { text-align:center; background:radial-gradient(ellipse,#124064,transparent 70%) }
+.visual svg { display:block; width:100%; height:auto; max-height:340px; margin:auto }
+.visual p { margin:8px auto }
+.visual button { margin:3px }
+.visual button:disabled { opacity:.5; cursor:default }
+.visual button[aria-pressed=true],#levels button[aria-pressed=true] { background:var(--mint); color:#061326 }
+#count { font:bold 26px/1.06 Arial,sans-serif; letter-spacing:-.05em }
+#formula { font:600 clamp(20px,2.1vw,29px)/1.35 monospace; letter-spacing:-.05em; margin:6px 0 }
+#hint { min-height:48px; color:#ffd48a }
+.tune { display:flex; align-items:center; gap:14px; max-width:420px; margin:6px auto; font-weight:bold; font-variant-numeric:tabular-nums }
+.tune input { flex:1; min-width:60px; height:40px; margin:0 }
+.tune output { min-width:36px; color:var(--mint); font:bold 15px monospace }
+#levels { grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 }
+#levels button { padding:10px 2px; font-size:14px }
+.choices,.sheet h3 { margin-top:12px }
+#arie > .split { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) }
+#arie img { display:block; object-position:50% 35%; image-orientation:from-image }
+@media(max-width:1000px) { header nav { display:none } }
+@media(max-width:860px) { #arie > .split { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:480px) {
+  header strong { font-size:14px }
+  header .cta { padding:10px 7px }
+  h1 { font-size:42px }
+  .visual button { padding:10px }
+}
+@media(max-width:410px) {
+  header { gap:5px }
+  header strong { gap:4px }
+  header strong img { width:26px; flex-shrink:0 }
+  #lab button { font-size:13px; padding:8px }
+  #levels button { font-size:13px }
+}

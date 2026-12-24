@@ -103,6 +103,12 @@ The owner approved Phase 3A. Local tag `phase-3a-approved` preserves `eea28fc` o
 - Build and 247 tests in 16 suites passed. Existing fs.F_OK and Browserslist warnings remain. Checked metadata, no-script HTML, refresh, redirects, sitemap and reference exclusions. Mocked a K–8 guardian inquiry, failed submission and retry with one successful Lead. Real submissions and analytics blocked.
 - Lighthouse 13.9.1, one compressed local run per profile. Mobile/desktop Physics scored 100 across performance, accessibility and SEO, LCP 0.903/0.243 s, TBT 27/0 ms and CLS 0/0. Home scored 100/89/100 on both, LCP 1.819/0.504 s, TBT 0/0 and CLS 0.00049/0. Home initial JS fell 21 bytes gzip to 101.48 kB, CSS grew 19 bytes. No new dependencies. Existing homepage accessibility issues and physical device, screen-reader and external checks remain open.
 
+## School landing pages — Local review
+
+- Implemented Elementary, Middle School and High School on `phase-4-website-growth` from `phase-4c-release.1`. Local checkpoint `school-tutoring-review`. Preview at http://127.0.0.1:4173/ with the three paths in PROJECT_CONTEXT.md. Awaiting owner review. No push or deployment.
+- Added the three SVG simulations, nine exercises, links from home and subjects, shared founder photo, clean routes, canonicals, service schema, sitemap entries and the existing Pixel. The scheduler consumes the school level once within 60 seconds. Elementary suggests math, Middle leaves subject open and High suggests a course only after selection.
+- Build and 269 tests across 17 suites passed. Chrome compared prototype and implementation at 320, 360, 375, 390, 430, 768, 861, 1024, 1440 and 1920 CSS pixels. Checked interactions, question feedback, desktop and mobile navigation, all formats and K–8 safeguards. Local crawl covered 12 documents and 22 assets. Analytics and submissions were mocked or blocked. Existing lint and build warnings remain. Physical-device and provider-side checks remain unverified.
+
 ## Other planned work
 
 1. Review physical devices, Safari/Firefox, screen readers and embedded video content. Confirm live Formspree delivery and Meta attribution only with authorization.

@@ -54,6 +54,33 @@ const pages = [{
   navigation: { courses: "Courses", lab: "Projectile lab", arie: "Meet Arie", faq: "FAQ" },
   extraStyle: "physics",
   module: true,
+}, {
+  slug: "elementary-tutoring",
+  link: "Elementary tutoring",
+  title: "Elementary School Tutoring in Folsom & Online | K–5",
+  description: "Explore fractions and equal groups with Arie Keuning. Request one-on-one K–5 math tutoring in Folsom, El Dorado Hills or online.",
+  service: "Elementary school math tutoring",
+  school: "elementary",
+  audience: "Elementary school (K–5)",
+  navigation: { courses: "Grade levels", lab: "Fraction lab", arie: "Meet Arie", faq: "FAQ" },
+}, {
+  slug: "middle-school-tutoring",
+  link: "Middle school tutoring",
+  title: "Middle School Tutoring in Folsom & Online | Grades 6–8",
+  description: "Balance equations and practice ratios, density and slope. Request one-on-one math and science tutoring for grades 6–8 in Folsom, El Dorado Hills or online.",
+  service: "Middle school math and science tutoring",
+  school: "middle",
+  audience: "Middle school (6–8)",
+  navigation: { courses: "Grades", lab: "Balance lab", arie: "Meet Arie", faq: "FAQ" },
+}, {
+  slug: "high-school-tutoring",
+  link: "High school tutoring",
+  title: "High School Tutoring in Folsom & Online | Grades 9–12",
+  description: "Explore quadratic graphs, chemistry and physics with Arie Keuning. Request high school math and science tutoring in Folsom, El Dorado Hills or online.",
+  service: "High school math and science tutoring",
+  school: "high",
+  audience: "High school (9–12)",
+  navigation: { courses: "Courses", lab: "Graph lab", arie: "Meet Arie", faq: "FAQ" },
 }];
 
 function renderPage(page, bundle) {
@@ -79,7 +106,9 @@ function renderPage(page, bundle) {
       priceSpecification: { "@type": "UnitPriceSpecification", price: business.hourlyRate,
         priceCurrency: "USD", unitCode: "HUR", unitText: "hour" } },
   };
-  const values = { rate, bundle, founder: business.founder, company: business.name, ...page.fields?.(read) };
+  if (page.audience) schema.audience = { "@type": "Audience", audienceType: page.audience };
+  const schedule = "/schedule-session.html?from=school";
+  const values = { rate, bundle, schedule, founder: business.founder, company: business.name, ...page.fields?.(read) };
   const content = read("pages/" + slug + ".html").replace(/{{(\w+)}}/g, (_, key) => {
     if (!values[key]) throw Error("Missing page field " + key);
     return values[key];
@@ -96,6 +125,7 @@ function renderPage(page, bundle) {
   <link rel="canonical" href="${url}">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/${page.stylesheet || "landing"}.css">
+  ${page.school ? '<link rel="stylesheet" href="/school.css">' : ""}
   ${page.extraStyle ? `<link rel="stylesheet" href="/science.css">
   <link rel="stylesheet" href="/${page.extraStyle}.css">` : ""}
   <meta property="og:type" content="website">
@@ -115,7 +145,7 @@ function renderPage(page, bundle) {
   ${page.inlineInquiry ? '<script defer src="/inquiry.js"></script>' : '<script defer src="/subject-page.js"></script>'}
   <script ${page.module ? 'type="module"' : "defer"} src="/${slug}.js"></script>
 </head>
-<body>
+<body${page.school ? ` data-school="${page.school}"` : ""}>
   ${fallback}
   <a href="#main" class="skip">Skip to content</a>
   <header>
@@ -123,11 +153,11 @@ function renderPage(page, bundle) {
     <nav aria-label="On this page">
       ${Object.entries(page.navigation).map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}
     </nav>
-    <a class="cta" href="#request">Request a Session</a>
+    <a class="cta" href="${page.school ? schedule : "#request"}">Request a Session</a>
   </header>
   <main id="main">
     ${content}
-    ${page.inlineInquiry ? "" : `<section class="last" id="request">
+    ${page.inlineInquiry || page.school ? "" : `<section class="last" id="request">
       <small>One-on-one ${subject} tutoring</small>
       <h2>What are you working on?</h2>
       <p>Tell Arie your grade level and topic. He’ll follow up to confirm a time.</p>

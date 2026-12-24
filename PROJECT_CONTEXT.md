@@ -60,4 +60,9 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Use horizontal launch 6,371 km above a sphere of radius 6,371 km with GM = 398,600.44 km³/s². Fit the complete bound trajectory, stop impacts at the surface, and explain when an escape path continues out of view. Keep illustrative sizes and time acceleration distinct from the physical calculations. Retain the shared projectile model’s equal spatial scales and assumptions.
 - Use editable Physics and carry only explicit Elementary, Middle school or High school choices. The initial example and combined AP & college choice leave level open. Preserve K–8 checks, both formats and the shared $50 hourly rate.
 
+## School landing pages
+
+- Use the three approved prototypes in `design-reference/School-Tutoring.zip` for `/elementary-tutoring`, `/middle-school-tutoring` and `/high-school-tutoring`. Preserve the cookie fractions, equation balance and vertex-form graph, three exercises per page, responsive layout and shared founder image.
+- Link the existing homepage level list and matching subject exercises. Keep the editable school level out of URLs and retain K–8 guardian checks. College and additional location pages require separate approval.
+
 See [PROGRESS.md](PROGRESS.md) for implementation status.

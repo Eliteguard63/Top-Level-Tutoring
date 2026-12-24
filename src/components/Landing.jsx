@@ -119,7 +119,10 @@ export function SubjectExplorer() {
     </div>
     <details id="services">
       <summary>All subjects and study skills by level</summary>
-      {levels.map(level => <p key={level.label}><strong>{level.label}</strong><br />{level.subjects.join(" · ")}</p>)}
+      {levels.map(level => <p key={level.label}>
+        <strong>{level.page ? <a href={level.page}>{level.label} →</a> : level.label}</strong>
+        <br />{level.subjects.join(" · ")}
+      </p>)}
       <p>Personalized lesson plans include guided practice, test preparation, study strategies and weekly goals.</p>
     </details>
   </section>;
@@ -156,6 +159,7 @@ export function Footer() {
       <a href="/biology-tutoring">Biology Tutoring</a>
       <a href="/chemistry-tutoring">Chemistry Tutoring</a>
       <a href="/physics-tutoring">Physics Tutoring</a>
+      {levels.filter(level => level.page).map(level => <a key={level.page} href={level.page}>{level.label}</a>)}
       <a href="/sacramento-tutoring">Service areas</a>
       <a href={`tel:${business.phone}`}>530-683-2309</a>
       <a href={`mailto:${business.email}`}>{business.email}</a>

@@ -1,0 +1,115 @@
+<section class="hero split">
+  <div>
+    <small>High School tutoring &nbsp; / &nbsp; 9–12</small>
+    <h1>Where does <br>the curve <br><b>turn?</b></h1>
+    <p>Move the vertex of a parabola. Can you make the curve touch the x-axis exactly once? Watch which part of the equation changes.</p>
+    <p>Bring a tough homework problem or a recent test. We’ll connect the graph, the equation and the reasoning you’ll need on your next exam.</p>
+    <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+    <span class="rate">{{rate}} · Folsom, El Dorado Hills or Zoom</span>
+  </div>
+
+  <div class="visual" id="lab">
+    <small>Graph lab &nbsp; / &nbsp; Vertex form</small>
+    <div id="formula"></div>
+    <svg viewBox="0 0 420 288" role="img" aria-labelledby="desc" text-anchor="middle" font-family="Arial,sans-serif"><title id="desc"></title><g id="plot"></g></svg>
+    <label class="tune">Shift right (h)
+      <input type="range" id="h" min="-4" max="4" value="2" step="1"><output id="horizontal" for="h"></output></label>
+    <label class="tune">Shift up (k)
+      <input type="range" id="k" min="-4" max="4" value="-4" step="1"><output id="vertical" for="k"></output></label>
+    <div role="status" id="hint"></div>
+    <div id="presets">
+      <button>Origin</button>
+      <button>Two roots</button>
+      <button>No roots</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>By course</small>
+  <h2>Try a problem.</h2>
+  <p>Choose a course and test your reasoning. If you get stuck, use the hint and try again.</p>
+  <div id="levels" role="group" aria-label="Practice topics" hidden>
+    <button aria-controls="example-0" data-initial>Algebra II</button>
+    <button aria-controls="example-1">Chemistry</button>
+    <button aria-controls="example-2">Physics</button>
+  </div>
+  <div class="split sample" id="example-0" data-subject="math">
+    <div>
+      <h3>Reading a quadratic</h3>
+      <p data-hint>The squared term is smallest when the expression inside the parentheses equals zero.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-0">
+      <small>Try one</small>
+      <h3 id="question-0">Where is the vertex of y = (x − 3)² + 2?</h3>
+      <div class="choices">
+        <button>(−3, 2)</button> <button data-correct>(3, 2)</button> <button>(3, −2)</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>At x = 3 the square is zero, so the minimum y is 2.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-1" data-subject="chemistry">
+    <div>
+      <h3>From grams to moles</h3>
+      <p data-hint>Write the molar mass as a conversion factor. Which way should it face to cancel grams?</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-1">
+      <small>Try one</small>
+      <h3 id="question-1">How many moles are in 36 g of water? Use 18 g/mol.</h3>
+      <div class="choices">
+        <button>0.5 mol</button> <button>18 mol</button> <button data-correct>2 mol</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>36 g ÷ 18 g/mol = 2 mol.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-2" data-subject="physics">
+    <div>
+      <h3>Forces and motion</h3>
+      <p data-hint>Sketch the forces, find the net force, then isolate acceleration in F = ma.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-2">
+      <small>Try one</small>
+      <h3 id="question-2">A 4 kg cart feels a net force of 12 N. What is its acceleration?</h3>
+      <div class="choices">
+        <button data-correct>3 m/s²</button> <button>8 m/s²</button> <button>48 m/s²</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>12 N divided by 4 kg gives 3 m/s².</p>
+    </div>
+  </div>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. I’ll ask you to pick one question you missed and talk me through the setup.</p>
+      <p>In chemistry, that might mean writing out every unit in a conversion. In physics, we might sketch a force diagram before choosing an equation. Then you’ll try a new problem on your own.</p>
+      <a href="{{schedule}}">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions families ask</h2>
+  <details><summary>Can I bring an old test?</summary><p>Yes. Bring the questions, your work and any teacher feedback. We’ll use them to choose what to practice first.</p></details>
+  <details><summary>What can we work on?</summary><p>Bring a topic from algebra, geometry, calculus, biology, chemistry or physics. Include the course level when you request a session.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet in Folsom or El Dorado Hills, or join by Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+</section>
+
+<section id="request" class="last">
+  <small>One-on-one high school tutoring</small>
+  <h2>What’s on your next test?</h2>
+  <p>Share your course, the topic and any upcoming exam date. Arie will follow up to confirm a time.</p>
+  <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+  <span class="rate">{{rate}} · Opens the scheduling form</span>
+</section>

@@ -1,0 +1,130 @@
+<section class="hero split">
+  <div>
+    <small>Elementary tutoring &nbsp; / &nbsp; K–5</small>
+    <h1>Can two pieces <br>make <b>one half?</b></h1>
+    <p>Ask your child to show you half a cookie. Then cut it into four pieces. How many would they take now?</p>
+    <p>In one-on-one math sessions, Arie helps your child connect pictures, numbers and the words they use to explain an answer.</p>
+    <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+    <span class="rate">{{rate}} · Folsom, El Dorado Hills or Zoom</span>
+  </div>
+
+  <div class="visual" id="lab">
+    <small>Fraction lab &nbsp; / &nbsp; Share a cookie</small>
+    <svg viewBox="-175 -150 350 300" role="img" aria-labelledby="desc">
+      <title id="desc"></title>
+      <defs>
+        <radialGradient id="bake">
+          <stop stop-color="#ffdc95"/>
+          <stop offset=".87" stop-color="#f5b35c"/>
+          <stop offset="1" stop-color="#cc7133"/>
+        </radialGradient>
+      </defs>
+      <circle r="144" fill="none" stroke="#60d5e2" stroke-dasharray="2 7"/>
+      <circle r="135" fill="#b8eff0"/>
+      <circle r="124" fill="#558897"/>
+      <g id="slices"></g>
+    </svg>
+    <div id="count"></div>
+    <p>Cut the cookie into equal pieces</p>
+    <div id="cuts">
+      <button value="2">2 pieces</button>
+      <button value="4">4 pieces</button>
+      <button value="8">8 pieces</button>
+    </div>
+    <p>
+      <button id="less" aria-label="Remove one highlighted piece">−</button>
+      Highlight pieces
+      <button id="more" aria-label="Highlight one more piece">+</button>
+    </p>
+    <div role="status" id="hint"></div>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>Math by grade level</small>
+  <h2>Try a problem together.</h2>
+  <p>Choose a grade, then ask your child how they found their answer.</p>
+  <div id="levels" role="group" aria-label="Grade level" hidden>
+    <button aria-controls="example-0">K–1</button>
+    <button aria-controls="example-1" data-initial>2–3</button>
+    <button aria-controls="example-2">4–5</button>
+  </div>
+  <div class="split sample" id="example-0">
+    <div>
+      <h3>Making ten</h3>
+      <p data-hint>Draw ten boxes and fill seven. Count the empty spots together.</p>
+      <a href="{{schedule}}">Request math help ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-0">
+      <small>Try one</small>
+      <h3 id="question-0">7 + ? = 10</h3>
+      <div class="choices">
+        <button>2</button> <button data-correct>3</button> <button>4</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>Count up from seven. Eight, nine, ten.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-1">
+    <div>
+      <h3>Equal groups</h3>
+      <p data-hint>Draw three bags. Put four dots in each bag and count by fours.</p>
+      <a href="{{schedule}}">Request math help ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-1">
+      <small>Try one</small>
+      <h3 id="question-1">3 bags of 4 apples. How many apples?</h3>
+      <div class="choices">
+        <button>7</button> <button data-correct>12</button> <button>16</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>Add one group at a time. 4 + 4 + 4 = 12.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-2">
+    <div>
+      <h3>Fractions of a set</h3>
+      <p data-hint>Split twelve counters into four equal groups. Circle three groups.</p>
+      <a href="{{schedule}}">Request math help ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-2">
+      <small>Try one</small>
+      <h3 id="question-2">What is ¾ of 12?</h3>
+      <div class="choices">
+        <button>3</button> <button>8</button> <button data-correct>9</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>Each fourth has 3 counters. Three fourths have 3 × 3 = 9.</p>
+    </div>
+  </div>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. I like to start with a question your child can answer, even if it’s just “Which part looks familiar?”</p>
+      <p>If 7 × 6 feels like a guess, we can draw five rows of six and add two more rows. Then I’ll ask your child to show me how they’d solve 8 × 6.</p>
+      <a href="{{schedule}}">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions families ask</h2>
+  <details><summary>What should I bring?</summary><p>Bring a recent worksheet or a problem your child found difficult. Leave their attempts visible so we can see where they got stuck.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet in Folsom or El Dorado Hills, or join by Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+  <details><summary>Who should make the request?</summary><p>For grades K–8, a parent or guardian must submit the request using their own contact information.</p></details>
+</section>
+
+<section id="request" class="last">
+  <small>One-on-one elementary tutoring</small>
+  <h2>Where does your child get stuck?</h2>
+  <p>Parents and guardians, use your own contact details and share your child’s grade and one tricky topic. Arie will follow up to confirm a time.</p>
+  <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+  <span class="rate">{{rate}} · Opens the scheduling form</span>
+</section>

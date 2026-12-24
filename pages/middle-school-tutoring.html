@@ -1,0 +1,113 @@
+<section class="hero split">
+  <div>
+    <small>Middle School tutoring &nbsp; / &nbsp; 6–8</small>
+    <h1>What keeps <br>an equation <br><b>in balance?</b></h1>
+    <p>Each mint block weighs the same amount. Change the value of x until both sides of the scale weigh exactly the same.</p>
+    <p>In one-on-one sessions, Arie helps students turn diagrams into equations and explain why each step works.</p>
+    <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+    <span class="rate">{{rate}} · Folsom, El Dorado Hills or Zoom</span>
+  </div>
+
+  <div class="visual" id="lab">
+    <small>Balance lab &nbsp; / &nbsp; Solve for x</small>
+    <div id="formula"></div>
+    <svg viewBox="0 0 420 244" role="img" aria-labelledby="desc" text-anchor="middle" font-family="Arial,sans-serif"><title id="desc"></title><g id="plot"></g></svg>
+    <label class="tune">Block weight (x)
+      <input type="range" id="x" min="0" max="10" value="2" step="1"><output id="value" for="x"></output></label>
+    <div role="status" id="hint"></div>
+    <div id="presets">
+      <button>2x + 3 = 11</button>
+      <button>3x + 2 = 20</button>
+      <button>2x + 5 = 21</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>By grade</small>
+  <h2>Try a problem.</h2>
+  <p>Choose a grade and test your reasoning. If you get stuck, use the hint and try again.</p>
+  <div id="levels" role="group" aria-label="Practice topics" hidden>
+    <button aria-controls="example-0" data-initial>Grade 6</button>
+    <button aria-controls="example-1">Grade 7</button>
+    <button aria-controls="example-2">Grade 8</button>
+  </div>
+  <div class="split sample" id="example-0">
+    <div>
+      <h3>Unit rates</h3>
+      <p data-hint>Find the cost of one notebook before scaling up to five.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-0">
+      <small>Try one</small>
+      <h3 id="question-0">Three notebooks cost $6. At the same rate, what do five cost?</h3>
+      <div class="choices">
+        <button>$8</button> <button data-correct>$10</button> <button>$12</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>Each costs $2, so five cost $10.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-1">
+    <div>
+      <h3>Science in the lab</h3>
+      <p data-hint>Density tells us how much mass fits in each unit of volume. Divide mass by volume.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-1">
+      <small>Try one</small>
+      <h3 id="question-1">A rock has mass 60 g and volume 20 cm³. What is its density?</h3>
+      <div class="choices">
+        <button data-correct>3 g/cm³</button> <button>40 g/cm³</button> <button>80 g/cm³</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>60 g ÷ 20 cm³ = 3 g/cm³.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-2">
+    <div>
+      <h3>Slope from two points</h3>
+      <p data-hint>Compare the change in y with the change in x, moving in the same direction for both.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-2">
+      <small>Try one</small>
+      <h3 id="question-2">What is the slope through (1, 2) and (4, 8)?</h3>
+      <div class="choices">
+        <button>6</button> <button>3</button> <button data-correct>2</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>The rise is 6 and the run is 3. The slope is 6 ÷ 3 = 2.</p>
+    </div>
+  </div>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. When a student tells me they’re lost, I ask them to point to the last step that made sense.</p>
+      <p>For an equation like 2x + 3 = 11, we can take three units off both sides of a scale. Once the two blocks weigh eight together, each must weigh four. Then we try it on paper.</p>
+      <a href="{{schedule}}">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Before middle school tutoring</h2>
+  <details><summary>What should I bring?</summary><p>Bring a recent worksheet or a problem your child found difficult. Leave their attempts visible so we can see where they got stuck.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet in Folsom or El Dorado Hills, or join by Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+  <details><summary>Who should make the request?</summary><p>For grades K–8, a parent or guardian must submit the request using their own contact information.</p></details>
+</section>
+
+<section id="request" class="last">
+  <small>One-on-one middle school tutoring</small>
+  <h2>Which step feels tricky?</h2>
+  <p>Parents and guardians, use your own contact details and share your child’s grade and one tricky topic. Arie will follow up to confirm a time.</p>
+  <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+  <span class="rate">{{rate}} · Opens the scheduling form</span>
+</section>
