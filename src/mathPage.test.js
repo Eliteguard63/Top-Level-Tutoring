@@ -20,7 +20,10 @@ beforeEach(() => {
     disconnect() {}
   };
   sessionStorage.clear();
-  jest.isolateModules(() => require("../public/math-tutoring"));
+  jest.isolateModules(() => {
+    require("../public/subject-page");
+    require("../public/math-tutoring");
+  });
 });
 
 afterEach(() => {

@@ -59,7 +59,7 @@ function Biology() {
   </>;
 }
 
-function Chemistry() {
+function Chemistry({ standalone }) {
   const [name, setName] = useState("Water");
   const [space, setSpace] = useState(false);
   const [selected, setSelected] = useState(molecules.Water.initialAtom);
@@ -96,15 +96,16 @@ function Chemistry() {
         <p className="prompt">{fact}</p>
       </div>
     </div>
-    <details><summary>How to read these models</summary>
+    <details><summary>{standalone ? "About the models" : "How to read these models"}</summary>
+      {standalone && <p>The benzene glow illustrates delocalized π density above and below the ring. It is a schematic illustration, not a quantitative orbital calculation.</p>}
       <p>Each molecule shows one RDKit MMFF model. Angles use the coordinates of the three labeled atoms. They can differ from measurements. For example, water measures about 104.5° experimentally and 104.0° in this model. Use CO₂ to study its linear shape only. Its modeled bonds are too long.</p>
       <p>Space-filling spheres approximate van der Waals radii. Shading and colors are illustrative. A dashed line alongside a solid bond marks aromatic bonding.</p>
     </details>
   </>;
 }
 
-export default function Laboratory({ subject }) {
+export default function Laboratory({ subject, standalone }) {
   return <div className="stem-lab">
-    {subject === "Biology" ? <Biology /> : <Chemistry />}
+    {subject === "Biology" ? <Biology /> : <Chemistry standalone={standalone} />}
   </div>;
 }

@@ -1,0 +1,160 @@
+<section class="split hero">
+  <div>
+    <small>Chemistry tutoring &nbsp; / &nbsp; Greater Sacramento</small>
+    <h1>See how <br><b>chemistry <br>fits together.</b></h1>
+    <p class="lead">From balancing your first equation to tracing electrons through an organic reaction, work one-on-one with Arie to see why each step works.</p>
+    <a class="cta" href="#request">Request a Session &nbsp; ↗</a>
+    <span class="rate">{{rate}} · In Folsom, El Dorado Hills or online</span>
+  </div>
+  <div class="visual">
+    <small>Benzene &nbsp; / &nbsp; C₆H₆ &nbsp; / &nbsp; Drag to rotate</small>
+    <canvas width="690" height="500" id="ring" tabindex="0" aria-describedby="caption"
+      aria-label="A planar six-carbon benzene ring with one hydrogen on each carbon. Use arrow keys to rotate."></canvas>
+    <div class="readout" hidden>
+      <button id="cloud" aria-pressed="true">π electron cloud</button>
+      <button id="rotate">Pause</button>
+      <button id="home">Reset</button>
+    </div>
+    <p id="caption" role="status">Six π electrons are shared across the ring. The glow sketches their density above and below the carbon plane.</p>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>Explore by course</small>
+  <h2>Bring the problem that stumped you.</h2>
+  <div id="levels" role="group" aria-label="Course" hidden>
+    <button aria-controls="foundations">Foundations</button>
+    <button aria-controls="high">High school</button>
+    <button aria-controls="advanced">AP &amp; college</button>
+    <button aria-controls="organic">Organic</button>
+  </div>
+  <div class="sample split" id="foundations">
+    <div>
+      <h3>Where does the salt go?</h3>
+      <p>Explore atoms, mixtures and changes of state with examples from the kitchen.</p>
+      <a href="#request"><b>Request chemistry help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-0">
+      <small>Try one</small>
+      <p id="quiz-0">Salt dissolves in water. What happens to the salt?</p>
+      <button>It disappears</button><button data-correct>It spreads out</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Dissolved salt is still there. Its ions spread through the water.</p>
+    </div>
+  </div>
+  <div class="sample split" id="high">
+    <div>
+      <h3>How do you balance an equation?</h3>
+      <p>Count atoms, compare mole ratios and connect a balanced reaction to the amounts you measure.</p>
+      <a href="#request"><b>Request chemistry help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-1">
+      <small>Try one</small>
+      <p id="quiz-1">2H₂ + O₂ → ? H₂O. Which coefficient balances the equation?</p>
+      <button data-correct>2</button><button>4</button><button>1</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Two water molecules contain four hydrogen atoms and two oxygen atoms, matching the left side.</p>
+    </div>
+  </div>
+  <div class="sample split" id="advanced">
+    <div>
+      <h3>What changes at equilibrium?</h3>
+      <p>Connect particle diagrams to equilibrium, acids and bases, and reaction rates.</p>
+      <a href="#request"><b>Request chemistry help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-2">
+      <small>Try one</small>
+      <p id="quiz-2">At dynamic equilibrium, what must be equal?</p>
+      <button>Concentrations</button><button data-correct>Forward and reverse rates</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>The rates match. Concentrations stay constant, but they can differ from one another.</p>
+    </div>
+  </div>
+  <div class="sample split" id="organic">
+    <div>
+      <h3>Where do the electrons go?</h3>
+      <p>Practice resonance, stereochemistry and mechanisms by following one electron pair at a time.</p>
+      <a href="#request"><b>Request chemistry help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-3">
+      <small>Try one</small>
+      <p id="quiz-3">In a proton transfer, where does the curved arrow from the base start?</p>
+      <button data-correct>At an electron pair</button><button>At the proton</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>An arrow starts at the electrons that move. Here the base donates a pair to form a bond to the proton.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band split" id="polarity">
+  <div>
+    <small>Mini lesson &nbsp; / &nbsp; Polarity</small>
+    <h2>Two polar bonds.<br>One polar molecule?</h2>
+    <p>Compare the arrows pointing toward oxygen. If the two pulls cancel, the molecule has no net dipole.</p>
+    <div class="modes" hidden>
+      <button id="water" aria-pressed="true">Water · H₂O</button>
+      <button id="carbon" aria-pressed="false">Carbon dioxide · CO₂</button>
+    </div>
+    <div aria-live="polite">
+      <p id="water-reason">Water is bent. The sideways pulls cancel, but both bonds pull upward in this view. Water is polar.</p>
+      <p id="carbon-reason">Carbon dioxide is linear. The two bonds pull equally in opposite directions, so the molecule is nonpolar.</p>
+    </div>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 460 260" role="img" aria-label="Water at 104.5 degrees with a net dipole toward oxygen" id="water-diagram">
+      <path stroke="#c1d6eb" stroke-width="8" d="M114 195L230 105L346 195"/>
+      <circle cx="114" cy="195" r="28" fill="#dbeeff"/>
+      <circle cx="346" cy="195" r="28" fill="#dbeeff"/>
+      <circle cx="230" cy="105" r="28" fill="#ff615f"/>
+      <path stroke="#57f3dc" stroke-width="4" d="M119 155L186 99M341 155L274 99"/>
+      <path fill="#57f3dc" transform="translate(186 99) rotate(-39.89)" d="M0 0L-13 -7V7Z"/>
+      <path fill="#57f3dc" transform="translate(274 99) rotate(-140.11)" d="M0 0L-13 -7V7Z"/>
+      <path stroke="#ffc66b" stroke-width="4" d="M230 67V16"/>
+      <path fill="#ffc66b" d="M230 16l-7 13h14Z"/>
+      <text x="114" y="202">H</text><text x="346" y="202">H</text><text x="230" y="112">O</text>
+      <text x="230" y="212" fill="#ffc66b">104.5°</text>
+    </svg>
+    <svg viewBox="0 0 460 260" role="img" aria-label="Carbon dioxide at 180 degrees with zero net dipole" id="carbon-diagram" hidden>
+      <path stroke="#c1d6eb" stroke-width="8" d="M75 105H385M75 120H385"/>
+      <circle cx="75" cy="112" r="28" fill="#ff615f"/>
+      <circle cx="385" cy="112" r="28" fill="#ff615f"/>
+      <circle cx="230" cy="112" r="28" fill="#899ab2"/>
+      <path stroke="#57f3dc" stroke-width="4" d="M195 62H75M265 62H385"/>
+      <path fill="#57f3dc" d="M75 62l13 -7v14ZM385 62l-13 -7v14Z"/>
+      <text x="75" y="119">O</text><text x="385" y="119">O</text><text x="230" y="119">C</text>
+      <text x="230" y="202" fill="#ffc66b">180° · Net pull = 0</text>
+    </svg>
+    <p>Teal arrows show bond polarity. Gold shows the net pull.</p>
+  </div>
+</section>
+
+<section class="band" id="lab">
+  <small>Interactive molecule lab</small>
+  <h2>Turn the molecule around.</h2>
+  <p class="lead">Choose one of eight molecules. Drag to rotate, select an atom to inspect its bonds, or switch to space filling to see how much room the atoms take up.</p>
+  <div class="site" id="chemistry-root" data-bundle="{{bundle}}">
+    <p>Compare water, methane, ammonia, ethane, carbon dioxide, benzene, caffeine and glucose. The benzene glow is a schematic illustration of π density, not a quantitative orbital calculation.</p>
+  </div>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. When we sit down together, I’ll ask you to show me the last line of your work that made sense.</p>
+      <p>If balancing an equation is the sticking point, we’ll count atoms together on both sides. Then you’ll try a different problem and walk me through your reasoning.</p>
+      <a href="#request">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions families ask</h2>
+  <details><summary>What should I bring?</summary><p>Bring a homework problem, a recent quiz or a topic you’d like to understand. For AP Chemistry or college chemistry, include the course name so Arie can see where to start.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet at an agreed location in <a href="/sacramento-tutoring">Greater Sacramento</a>, subject to availability, or join by Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+  <details><summary>Who should make the request?</summary><p>For grades K–8, a parent or guardian must submit the request using their own contact information.</p></details>
+</section>

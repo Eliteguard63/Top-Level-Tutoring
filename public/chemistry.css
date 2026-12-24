@@ -1,0 +1,53 @@
+body { background:radial-gradient(ellipse 45% 570px at 73% 270px,#094549,transparent),#061326 }
+.hero { padding:clamp(45px,5vw,94px) 0 }
+h1 { font-size:clamp(43px,5.6vw,94px) }
+.lead { max-width:48ch }
+.visual { text-align:center }
+#ring { display:block; width:100%; aspect-ratio:1.38; height:auto; background:radial-gradient(ellipse,#116b7544,transparent 69%); cursor:grab; touch-action:pan-y pinch-zoom }
+#ring:active { cursor:grabbing }
+.visual .readout { justify-content:center; gap:8px; flex-wrap:wrap }
+.visual .readout[hidden] { display:flex !important; visibility:hidden }
+.visual p { font-size:14px; margin-bottom:0 }
+.modes { display:flex; gap:8px; flex-wrap:wrap }
+.modes button { border-radius:30px }
+.visual button[aria-pressed=true],.modes button[aria-pressed=true] { border-color:var(--mint); color:var(--mint); background:#10444e }
+.sample { min-height:270px }
+.diagram { background:radial-gradient(ellipse,#133d5e,#0a2037); border-radius:16px; padding:20px }
+.diagram svg { width:100%; display:block; text-anchor:middle; font:bold 20px Arial,sans-serif; fill:#051329 }
+.diagram p { text-align:center; font-size:14px; margin:0 }
+.faq a { text-decoration:underline }
+#lab .lead { max-width:62ch }
+#chemistry-root.pending { min-height:580px }
+#lab .stem-lab .lab { border-radius:14px }
+#lab .stem-lab figure:before { display:none }
+#lab .stem-lab .controls button { font-weight:600 }
+#lab .stem-lab .panel { padding:clamp(18px,2vw,34px) }
+#lab .stem-lab h3 { font-size:32px; margin:14px 0 25px }
+#lab .stem-lab label { font-size:15px }
+#lab .stem-lab select { margin-bottom:4px }
+#lab .stem-lab .tog button { padding:8px 5px }
+#lab .stem-lab .legend { gap:10px }
+#lab .legend span { display:flex; align-items:center }
+#lab .stem-lab .legend i { width:20px; height:3px; border-radius:1px }
+#lab .stem-lab .prompt { line-height:1.45 }
+#lab .stem-lab .desc { font-size:14px }
+@media(max-width:860px) {
+  h1 { font-size:clamp(43px,10vw,72px) }
+  .visual button { font-size:13px; padding:8px 10px }
+  .diagram { padding:10px }
+  #levels button { font-size:14px }
+  .sample { gap:20px }
+  #chemistry-root.pending { min-height:940px }
+  #lab .stem-lab figure { height:clamp(412px,100vw,515px) }
+  #lab .stem-lab .panel { padding:20px }
+  #lab .stem-lab .controls button { font-size:13px; padding:7px 10px }
+}
+@media(max-width:410px) {
+  #lab .stem-lab .controls button { font-size:12px }
+  #lab .stem-lab .panel { padding:16px }
+  #lab .stem-lab .legend { font-size:11px }
+  #lab .stem-lab .top { font-size:10px }
+}
+@media(max-width:375px) {
+  #lab .stem-lab .controls button { font-size:11px }
+}

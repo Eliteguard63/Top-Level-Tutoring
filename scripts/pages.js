@@ -25,6 +25,15 @@ const pages = [{
   fields: region.fields,
   credits: region.credits,
   inlineInquiry: true,
+}, {
+  slug: "chemistry-tutoring",
+  link: "Chemistry Tutoring",
+  title: "Chemistry Tutoring in Greater Sacramento & Online",
+  description: "Practice general chemistry, AP Chemistry and organic chemistry with Arie Keuning. Explore molecular models and request one-on-one help in person or online.",
+  service: "Chemistry tutoring",
+  subject: "chemistry",
+  navigation: { courses: "Courses", lab: "Molecule lab", arie: "Meet Arie", faq: "FAQ" },
+  extraStyle: "chemistry",
 }];
 
 function renderPage(page, bundle) {
@@ -67,6 +76,7 @@ function renderPage(page, bundle) {
   <link rel="canonical" href="${url}">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/${page.stylesheet || "landing"}.css">
+  ${page.extraStyle ? `<link rel="stylesheet" href="/${page.extraStyle}.css">` : ""}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${business.name}">
   <meta property="og:url" content="${url}">
@@ -81,7 +91,7 @@ function renderPage(page, bundle) {
   <meta name="twitter:image:alt" content="${business.founder} speaking at an education panel">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   ${pixel}
-  ${page.inlineInquiry ? '<script defer src="/inquiry.js"></script>' : ""}
+  ${page.inlineInquiry ? '<script defer src="/inquiry.js"></script>' : '<script defer src="/subject-page.js"></script>'}
   <script defer src="/${slug}.js"></script>
 </head>
 <body>

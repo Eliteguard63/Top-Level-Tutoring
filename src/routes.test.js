@@ -54,6 +54,8 @@ test.each([
   ["/math-tutoring?utm_source=test", "text/html", "Math finally"],
   ["/sacramento-tutoring", "text/html", "Local expertise."],
   ["/sacramento-tutoring?utm_source=test", "text/html", "Greater Sacramento"],
+  ["/chemistry-tutoring", "text/html", "See how"],
+  ["/chemistry-tutoring?utm_source=test", "text/html", "Organic"],
   ["/schedule-session.html", "text/html", "Request a Tutoring Session"],
   ["/privacy-policy.html", "text/html", "Privacy Policy"],
   ["/thank-you.html", "text/html", "noindex"],
