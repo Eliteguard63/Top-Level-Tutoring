@@ -44,6 +44,16 @@ const pages = [{
   navigation: { courses: "Courses", lab: "DNA lab", arie: "Meet Arie", faq: "FAQ" },
   extraStyle: "biology",
   module: true,
+}, {
+  slug: "physics-tutoring",
+  link: "Physics Tutoring",
+  title: "Physics Tutoring in Greater Sacramento & Online",
+  description: "Explore mechanics, forces and energy with Arie Keuning. Request one-on-one high school, AP or college physics tutoring in Folsom, El Dorado Hills or online.",
+  service: "Physics tutoring",
+  subject: "physics",
+  navigation: { courses: "Courses", lab: "Projectile lab", arie: "Meet Arie", faq: "FAQ" },
+  extraStyle: "physics",
+  module: true,
 }];
 
 function renderPage(page, bundle) {

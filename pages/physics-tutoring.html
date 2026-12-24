@@ -1,0 +1,129 @@
+<section class="split hero">
+  <div>
+    <small>Physics tutoring &nbsp; / &nbsp; Greater Sacramento</small>
+    <h1>What keeps <br>a satellite <br><b>in orbit?</b></h1>
+    <p class="lead">Gravity pulls it down. Its sideways speed keeps it missing Earth. Try changing that speed, then work through the physics with Arie.</p>
+    <a class="cta" href="#request">Request a Session &nbsp; ↗</a>
+    <span class="rate">{{rate}} · In Folsom, El Dorado Hills or online</span>
+  </div>
+  <div class="visual">
+    <small>Orbital mechanics &nbsp; / &nbsp; Earth</small>
+    <canvas id="orbit" width="660" height="400" role="img" aria-describedby="report"
+      aria-label="Satellite trajectory around Earth, viewed from above the orbital plane"></canvas>
+    <div id="flightbox">
+      <label for="v">Launch speed <b id="val">6.12 km/s</b></label>
+      <input type="range" min="3" max="9" step=".01" id="v" value="6.12" disabled>
+      <div class="readout" hidden>
+        <button id="fall">Impact</button>
+        <button id="circ">Circular</button>
+        <button id="esc">Escape</button>
+        <button id="go">Pause</button>
+      </div>
+      <p id="report" aria-live="polite" aria-atomic="true"><b>Elliptical</b> · The satellite slows as it climbs and speeds up as it falls back.</p>
+      <details>
+        <summary>How the orbit works</summary>
+        <p>Launch horizontally 6,371 km above Earth’s surface, 12,742 km from its center. The dotted line predicts the path and the bright arc follows the satellite.</p>
+        <p>At this distance, circular speed is √(GM/r), about 5.59307 km/s. Escape speed is √2 times that value, about 7.90979 km/s. The presets use the exact thresholds. At escape speed the path is parabolic. Above it the path is hyperbolic.</p>
+        <p>This accelerated model treats Earth as a sphere and ignores air resistance and other bodies. The view fits each bound orbit and time runs faster for longer periods. Earth’s surface is illustrated, and the Earth and satellite symbols may be enlarged for visibility.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>Explore by course</small>
+  <h2>Bring the problem that stumped you.</h2>
+  <div id="levels" role="group" aria-label="Course" hidden>
+    <button aria-controls="elementary">Elementary</button>
+    <button aria-controls="middle">Middle school</button>
+    <button aria-controls="high">High school</button>
+    <button aria-controls="advanced">AP &amp; college</button>
+  </div>
+  <div class="sample split" id="elementary">
+    <div>
+      <h3>What slows a toy car down?</h3>
+      <p>Explore pushes, pulls and motion using objects you can test at home.</p>
+      <a href="#request"><b>Request physics help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-0">
+      <small>Try one</small>
+      <p id="quiz-0">On which surface will a toy car usually roll farther after the same push?</p>
+      <button>Thick carpet</button><button data-correct>Smooth tile</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>The soft carpet deforms under the wheels and slows the car more quickly.</p>
+    </div>
+  </div>
+  <div class="sample split" id="middle">
+    <div>
+      <h3>Can a force change direction?</h3>
+      <p>Connect speed, direction and acceleration using a ball on a string.</p>
+      <a href="#request"><b>Request physics help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-1">
+      <small>Try one</small>
+      <p id="quiz-1">A ball moves in a circle at constant speed. Which way does its acceleration point?</p>
+      <button>Straight ahead</button><button>Outward</button><button data-correct>Toward the center</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Its velocity changes direction, so it accelerates toward the center.</p>
+    </div>
+  </div>
+  <div class="sample split" id="high">
+    <div>
+      <h3>How long does a fall take?</h3>
+      <p>Separate horizontal and vertical motion to solve projectile problems.</p>
+      <a href="#request"><b>Request physics help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-2">
+      <small>Try one</small>
+      <p id="quiz-2">One ball is dropped and another launched horizontally from the same height at the same moment. Ignore drag. Which lands first?</p>
+      <button data-correct>They tie</button><button>Dropped ball</button><button>Launched ball</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Both start with zero vertical velocity and have the same vertical acceleration.</p>
+    </div>
+  </div>
+  <div class="sample split" id="advanced">
+    <div>
+      <h3>Why do higher circular orbits take longer?</h3>
+      <p>Connect Newton’s law of gravitation to circular motion and orbital energy.</p>
+      <a href="#request"><b>Request physics help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-3">
+      <small>Try one</small>
+      <p id="quiz-3">If orbital radius doubles, what happens to circular speed around the same planet?</p>
+      <button data-correct>Divides by √2</button><button>Doubles</button><button>Halves</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Equating GMm/r² and mv²/r gives v = √(GM/r). At twice the radius, the satellite moves more slowly around a longer path.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band site" id="lab">
+  <small>Interactive physics lab</small>
+  <h2>Same throw. Different planet.</h2>
+  <p class="lead">Launch a ball on Earth, then try the Moon with the same speed and angle. What changes about the flight?</p>
+  <div id="physics-root" data-subject="Physics" data-bundle="{{bundle}}">
+    <p>With level ground and no air resistance, horizontal velocity stays constant. Weaker gravity gives the same upward launch more time in the air, a higher peak and a longer range.</p>
+  </div>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. When we sit down together, I’ll ask you to show me the last line of your work that made sense.</p>
+      <p>If a force problem has you stuck, we’ll sketch the object and draw one arrow for each force acting on it. Then you’ll try a different problem and walk me through your reasoning.</p>
+      <a href="#request">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions families ask</h2>
+  <details><summary>What should I bring?</summary><p>Bring a homework problem, a recent quiz or a topic you’d like to understand. Whether you’re studying kinematics in high school or Newton’s laws in AP Physics, your work so far helps Arie see where to start.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet at an agreed location in <a href="/sacramento-tutoring">Greater Sacramento</a>, subject to availability, or join Arie for online physics tutoring via Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+  <details><summary>Who should make the request?</summary><p>For grades K–8, a parent or guardian must submit the request using their own contact information.</p></details>
+</section>
