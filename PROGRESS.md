@@ -18,7 +18,8 @@ The site uses React 18, Create React App, Tailwind CSS and Framer Motion. Schedu
 
 - Phase 1B production build passed. All 62 tests passed, including 48 mocked path/level/format combinations, guardian checks, Back navigation, retries, Pixel events, quiz progress and review fallbacks. No live inquiries or analytics were sent during tests.
 - Local preview and `/api/google-reviews` returned HTTP 200 without redirects. The deployed Vercel endpoint returned live Places JSON. CRA proxies to it, so no local Places key is needed. The local GET handler passed separate mocked checks for missing configuration, upstream errors and JSON success.
-- The preview at `http://localhost:3000` still uses a process-only localhost fallback. Standard `npm start` previously failed with an empty `allowedHosts[0]`. No permanent startup fix was applied.
+- Resolved Windows startup. With the proxy enabled, CRA 5 passed an empty `allowedHosts[0]` when it could not select a private LAN address. `npm start` now runs `scripts/start.js`, which defaults to loopback and supplies `localhost` for a missing allowlist entry. Recheck this CRA-specific launcher when upgrading React Scripts.
+- Verified a fresh `npm start` at `http://localhost:3000`. The homepage and reviews API returned HTTP 200 with the expected HTML and live JSON. Both rejected an untrusted Host header. The production build and all 62 tests passed again.
 - Warnings remain for deprecated Node and webpack dev-server APIs, outdated Browserslist data and an unmatched Tailwind safelist pattern.
 - Verify live Formspree delivery, Meta attribution, browser rendering, responsive layouts and embedded video pricing before release. Large media and broad Tailwind safelisting remain performance concerns.
 
