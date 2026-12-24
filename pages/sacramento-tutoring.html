@@ -1,0 +1,145 @@
+<section class="wrap split intro" id="region">
+  <div>
+    <small>Greater Sacramento &nbsp; / &nbsp; Tutoring</small>
+    <h1>Local expertise. <br><b>Greater <br>possibilities.</b></h1>
+    <p>One-on-one math and science tutoring for students across Greater Sacramento, from elementary school through college.</p>
+    <p>Meet in person at a location we agree on together, or join online from anywhere.</p>
+    <a class="cta" href="#request">Request a Session &nbsp; →</a>
+    <div class="minor">{{rate}} &nbsp; · &nbsp; In person or online</div>
+  </div>
+  <div>
+    <div class="map still">
+      <small class="caption">Explore the region</small>
+      <div class="viewport" role="region" aria-label="Community map, scroll horizontally on small screens">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 100 1150 810" role="group"
+            aria-label="Interactive Greater Sacramento map. Choose a marker or use the community list below.">
+          <defs>
+            <pattern id="mesh" width="50" height="50" patternUnits="userSpaceOnUse">
+              <path d="M0 50V0H50" fill="none" stroke="#9bd6ff" opacity=".13"/>
+            </pattern>
+            <filter id="blur" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
+          <image href="/sacramento-terrain.png" width="1154" height="1008" preserveAspectRatio="none"/>
+          <rect width="1150" height="1000" fill="url(#mesh)"/>
+          <path d="{{water}}" fill="#1764a0" stroke="#42aefa" stroke-width="2" stroke-linejoin="round"/>
+          <g font-family="monospace" fill="#9bdcff" font-size="19"><text x="746" y="314" font-style="italic">Folsom Lake</text><text x="89" y="525" transform="rotate(-70 89 525)" font-style="italic">Sacramento River</text><text x="1088" y="178">N</text><path fill="#bcddff" d="M1094 126l-10 30 10-6 10 6z"/></g>
+          {{markers}}
+        </svg>
+      </div>
+      <div class="row">
+        <span id="read" role="status">Select a marker or use the list below</span>
+        <button type="button" id="pause" hidden>Play glow</button>
+      </div>
+    </div>
+    <label for="town">Find your community</label>
+    <select id="town">
+      <option value="">Select a town</option>
+      {{towns}}
+      <option>Another community</option>
+    </select>
+    <noscript>
+      <p>Communities shown on the map include {{communityList}}. Inquiries from other communities are welcome too.</p>
+    </noscript>
+  </div>
+</section>
+
+<section id="subjects" class="wrap block">
+  <small>Elementary through college</small>
+  <h2 id="heading">What are you working on?</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Explore subjects" hidden>
+    <button aria-controls="math">Math</button>
+    <button aria-controls="biology">Biology</button>
+    <button aria-controls="chemistry">Chemistry</button>
+    <button aria-controls="physics">Physics</button>
+  </div>
+  <div class="panel">
+    <div id="examples" aria-live="polite">
+      <div id="math">
+        <h3>Why does a negative slope go downhill?</h3>
+        <p>Plot two points and follow the change in height as you move right. Then use that same idea to read the slope of a curve.</p>
+      </div>
+      <div id="biology">
+        <h3>How does a cell copy its DNA?</h3>
+        <p>Trace the two strands and use the base-pairing rules to predict the matching sequence.</p>
+      </div>
+      <div id="chemistry">
+        <h3>Why is water bent?</h3>
+        <p>Compare water and methane in three dimensions. Look at how lone pairs affect the shape around oxygen.</p>
+      </div>
+      <div id="physics">
+        <h3>Does gravity stop at the top of a throw?</h3>
+        <p>Pause a projectile at its highest point. Compare the direction of its velocity with the direction of its acceleration.</p>
+      </div>
+    </div>
+    <a href="#request" id="help"><b>Request a Session ↗</b></a>
+    <a href="/math-tutoring" id="math-link">Explore Math Tutoring →</a>
+  </div>
+</section>
+
+<div class="light" id="arie">
+  <section class="wrap split">
+    <img loading="lazy" decoding="async" width="4032" height="3024" src="/arie-keuning.jpg" alt="Arie Keuning speaking at a panel">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student at Folsom Lake College. One of my favorite questions to ask a student is, “Where did the problem stop making sense?”</p>
+      <p>Bring a homework problem or a recent quiz. We’ll work through the tricky step together, then you’ll try a new example and explain it in your own words.</p>
+      <a href="#request">Talk with Arie ↗</a>
+    </div>
+  </section>
+</div>
+
+<section class="wrap split" id="request">
+  <div>
+    <small>In person &amp; online &nbsp; / &nbsp; {{rate}}</small>
+    <h2>Let’s talk about a session.</h2>
+    <p>Tell Arie what you need help with. You’ll work out timing and meeting details by phone before a session is confirmed.</p>
+    <details>
+      <summary>Can we meet in my town?</summary>
+      <p>You’re welcome to inquire from any community. In-person sessions take place at a mutually agreed location, subject to scheduling and availability.</p>
+    </details>
+    <details>
+      <summary>How does online tutoring work?</summary>
+      <p>Join Arie on Zoom from any community and work through problems together on an interactive whiteboard. The rate is the same as meeting in person.</p>
+    </details>
+    <details>
+      <summary>Who should get in touch?</summary>
+      <p>For students in kindergarten through eighth grade, a parent or guardian must make the request using their own contact information.</p>
+    </details>
+  </div>
+  <div id="schedule-contact" class="panel">
+    <h3>Request by phone or email</h3>
+    <p>Call <a href="tel:+15306832309">530-683-2309</a> or email <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>. For K–8, a parent or guardian must get in touch.</p>
+  </div>
+  <template id="schedule-template">
+    <form class="panel" data-schedule method="post" action="{{action}}">
+      <small>Session inquiry</small>
+      <label for="city">Community (optional)</label>
+      <input id="city" name="community" placeholder="Your town" maxlength="65">
+      <label for="level">Student level</label>
+      <select id="level" name="level" required>{{levels}}</select>
+      <label for="sub">Subject</label>
+      <select id="sub" name="subject">
+        <option>Help me decide</option>
+        <option>Math</option>
+        <option>Biology</option>
+        <option>Chemistry</option>
+        <option>Physics</option>
+      </select>
+      <label for="format">Preferred format</label>
+      <select id="format" name="tutoringFormat">{{formats}}</select>
+      <button type="button" id="go" class="cta" data-continue aria-controls="contact-details">Continue →</button>
+      <fieldset id="contact-details" data-contact disabled hidden>
+        <legend>Contact details</legend>
+        {{contact}}
+        <label for="message">What would you like help with?</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <p role="alert" tabindex="-1"></p>
+        <button type="submit" class="cta">Submit Request</button>
+      </fieldset>
+      <p class="note">Prefer to call? Reach Arie at <a href="tel:+15306832309"><b>530-683-2309</b></a>. <a href="/privacy-policy.html">Privacy policy</a></p>
+    </form>
+  </template>
+</section>

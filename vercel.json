@@ -5,9 +5,11 @@
   "outputDirectory": "build",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/math-tutoring", "destination": "/math-tutoring.html" }
+    { "source": "/math-tutoring", "destination": "/math-tutoring.html" },
+    { "source": "/sacramento-tutoring", "destination": "/sacramento-tutoring.html" }
   ],
   "redirects": [
+    { "source": "/sacramento-tutoring.html", "destination": "/sacramento-tutoring", "permanent": true },
     { "source": "/math-tutoring.html", "destination": "/math-tutoring", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/schedule-session", "destination": "/schedule-session.html", "permanent": true },

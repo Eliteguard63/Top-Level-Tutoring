@@ -52,6 +52,8 @@ test.each([
   ["/", "text/html", "Math and"],
   ["/math-tutoring", "text/html", "Math finally"],
   ["/math-tutoring?utm_source=test", "text/html", "Math finally"],
+  ["/sacramento-tutoring", "text/html", "Local expertise."],
+  ["/sacramento-tutoring?utm_source=test", "text/html", "Greater Sacramento"],
   ["/schedule-session.html", "text/html", "Request a Tutoring Session"],
   ["/privacy-policy.html", "text/html", "Privacy Policy"],
   ["/thank-you.html", "text/html", "noindex"],
@@ -68,13 +70,15 @@ test.each([
   expect(body).toContain(expected);
 });
 
-test.each(["/math-tutoring/", "/math-tutoring.html"])("math alias %s is permanent", async path => {
-  const { status, headers } = await get(path + "?utm_source=test");
-  expect(status).toBe(308);
-  expect(headers.location).toBe("/math-tutoring?utm_source=test");
+test.each(pages)("landing page aliases for $slug are permanent", async ({ slug }) => {
+  for (const suffix of ["/", ".html"]) {
+    const { status, headers } = await get("/" + slug + suffix + "?utm_source=test");
+    expect(status).toBe(308);
+    expect(headers.location).toBe("/" + slug + "?utm_source=test");
+  }
 });
 
-test.each(["/missing", "/math-tutoring/missing", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
+test.each(["/missing", "/math-tutoring/missing", "/sacramento-tutoring/missing", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
   "missing %s returns a branded HTTP 404", async path => {
     const { status, body } = await get(path);
     expect(status).toBe(404);

@@ -2,15 +2,29 @@
 const fs = require("fs");
 const path = require("path");
 const business = require("../src/company.json");
+const region = require("./sacramento");
 const origin = "https://www.topleveltutoring.com";
 const read = file => fs.readFileSync(path.resolve(__dirname, "..", file), "utf8");
 const pages = [{
   slug: "math-tutoring",
+  link: "Math tutoring",
   title: "Math Tutoring in Folsom, El Dorado Hills & Online",
   description: "Practice fractions, algebra and calculus with Arie Keuning. Explore interactive math examples and request one-on-one tutoring in person or online.",
   service: "Mathematics tutoring",
   subject: "math",
   navigation: { courses: "By grade", lab: "Math lab", arie: "Meet Arie", faq: "FAQ" },
+}, {
+  slug: "sacramento-tutoring",
+  link: "Greater Sacramento tutoring",
+  title: "Greater Sacramento Math & Science Tutoring",
+  description: "Explore Greater Sacramento tutoring with Arie Keuning. Request one-on-one math and science help in person at an agreed location or online via Zoom.",
+  service: "Math and science tutoring in Greater Sacramento",
+  navigation: { region: "Communities", subjects: "Subjects", arie: "Meet Arie" },
+  stylesheet: "sacramento",
+  areaServed: ["Greater Sacramento", ...region.names],
+  fields: region.fields,
+  credits: region.credits,
+  inlineInquiry: true,
 }];
 
 function renderPage(page, bundle) {
@@ -20,19 +34,23 @@ function renderPage(page, bundle) {
   const rate = "$" + business.hourlyRate + " per hour";
   const home = read("public/index.html");
   // Retain the same Pixel initialization, with no second PageView on lab mount.
-  const pixel = home.match(/<script id="meta-pixel">[\s\S]*?<\/script>/)[0];
+  const basePixel = home.match(/<script id="meta-pixel">[\s\S]*?<\/script>/)[0];
+  // On the inline inquiry page opt out of automatic event configuration.
+  const pixel = page.inlineInquiry
+    ? basePixel.replace(/fbq\('init', ('\d+')\);/, "fbq('set', 'autoConfig', false, $1);\n    $&")
+    : basePixel;
   const fallback = home.match(/<noscript id="pixel-fallback">[\s\S]*?<\/noscript>/)[0];
   const schema = {
     "@context": "https://schema.org", "@type": "Service", "@id": url + "#service",
     url, name: service, serviceType: service, description,
     provider: { "@type": "EducationalOrganization", "@id": origin + "/#organization",
       name: business.name, url: origin + "/" },
-    areaServed: business.serviceAreas,
+    areaServed: page.areaServed || business.serviceAreas,
     offers: { "@type": "Offer", url: origin + "/schedule-session.html",
       priceSpecification: { "@type": "UnitPriceSpecification", price: business.hourlyRate,
         priceCurrency: "USD", unitCode: "HUR", unitText: "hour" } },
   };
-  const values = { rate, bundle, founder: business.founder, company: business.name };
+  const values = { rate, bundle, founder: business.founder, company: business.name, ...page.fields?.(read) };
   const content = read("pages/" + slug + ".html").replace(/{{(\w+)}}/g, (_, key) => {
     if (!values[key]) throw Error("Missing page field " + key);
     return values[key];
@@ -48,7 +66,7 @@ function renderPage(page, bundle) {
   <meta name="application-name" content="${business.name}">
   <link rel="canonical" href="${url}">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/${page.stylesheet || "landing"}.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${business.name}">
   <meta property="og:url" content="${url}">
@@ -63,6 +81,7 @@ function renderPage(page, bundle) {
   <meta name="twitter:image:alt" content="${business.founder} speaking at an education panel">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   ${pixel}
+  ${page.inlineInquiry ? '<script defer src="/inquiry.js"></script>' : ""}
   <script defer src="/${slug}.js"></script>
 </head>
 <body>
@@ -77,18 +96,21 @@ function renderPage(page, bundle) {
   </header>
   <main id="main">
     ${content}
-    <section class="last" id="request">
+    ${page.inlineInquiry ? "" : `<section class="last" id="request">
       <small>One-on-one ${subject} tutoring</small>
       <h2>What are you working on?</h2>
       <p>Tell Arie your grade level and topic. He’ll follow up to confirm a time.</p>
       <a class="cta" href="/schedule-session.html?subject=${subject}">Request a Session ↗</a>
       <span class="rate">${rate} · Opens the scheduling form</span>
-    </section>
+    </section>`}
   </main>
   <footer>
     <a href="/">© ${new Date().getFullYear()} ${business.name}</a>
+    ${pages.filter(item => item !== page).map(item =>
+      `<a href="/${item.slug}">${item.link}</a>`).join("")}
+    ${page.credits || `
     <a href="mailto:${business.email}">${business.email}</a>
-    <a href="tel:${business.phone}">530-683-2309</a>
+    <a href="tel:${business.phone}">530-683-2309</a>`}
   </footer>
 </body>
 </html>`;

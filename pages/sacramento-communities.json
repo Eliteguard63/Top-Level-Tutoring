@@ -1,0 +1,22 @@
+[
+  ["Antelope", 399, 418, 365, 402, "end"],
+  ["Cameron Park", 812, 477, 839, 547, "start"],
+  ["Carmichael", 438, 538, 385, 554, "end"],
+  ["Citrus Heights", 480, 448, 428, 478, "end"],
+  ["El Dorado Hills", 746, 474, 774, 422, "middle"],
+  ["Elk Grove", 372, 845, 394, 871, "start"],
+  ["Fair Oaks", 521, 511, 477, 509, "end"],
+  ["Folsom", 642, 488, 656, 554, "start"],
+  ["Gold River", 523, 544, 576, 604, "start"],
+  ["Granite Bay", 613, 354, 593, 333, "end"],
+  ["Lincoln", 474, 192, 495, 187, "start"],
+  ["Loomis", 582, 285, 620, 261, "start"],
+  ["Orangevale", 552, 455, 551, 399, "end"],
+  ["Placerville", 1024, 396, 1036, 347, "middle"],
+  ["Rancho Cordova", 537, 615, 570, 678, "start"],
+  ["Rocklin", 522, 288, 485, 255, "end"],
+  ["Roseville", 444, 340, 410, 326, "end"],
+  ["Sacramento", 280, 628, 294, 603, "start"],
+  ["Shingle Springs", 870, 489, 911, 518, "start"],
+  ["West Sacramento", 190, 647, 229, 713, "end"]
+]
