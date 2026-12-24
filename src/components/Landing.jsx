@@ -153,6 +153,7 @@ export function Footer() {
     <span>© {new Date().getFullYear()} {business.name}</span>
     <div className="links">
       <a href="/math-tutoring">Math tutoring</a>
+      <a href="/sacramento-tutoring">Service areas</a>
       <a href={`tel:${business.phone}`}>530-683-2309</a>
       <a href={`mailto:${business.email}`}>{business.email}</a>
     </div>

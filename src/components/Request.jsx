@@ -8,6 +8,7 @@ function Pricing() {
     <h2>Request a session</h2>
     <div className="price">{RATE}</div>
     <p>Meet locally or work together over Zoom with a shared interactive whiteboard. The rate is the same from your first session onward.</p>
+    <a className="areas" href="/sacramento-tutoring">Explore our service areas →</a>
     <p>Arie will follow up to confirm a time. For K–8 students, a parent or guardian should make the request.</p>
     <div className="links">
       <a href="#student">Student questionnaire ↗</a>

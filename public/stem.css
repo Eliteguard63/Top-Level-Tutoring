@@ -90,6 +90,8 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 #video iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px }
 .links { flex-wrap:wrap; justify-content:flex-start; gap:10px 20px }
 #request .links { font-size:15px; color:var(--mint); font-weight:700 }
+#request .areas { display:inline-block; padding:3px 0; font-size:15px; color:var(--mint); font-weight:bold }
+#request .areas:hover { text-decoration:underline }
 .request-form,.flow-panel { padding:28px; background:#102a47; border-radius:12px; min-width:0 }
 .request-form label,.flow-panel label { display:block; margin:10px 0 }
 .site :is(select,input:not([type=checkbox]),textarea) {

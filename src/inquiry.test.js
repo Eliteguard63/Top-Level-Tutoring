@@ -163,6 +163,8 @@ test("homepage links to math in the selected subject and footer", async () => {
   const link = '.lab-intro a[href="/math-tutoring"]';
   expect(find(link).textContent).toBe("Explore Math Tutoring →");
   expect(find('footer a[href="/math-tutoring"]')).toBeTruthy();
+  expect(find('#request a[href="/sacramento-tutoring"]').textContent).toContain("Explore our service areas");
+  expect(find('footer a[href="/sacramento-tutoring"]')).toBeTruthy();
   await act(async () => { find(".tabs button:nth-child(2)").click(); });
   expect(find(link)).toBeNull();
   expect(find('footer a[href="/math-tutoring"]')).toBeTruthy();
