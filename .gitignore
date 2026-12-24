@@ -1,3 +1,6 @@
+# Local design source (contains the original embedded portrait)
+/design-reference/
+
 # Local environment settings
 .env
 .env.*
