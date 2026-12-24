@@ -27,7 +27,13 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 ## Phase 4B search and inquiry direction
 
 - Keep React and CRA. Serve useful HTML immediately with absolute production canonicals under `https://www.topleveltutoring.com`. The static homepage summary is replaced when React mounts. Keep it, the scheduler and the JSON-LD consistent with `src/business.js`. Keep the Pixel initialization outside the React root.
-- Future subject and service-area destinations use clean paths such as `/math-tutoring` and `/folsom-tutoring`. These are reserved examples only. Prefer a shared build-time HTML template and published-page inventory with distinct content, links, metadata and sitemap entries. Add exact path mappings only for real documents. Preserve existing `.html` destinations, hashes, API routes and true 404s. No browser automation in the production build.
+- Subject and service-area destinations use clean paths. `/folsom-tutoring` remains a reserved example. Use shared build-time HTML templates and a published-page inventory with distinct content, links, metadata and sitemap entries. Add exact path mappings only for real documents. Preserve existing `.html` destinations, hashes, API routes and true 404s. No browser automation in the production build.
 - Keep K–8 adult confirmation on all four forms. When the scheduler cannot initialize validation, show direct adult contact instructions without a submittable form. Browser checks alone cannot enforce provider acceptance.
+
+## Phase 4C.2 mathematics direction
+
+- The owner approved the local `design-reference/Math-Tutoring.html` prototype. Preserve “Math finally makes sense.”, the sine wave with tangent, four grade-level exercises, shared calculus lab, original founder photo, FAQ and request path. Keep references out of production and Git. The integrated page awaits visual review.
+- `/math-tutoring` is the first implemented clean path. `scripts/pages.js` renders `pages/math-tutoring.html` using shared `src/company.json` data, production metadata and the CRA asset manifest. Keep the shared React graph deferred, preserve the homepage lab and maintain exact mappings in `vercel.json` and `public/sitemap.xml`. Future landing pages need separate approval.
+- Math requests prefill an editable subject. Carry only a level explicitly selected by the visitor via one-time session storage with a 60-second validity window. If absent or unavailable, ask for the level. Keep level information out of the URL and enforce K–8 safeguards on arrival and edits.
 
 See [PROGRESS.md](PROGRESS.md) for implementation status.
