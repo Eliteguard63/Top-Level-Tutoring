@@ -63,6 +63,7 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 ## School landing pages
 
 - Use the three approved prototypes in `design-reference/School-Tutoring.zip` for `/elementary-tutoring`, `/middle-school-tutoring` and `/high-school-tutoring`. Preserve the cookie fractions, equation balance and vertex-form graph, three exercises per page, responsive layout and shared founder image.
-- Link the existing homepage level list and matching subject exercises. Keep the editable school level out of URLs and retain K–8 guardian checks. College and additional location pages require separate approval.
+- Link the existing homepage level list and matching subject exercises. Keep the editable school level out of URLs and retain K–8 guardian checks. Additional location pages require separate approval.
+- Use `design-reference/College-Tutoring.html` for `/college-tutoring`. Preserve the first-order kinetics curve, moving tangent, two-minute half-life and three course exercises. Keep College / University editable and suggest a subject only after course selection.
 
 See [PROGRESS.md](PROGRESS.md) for implementation status.

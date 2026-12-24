@@ -19,9 +19,27 @@ button,summary,header .cta { min-height:44px }
 .choices,.sheet h3 { margin-top:12px }
 #arie > .split { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) }
 #arie img { display:block; object-position:50% 35%; image-orientation:from-image }
+
+/* College kinetics graph and numerical readouts. */
+.keys,#readings { display:flex; justify-content:center; gap:20px; align-items:center }
+.keys { font-size:14px }
+.keys span::before { content:""; display:inline-block; width:18px; border-top:3px solid var(--mint); margin:0 6px 4px 0 }
+.keys span+span::before { border-color:#ffcc77 }
+#readings { margin:8px 0 16px }
+#readings b { display:block; font-size:clamp(16px,1.5vw,23px); font-variant-numeric:tabular-nums }
+#readings div+div b,#readings div+div small { color:#ffcc77 }
+#lab details { text-align:left; margin-top:12px }
+#lab summary { padding:12px 0 }
+#lab #clock { min-width:76px }
+[data-school=college] .tune { margin-top:12px }
+[data-school=college] .tune input { max-width:100% }
 @media(max-width:1000px) { header nav { display:none } }
 @media(max-width:860px) { #arie > .split { grid-template-columns:minmax(0,1fr) } }
 @media(max-width:480px) {
+  .keys { font-size:12px; gap:10px }
+  #readings small { font-size:10px }
+  #time { width:30% }
+  [data-school=college] #levels button { font-size:12px }
   header strong { font-size:14px }
   header .cta { padding:10px 7px }
   h1 { font-size:42px }

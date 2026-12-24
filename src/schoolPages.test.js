@@ -8,6 +8,7 @@ const answers = {
   elementary: ["3", "12", "9"],
   middle: ["$10", "3 g/cm³", "2"],
   high: ["(3, 2)", "2 mol", "3 m/s²"],
+  college: ["14 m/s", "Oxygen lone pair", "Out of the cell"],
 };
 
 function openSchool(school) {
@@ -20,6 +21,7 @@ function openSchool(school) {
     if (school === "elementary") require("../public/elementary-tutoring");
     if (school === "middle") require("../public/middle-school-tutoring");
     if (school === "high") require("../public/high-school-tutoring");
+    if (school === "college") require("../public/college-tutoring");
   });
 }
 
@@ -51,6 +53,9 @@ test.each(schools)("$slug serves static exercises, metadata and one shared found
     if (subject.getElementById(page.school)) {
       expect(subject.querySelector(`#${page.school} a[href="/${page.slug}"]`)).toBeTruthy();
     }
+    if (page.school === "college") {
+      expect(subject.querySelector('.sample a[href="/college-tutoring"]')).toBeTruthy();
+    }
   }
 });
 
@@ -77,6 +82,7 @@ test.each(schools)("$slug practice, initial selection and session links", ({ sch
       expect(feedback.textContent).toMatch(option.textContent === answers[school][i] ? /^Yes!/ : /^Try again/);
     }
     if (school === "high") expect(handoff(find("#request a")).course).toBe(["math", "chemistry", "physics"][i]);
+    if (school === "college") expect(handoff(find("#request a")).course).toBe(["math", "chemistry", "biology"][i]);
   });
 });
 
@@ -100,6 +106,31 @@ function move(id, value) {
   find(id).value = value;
   find(id).dispatchEvent(new Event("input"));
 }
+
+test("college tangent touches the selected point with slope −k[A] at all 33 times", () => {
+  openSchool("college");
+  const line = find("#tangent");
+  for (let t = 0; t <= 8; t += 0.25) {
+    move("#time", t);
+    const concentration = 100 * Math.exp(-Math.log(2) * t / 2);
+    const loss = concentration * Math.log(2) / 2;
+    const x = +find("#point").getAttribute("cx");
+    const y = +find("#point").getAttribute("cy");
+    const slope = (line.getAttribute("y2") - line.getAttribute("y1")) /
+      (line.getAttribute("x2") - line.getAttribute("x1"));
+    expect(x).toBeCloseTo(48 + t * 44.5, 8);
+    expect(y).toBeCloseTo(233 - 2 * concentration, 8);
+    expect(+line.getAttribute("y1") + slope * (x - 48)).toBeCloseTo(y, 8);
+    expect(-slope * 44.5 / 2).toBeCloseTo(-loss, 8);
+    expect(find("#conc").textContent).toBe(concentration.toFixed(2) + " mM");
+    expect(find("#rate").textContent).toBe(loss.toFixed(2) + " mM/min");
+  }
+  all("#presets button").forEach((button, i) => {
+    button.click();
+    expect(find("#time").valueAsNumber).toBe(i * 2);
+    expect(find("#conc").textContent).toBe(["100.00 mM", "50.00 mM", "25.00 mM"][i]);
+  });
+});
 
 test("balance and inequality direction for every whole block weight", () => {
   openSchool("middle");

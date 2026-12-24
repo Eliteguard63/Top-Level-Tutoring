@@ -109,6 +109,11 @@ The owner approved Phase 3A. Local tag `phase-3a-approved` preserves `eea28fc` o
 - Added the three SVG simulations, nine exercises, links from home and subjects, shared founder photo, clean routes, canonicals, service schema, sitemap entries and the existing Pixel. The scheduler consumes the school level once within 60 seconds. Elementary suggests math, Middle leaves subject open and High suggests a course only after selection.
 - Build and 269 tests across 17 suites passed. Chrome compared prototype and implementation at 320, 360, 375, 390, 430, 768, 861, 1024, 1440 and 1920 CSS pixels. Checked interactions, question feedback, desktop and mobile navigation, all formats and K–8 safeguards. Local crawl covered 12 documents and 22 assets. Analytics and submissions were mocked or blocked. Existing lint and build warnings remain. Physical-device and provider-side checks remain unverified.
 
+## Phase 4C College — Local review
+
+- Added [College tutoring](http://127.0.0.1:4173/college-tutoring) on `phase-4-website-growth` with checkpoint `college-tutoring-review`. The shared page includes an SVG kinetics lab, calculus, organic chemistry and biology practice, the original founder photo, homepage and subject links, metadata, sitemap, Pixel and editable scheduling. No push or deployment.
+- Production build and 276 tests in 17 suites passed. Chrome compared the prototype at ten widths from 320 to 1920 pixels and checked 33 tangent positions, presets, feedback, all five subject links, College selection and a switch to K–8. The local crawl covered 13 documents and 23 assets. Submissions and analytics were mocked or blocked. Existing lint and build warnings remain. Awaiting owner review.
+
 ## Other planned work
 
 1. Review physical devices, Safari/Firefox, screen readers and embedded video content. Confirm live Formspree delivery and Meta attribution only with authorization.

@@ -1,0 +1,146 @@
+<section class="hero split">
+  <div>
+    <small>College tutoring &nbsp; / &nbsp; STEM</small>
+    <h1>Why does <br>the reaction <br><b>slow down?</b></h1>
+    <p>A reactant halves in concentration every two minutes. Does that mean the same amount disappears each minute?</p>
+    <p>Move along the curve to compare the rate now with the rate at the start. Then bring a problem from your own course to a one-on-one session with Arie.</p>
+    <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+    <span class="rate">{{rate}} · Folsom, El Dorado Hills or Zoom</span>
+  </div>
+
+  <div class="visual" id="lab">
+    <small>Rate lab &nbsp; / &nbsp; First-order kinetics</small>
+    <div id="formula">[A] = 100 × 2<sup>−t/2</sup></div>
+    <svg viewBox="0 0 430 278" role="img" aria-labelledby="desc" font-family="Arial,sans-serif">
+      <title id="desc"></title>
+      <defs>
+        <linearGradient id="shade" x2="0" y2="1">
+          <stop stop-color="#57f3dc" stop-opacity=".32"/>
+          <stop offset="1" stop-color="#57f3dc" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="frame"><rect x="48" y="25" width="356" height="208"/></clipPath>
+      </defs>
+      <g id="grid" fill="#c4d9ef" font-size="14">
+        <text x="48" y="16">[A] (mM)</text>
+        <text x="404" y="274" text-anchor="end">Time (min)</text>
+      </g>
+      <path id="area" fill="url(#shade)"/>
+      <path id="curve" fill="none" stroke="#57f3dc" stroke-width="4"/>
+      <g id="plot">
+        <path id="guides" stroke="#d3edff" stroke-dasharray="4 5" fill="none"/>
+        <line id="tangent" clip-path="url(#frame)" x1="48" x2="404" stroke="#ffcc77" stroke-width="3"/>
+        <circle id="point" r="7" fill="#ffcc77" stroke="#081d36" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="keys">
+      <span>Concentration (mM)</span><span>Tangent line</span>
+    </div>
+    <label class="tune">Time
+      <input type="range" id="time" min="0" max="8" step="0.25" value="2" aria-label="Time in minutes">
+      <output id="clock" for="time"></output>
+    </label>
+    <div id="readings" role="status">
+      <div><small>Reactant left</small><b id="conc"></b></div>
+      <div><small>Rate of loss</small><b id="rate"></b></div>
+    </div>
+    <div id="presets">
+      <button value="0">Start</button>
+      <button value="2">1 half-life</button>
+      <button value="4">2 half-lives</button>
+    </div>
+    <details>
+      <summary>How do I read the slope?</summary>
+      <p>The gold line touches the curve at the selected time. Its slope is d[A]/dt = −k[A], where k = ln(2)/2 per minute. The rate of loss is the positive magnitude of that slope. With half as much reactant left, the loss rate also halves.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>By course</small>
+  <h2>Try a problem.</h2>
+  <p>Choose a course and test your reasoning. If you get stuck, use the hint and try again.</p>
+  <div id="levels" role="group" aria-label="Practice topics" hidden>
+    <button aria-controls="example-0" data-initial>Calculus</button>
+    <button aria-controls="example-1">Organic chem</button>
+    <button aria-controls="example-2">Biology</button>
+  </div>
+  <div class="split sample" id="example-0" data-subject="math">
+    <div>
+      <h3>The derivative as a rate</h3>
+      <p data-hint>Differentiate each term first. Then substitute the time into the derivative.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-0">
+      <small>Try one</small>
+      <h3 id="question-0">If s(t) = 3t² + 2t metres, what is the velocity at 2 seconds?</h3>
+      <div class="choices">
+        <button>12 m/s</button> <button data-correct>14 m/s</button> <button>16 m/s</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>The derivative is 6t + 2. At t = 2, that gives 14 m/s.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-1" data-subject="chemistry">
+    <div>
+      <h3>Following electrons</h3>
+      <p data-hint>A curved arrow starts at the electrons that move. Identify the nucleophile and its available pair.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-1">
+      <small>Try one</small>
+      <h3 id="question-1">In an SN2 reaction between OH⁻ and CH₃Br, where does the attacking arrow start?</h3>
+      <div class="choices">
+        <button>Methyl carbon</button> <button>C–Br bond</button> <button data-correct>Oxygen lone pair</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>Oxygen donates a lone pair to the methyl carbon as the C–Br bond breaks.</p>
+    </div>
+  </div>
+  <div class="split sample" id="example-2" data-subject="biology">
+    <div>
+      <h3>Membrane transport</h3>
+      <p data-hint>Compare solute concentrations on both sides. Assume only water can cross and initial pressures are equal.</p>
+      <a href="{{schedule}}">Request tutoring ↗</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-2">
+      <small>Try one</small>
+      <h3 id="question-2">A cell contains 300 mOsm/L of solute. Outside is 500 mOsm/L. Which way is the initial net water flow?</h3>
+      <div class="choices">
+        <button data-correct>Out of the cell</button> <button>Into the cell</button> <button>No net flow</button>
+      </div>
+      <p role="status"></p>
+      <p data-solution>Water moves toward the higher solute concentration outside the cell.</p>
+    </div>
+  </div>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. I like to start with the line in your notes where you lost the thread.</p>
+      <p>In organic chemistry, I might ask you to point to the electron pair that starts a curved arrow. Then we’ll change the substrate and see whether your explanation still works.</p>
+      <a href="{{schedule}}">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions students ask</h2>
+  <details><summary>What should I bring to a session?</summary><p>Bring a practice problem, your attempt and the relevant lecture notes. Your instructor’s notation helps us keep the work consistent with your course.</p></details>
+  <details><summary>Can we prepare for a midterm?</summary><p>Yes. Share the exam topics and date. We can work through a representative problem, then have you try a similar one independently.</p></details>
+  <details><summary>Can we work on graded assignments?</summary><p>We’ll follow your course rules. If outside help is restricted, we can practice the underlying concept with a separate example.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet in Folsom or El Dorado Hills, or join by Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+</section>
+
+<section id="request" class="last">
+  <small>One-on-one college tutoring</small>
+  <h2>What’s on your next test?</h2>
+  <p>Share your course, the topic and any upcoming exam date. Arie will follow up to confirm a time.</p>
+  <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+  <span class="rate">{{rate}} · Opens the scheduling form</span>
+</section>

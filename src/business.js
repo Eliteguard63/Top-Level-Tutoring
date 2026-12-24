@@ -41,6 +41,7 @@ export const levels = [
   },
   {
     label: "College / University",
+    page: "/college-tutoring",
     subjects: ["Calculus I/II, general chemistry I/II", "Biology, general physics, physical earth science and geology"],
     example: "Calculus I, general chemistry or physics",
     master: "Which course or problem set should we work through?",

@@ -13,6 +13,7 @@
     { "source": "/elementary-tutoring", "destination": "/elementary-tutoring.html" },
     { "source": "/middle-school-tutoring", "destination": "/middle-school-tutoring.html" },
     { "source": "/high-school-tutoring", "destination": "/high-school-tutoring.html" },
+    { "source": "/college-tutoring", "destination": "/college-tutoring.html" },
     { "source": "/((?!api/|static/).+)", "destination": "/api/not-found" }
   ],
   "functions": {
@@ -22,6 +23,7 @@
     { "source": "/elementary-tutoring.html", "destination": "/elementary-tutoring", "permanent": true },
     { "source": "/middle-school-tutoring.html", "destination": "/middle-school-tutoring", "permanent": true },
     { "source": "/high-school-tutoring.html", "destination": "/high-school-tutoring", "permanent": true },
+    { "source": "/college-tutoring.html", "destination": "/college-tutoring", "permanent": true },
     { "source": "/physics-tutoring.html", "destination": "/physics-tutoring", "permanent": true },
     { "source": "/biology-tutoring.html", "destination": "/biology-tutoring", "permanent": true },
     { "source": "/chemistry-tutoring.html", "destination": "/chemistry-tutoring", "permanent": true },

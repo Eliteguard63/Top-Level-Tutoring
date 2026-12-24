@@ -7,7 +7,7 @@ const parse = file => new DOMParser().parseFromString(read(file), "text/html");
 const pages = ["index", "schedule-session", "privacy-policy", "thank-you", "404"];
 const publicUrls = ["/", "/schedule-session.html", "/math-tutoring", "/sacramento-tutoring",
   "/chemistry-tutoring", "/biology-tutoring", "/physics-tutoring", "/elementary-tutoring",
-  "/middle-school-tutoring", "/high-school-tutoring"].map(path => base + path);
+  "/middle-school-tutoring", "/high-school-tutoring", "/college-tutoring"].map(path => base + path);
 
 test.each(pages)("%s metadata stays in the head with scripts disabled", page => {
   const doc = parse(page + ".html");

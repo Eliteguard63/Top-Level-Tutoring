@@ -51,7 +51,7 @@
     }
 
     // A school page already identifies a level. Only an explicit course selection
-    // on the high school page should suggest a subject.
+    // on the high school or college page should suggest a subject.
     if (school) {
       for (const link of document.querySelectorAll('a[href^="/schedule-session.html"]')) {
         link.addEventListener("click", () => {

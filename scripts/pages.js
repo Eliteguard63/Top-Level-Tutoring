@@ -81,6 +81,15 @@ const pages = [{
   school: "high",
   audience: "High school (9–12)",
   navigation: { courses: "Courses", lab: "Graph lab", arie: "Meet Arie", faq: "FAQ" },
+}, {
+  slug: "college-tutoring",
+  link: "College tutoring",
+  title: "College STEM Tutoring in Folsom & Online",
+  description: "Explore reaction rates and practice calculus, organic chemistry and biology. Request one-on-one college tutoring in Folsom, El Dorado Hills or online.",
+  service: "College math and science tutoring",
+  school: "college",
+  audience: "College and university students",
+  navigation: { courses: "Courses", lab: "Rate lab", arie: "Meet Arie", faq: "FAQ" },
 }];
 
 function renderPage(page, bundle) {

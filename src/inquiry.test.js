@@ -160,7 +160,7 @@ test.each([
 
 test("homepage links to the published subjects in their selected panels and footer", async () => {
   act(() => root.render(<App />));
-  for (const { page } of levels.slice(0, 3)) {
+  for (const { page } of levels) {
     expect(find(`#services a[href="${page}"]`)).toBeTruthy();
     expect(find(`footer a[href="${page}"]`)).toBeTruthy();
   }
@@ -213,10 +213,11 @@ test.each(["math", "chemistry", "biology", "physics"].flatMap(subject =>
   expect(window.fbq).toHaveBeenCalledTimes(1);
 });
 
-test.each(["elementary", "middle", "high"].flatMap((choice, index) =>
+test.each(["elementary", "middle", "high", "college"].flatMap((choice, index) =>
   business.formats.map(format => [choice, index, format])
 ))("school request for %s (%i) with %s uses guarded, editable fields", async (choice, index, format) => {
-  sessionStorage.setItem("school-level", JSON.stringify({ choice, time: Date.now(), course: index === 2 ? "physics" : null }));
+  const course = { high: "physics", college: "chemistry" }[choice];
+  sessionStorage.setItem("school-level", JSON.stringify({ choice, time: Date.now(), course }));
   window.history.replaceState(null, "", "/schedule-session.html?from=school");
   const doc = new DOMParser().parseFromString(html("schedule-session"), "text/html");
   document.body.append(doc.querySelector("#schedule-contact"), doc.querySelector("#schedule-template"));
@@ -224,7 +225,7 @@ test.each(["elementary", "middle", "high"].flatMap((choice, index) =>
   window.history.replaceState(null, "", "/");
   expect(sessionStorage.getItem("school-level")).toBeNull();
   expect(find("#level").value).toBe(levels[index].label);
-  expect(find("#subject").value).toBe(index === 2 ? "Physics" : "");
+  expect(find("#subject").value).toBe({ high: "Physics", college: "Chemistry" }[choice] || "");
   const form = find("form");
   fillContact(form);
   selectOption(find("#tutoringFormat"), format);
@@ -241,6 +242,7 @@ test.each(["elementary", "middle", "high"].flatMap((choice, index) =>
   const body = window.fetch.mock.calls[0][1].body;
   expect(body.get("level")).toBe(levels[index].label);
   expect(body.get("tutoringFormat")).toBe(format);
+  if (choice === "college") expect(body.get("subject")).toBe("Chemistry");
   if (index < 2) expect(body.get("contactRole")).toBe("Parent or guardian");
   expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
 });

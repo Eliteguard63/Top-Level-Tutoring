@@ -75,7 +75,7 @@
         sessionStorage.removeItem(key);
         if (saved && Math.abs(Date.now() - saved.time) < 60000) {
           const option = [...level.options].find(item => item.dataset.level === saved.choice);
-          if (option && (!fromSchool || saved.choice !== "college")) {
+          if (option) {
             level.value = option.value;
             if (fromSchool) subject.value = subjects.get(saved.course) || "";
           }
