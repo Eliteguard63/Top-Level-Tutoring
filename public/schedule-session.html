@@ -18,175 +18,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Request a Tutoring Session</title>
-
-  <!-- Inter font + Tailwind CDN -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    :root{
-      --cyan:#06b6d4;      /* cyan-500 */
-      --cyan-600:#0891b2;  /* cyan-600 */
-      --indigo:#6366f1;    /* indigo-500 */
-      --violet:#8b5cf6;    /* violet-500 */
-      --bg1:#bae6fd;       /* light cyan */
-      --bg2:#e9d5ff;       /* light violet */
-      --bg3:#c7d2fe;       /* light indigo */
-    }
-
-    /* Animated site background (smooth ping-pong, no snap) */
-    .bg-animated{
-      background: linear-gradient(to right, var(--bg1), var(--bg2), var(--bg3));
-      background-size: 200% 200%;
-      animation: shift 18s linear infinite alternate;
-      position: relative;
-    }
-    .bg-animated::after{
-      content:"";
-      position:absolute; inset:0; pointer-events:none;
-      background: radial-gradient(1200px 600px at 50% -200px, rgba(255,255,255,.36), transparent);
-    }
-    @keyframes shift{
-      0%{ background-position: 0% 50%; }
-      100%{ background-position: 100% 50%; }
-    }
-
-    /* Card glow accents (match Parent/Student flows) */
-    .card-glow::before{
-      content:"";
-      position:absolute; inset:-2px; border-radius:1.25rem;
-      background:
-        radial-gradient(500px 200px at -10% -10%, rgba(34,211,238,.18), transparent),
-        radial-gradient(400px 200px at 110% 120%, rgba(139,92,246,.18), transparent);
-      pointer-events:none;
-    }
-
-    /* On-brand gradient CTA with snappy hover */
-    .btn-gradient{
-      background-image: linear-gradient(to right, var(--cyan), var(--indigo));
-      color:#fff; border:1px solid rgba(255,255,255,.22);
-      transition: transform .12s ease-out, box-shadow .12s ease-out, filter .12s ease-out;
-      will-change: transform;
-    }
-    .btn-gradient:hover{
-      filter: brightness(1.05);
-      transform: translateY(-1px) scale(1.015);
-      box-shadow: 0 10px 20px rgba(99,102,241,.18);
-    }
-
-    /* Pretty gradient bullets */
-    .fancy-bullets{ list-style:none; padding-left:0; }
-    .fancy-bullets li{ position:relative; padding-left:1.5rem; }
-    .fancy-bullets li::before{
-      content:"";
-      position:absolute; left:0; top:.6rem;
-      width:.6rem; height:.6rem; border-radius:9999px;
-      background-image: linear-gradient(to right, var(--cyan), var(--violet));
-      box-shadow:0 0 0 3px rgba(6,182,212,.15);
-    }
-  </style>
+  <link rel="stylesheet" href="/stem.css">
+  <link rel="icon" href="/mark.svg">
 </head>
-
-<body class="bg-animated font-[Inter] text-gray-800 min-h-screen flex flex-col">
-  <!-- Top ribbon -->
-  <header class="w-full bg-gradient-to-r from-cyan-600 via-cyan-500 to-cyan-600 text-white">
-    <div class="max-w-7xl mx-auto px-6 py-6 text-center">
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Request a Tutoring Session</h1>
-      <p class="mt-2 text-base sm:text-lg italic font-semibold opacity-95">In-person and online tutoring</p>
-    </div>
+<body class="site">
+  <header class="frame">
+    <a href="/" class="logo"><img src="/mark.svg" width="38" height="32" alt="">Top Level Tutoring</a>
+    <a href="/">← Back to Home</a>
   </header>
-
-  <!-- Main content -->
-  <main class="flex-grow">
-    <div class="max-w-7xl mx-auto px-6 py-10 sm:py-14 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-      <!-- Left: Form card -->
-      <section class="relative bg-white/85 backdrop-blur rounded-2xl shadow-xl ring-1 ring-black/10 p-6 sm:p-8 card-glow">
-        <form
-          action="https://formspree.io/f/xblonwwg"
-          method="POST"
-          data-schedule
-        >
-          <h2 class="text-2xl font-extrabold tracking-tight text-cyan-700 mb-6">Let’s Get Started</h2>
-
-          <div class="space-y-5">
-            <label class="block" for="level">
-              <span class="block mb-1 font-medium">Educational level</span>
-              <select id="level" name="level" required class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800">
-                <option value="">Select a level</option>
-                <option data-guardian>Elementary School (K–5)</option>
-                <option data-guardian>Middle School (6–8)</option>
-                <option>High School (9–12)</option>
-                <option>College / University</option>
-              </select>
-            </label>
-            <label hidden data-guardian-confirmation>
-              <input type="checkbox" name="guardianConfirmed" />
-              I am the parent or guardian and these are my contact details.
-            </label>
-            <label class="block" for="name">
-              <span class="block mb-1 font-medium">Your Name</span>
-              <input id="name" name="name" type="text" required
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
-            </label>
-
-            <label class="block" for="email">
-              <span class="block mb-1 font-medium">Your Email</span>
-              <input id="email" name="email" type="email" required
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
-            </label>
-
-            <label class="block" for="phone">
-              <span class="block mb-1 font-medium">Phone Number</span>
-              <input id="phone" name="phone" type="tel" required
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
-            </label>
-
-            <label class="block" for="tutoringFormat">
-              <span class="block mb-1 font-medium">Preferred tutoring format</span>
-              <select id="tutoringFormat" name="tutoringFormat" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 focus:ring-2 focus:ring-cyan-500">
-                <option>Either / No preference</option>
-                <option>In-person</option>
-                <option>Online</option>
-              </select>
-            </label>
-
-            <label class="block" for="message">
-              <span class="block mb-1 font-medium">What would you like help with?</span>
-              <textarea id="message" name="message" rows="5" required
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 resize-none outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition"></textarea>
-            </label>
-          </div>
-
-          <p role="alert" tabindex="-1" class="text-red-800 font-medium"></p>
-          <div class="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-            <button type="submit" class="btn-gradient px-6 py-3 rounded-full font-semibold inline-flex justify-center">
-              Submit Request
-            </button>
-
-            <a href="/"
-   class="inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-cyan-700 border border-cyan-600/50 bg-white/70 
-          hover:bg-cyan-50 hover:border-cyan-600 transition-colors duration-150 ease-out">
-  ← Return to Home
-</a>
-          </div>
-        </form>
-      </section>
-
-      <!-- Right: Info card -->
-      <section class="relative bg-white/75 backdrop-blur rounded-2xl shadow-xl ring-1 ring-black/10 p-6 sm:p-8 card-glow">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-cyan-700 mb-4">$50 per hour</h2>
-        <p class="mb-4 text-gray-700">Every session, including your first, includes one-on-one instruction, guided practice and a plan for what to work on next.</p>
-        <ul class="fancy-bullets space-y-3 text-gray-800">
-          <li><strong>In person</strong> — Meet in Greater Sacramento, including Folsom and El Dorado Hills.</li>
-          <li><strong>Online</strong> — Work together on Zoom with interactive whiteboards.</li>
-        </ul>
-        <p class="mt-6 text-[#164e63] font-semibold">The same hourly rate applies to both formats. Arie Keuning, founder and lead tutor, will follow up to confirm availability.</p>
-      </section>
+  <main class="frame split band">
+    <div>
+      <span class="tag">In person &amp; online</span>
+      <h1>Request a Tutoring Session</h1>
+      <div class="price">$50 per hour</div>
+      <p>Every session, including your first, includes one-on-one instruction, guided practice and a plan for what to work on next.</p>
+      <p>Meet in Greater Sacramento, including Folsom and El Dorado Hills, or work online via Zoom with interactive whiteboards. Both formats cost the same.</p>
+      <p>Arie Keuning, founder and lead tutor, will follow up to confirm availability. For K–8, a parent or guardian should make the request.</p>
     </div>
-  </main>
+    <form class="request-form"
+      action="https://formspree.io/f/xblonwwg"
+      method="POST"
+      data-schedule
+    >
 
-  <footer class="text-center text-sm text-gray-700 py-8">
-    &copy; 2026 Top Level Tutoring. All rights reserved.
+      <div>
+        <label for="level">
+          <span>Educational level</span>
+          <select id="level" name="level" required>
+            <option value="">Select a level</option>
+            <option data-guardian>Elementary School (K–5)</option>
+            <option data-guardian>Middle School (6–8)</option>
+            <option>High School (9–12)</option>
+            <option>College / University</option>
+          </select>
+        </label>
+        <label hidden data-guardian-confirmation>
+          <input type="checkbox" name="guardianConfirmed" />
+          I am the parent or guardian and these are my contact details.
+        </label>
+        <label for="name">
+          <span>Your Name</span>
+          <input id="name" name="name" type="text" required />
+        </label>
+
+        <label for="email">
+          <span>Your Email</span>
+          <input id="email" name="email" type="email" required />
+        </label>
+
+        <label for="phone">
+          <span>Phone Number</span>
+          <input id="phone" name="phone" type="tel" required />
+        </label>
+
+        <label for="tutoringFormat">
+          <span>Preferred tutoring format</span>
+          <select id="tutoringFormat" name="tutoringFormat">
+            <option>Either / No preference</option>
+            <option>In-person</option>
+            <option>Online</option>
+          </select>
+        </label>
+
+        <label for="message">
+          <span>What would you like help with?</span>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </label>
+      </div>
+
+      <p role="alert" tabindex="-1"></p>
+      <div>
+        <button class="cta" type="submit">
+          Submit Request
+        </button>
+
+      </div>
+    </form>
+  </main>
+  <footer class="frame">
+    © 2026 Top Level Tutoring
+    <a href="/privacy-policy.html">Privacy policy</a>
   </footer>
 </body>
 </html>
