@@ -7,9 +7,11 @@
   "rewrites": [
     { "source": "/math-tutoring", "destination": "/math-tutoring.html" },
     { "source": "/sacramento-tutoring", "destination": "/sacramento-tutoring.html" },
-    { "source": "/chemistry-tutoring", "destination": "/chemistry-tutoring.html" }
+    { "source": "/chemistry-tutoring", "destination": "/chemistry-tutoring.html" },
+    { "source": "/biology-tutoring", "destination": "/biology-tutoring.html" }
   ],
   "redirects": [
+    { "source": "/biology-tutoring.html", "destination": "/biology-tutoring", "permanent": true },
     { "source": "/chemistry-tutoring.html", "destination": "/chemistry-tutoring", "permanent": true },
     { "source": "/sacramento-tutoring.html", "destination": "/sacramento-tutoring", "permanent": true },
     { "source": "/math-tutoring.html", "destination": "/math-tutoring", "permanent": true },

@@ -1,0 +1,21 @@
+#lab .split > * { min-width:0 }
+#lab h3 { font-size:28px }
+#lab .split + .split { margin-top:55px }
+.new { color:#ffca77 }
+.diagram { padding:clamp(10px,2vw,28px) }
+#fork { height:auto }
+.diagram label { display:flex; justify-content:space-between; margin:16px 0 6px }
+#percent { color:var(--mint); font:700 15px monospace }
+#step { width:100%; height:28px; margin:2px 0 9px }
+#strand { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; margin:18px 0 }
+#strand span { color:var(--mint); border:1px solid #426788; border-radius:6px; text-align:center;
+  padding:7px 0; font:bold clamp(14px,2vw,23px) monospace; background:#08192c }
+#strand span:nth-child(n+9) { color:#ffca77 }
+#strand .current { border-color:white; background:#24466b }
+#keys { display:flex; gap:7px; flex-wrap:wrap }
+#keys button { min-width:44px; font-weight:bold }
+#result { min-height:3em; margin-top:14px; color:var(--muted); font:15px/1.5 Arial,sans-serif }
+@media(scripting:none) {
+  .diagram,#result { display:none }
+  #strand { display:block }
+}

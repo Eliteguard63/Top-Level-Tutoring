@@ -1,4 +1,4 @@
-// Enhance both subject pages without loading React until the lab is near.
+// Enhance the subject pages without loading React until a React lab is near.
 (() => {
   const byId = id => document.getElementById(id);
   const request = document.querySelector("#request a");
@@ -34,7 +34,7 @@
         answer.onclick = () => {
           for (const other of answers) other.setAttribute("aria-pressed", other === answer);
           sheet.querySelector("[role=status]").textContent = answer.hasAttribute("data-correct")
-            ? (subject === "chemistry" ? "Exactly. " : "Correct! ") + solution.textContent
+            ? (subject === "math" ? "Correct! " : "Exactly. ") + solution.textContent
             : "Try again. " + (sheet.querySelector("[data-hint]") || solution).textContent;
         };
       }
@@ -51,6 +51,7 @@
 
   function deferLab() {
     const root = document.querySelector("#lab [data-bundle]");
+    if (!root) return;
     root.classList.add("pending");
     function load() {
       const script = document.createElement("script");

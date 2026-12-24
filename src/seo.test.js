@@ -5,7 +5,8 @@ const base = "https://www.topleveltutoring.com";
 const read = file => readFileSync("public/" + file, "utf8");
 const parse = file => new DOMParser().parseFromString(read(file), "text/html");
 const pages = ["index", "schedule-session", "privacy-policy", "thank-you", "404"];
-const publicUrls = [base + "/", base + "/schedule-session.html", base + "/math-tutoring", base + "/sacramento-tutoring", base + "/chemistry-tutoring"];
+const publicUrls = ["/", "/schedule-session.html", "/math-tutoring", "/sacramento-tutoring",
+  "/chemistry-tutoring", "/biology-tutoring"].map(path => base + path);
 
 test.each(pages)("%s metadata stays in the head with scripts disabled", page => {
   const doc = parse(page + ".html");

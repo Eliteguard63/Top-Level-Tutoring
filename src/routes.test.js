@@ -56,6 +56,9 @@ test.each([
   ["/sacramento-tutoring?utm_source=test", "text/html", "Greater Sacramento"],
   ["/chemistry-tutoring", "text/html", "See how"],
   ["/chemistry-tutoring?utm_source=test", "text/html", "Organic"],
+  ["/biology-tutoring", "text/html", "life works."],
+  ["/biology-tutoring?utm_source=test", "text/html", "Follow the fork."],
+  ["/biology-models.js", "text/javascript", "helix"],
   ["/schedule-session.html", "text/html", "Request a Tutoring Session"],
   ["/privacy-policy.html", "text/html", "Privacy Policy"],
   ["/thank-you.html", "text/html", "noindex"],
@@ -80,7 +83,7 @@ test.each(pages)("landing page aliases for $slug are permanent", async ({ slug }
   }
 });
 
-test.each(["/missing", "/math-tutoring/missing", "/sacramento-tutoring/missing", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
+test.each(["/missing", "/math-tutoring/missing", "/sacramento-tutoring/missing", "/biology-tutoring/missing", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
   "missing %s returns a branded HTTP 404", async path => {
     const { status, body } = await get(path);
     expect(status).toBe(404);

@@ -61,9 +61,10 @@
     const level = schedule.elements.namedItem("level");
     const confirmation = schedule.elements.namedItem("guardianConfirmed");
     const preset = new URLSearchParams(location.search).get("subject");
-    if (schedule.querySelector("#subject") && (preset === "math" || preset === "chemistry")) {
+    const subjects = new Map([["math", "Mathematics"], ["chemistry", "Chemistry"], ["biology", "Biology"]]);
+    if (schedule.querySelector("#subject") && subjects.has(preset)) {
       const subject = schedule.elements.namedItem("subject");
-      subject.value = preset === "math" ? "Mathematics" : "Chemistry";
+      subject.value = subjects.get(preset);
       subject.disabled = false;
       subject.closest("label").hidden = false;
       try {

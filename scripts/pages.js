@@ -34,6 +34,16 @@ const pages = [{
   subject: "chemistry",
   navigation: { courses: "Courses", lab: "Molecule lab", arie: "Meet Arie", faq: "FAQ" },
   extraStyle: "chemistry",
+}, {
+  slug: "biology-tutoring",
+  link: "Biology Tutoring",
+  title: "Biology Tutoring in Greater Sacramento & Online",
+  description: "Study cell biology, genetics and DNA replication with Arie Keuning. Request one-on-one biology tutoring in Folsom, El Dorado Hills or online.",
+  service: "Biology tutoring",
+  subject: "biology",
+  navigation: { courses: "Courses", lab: "DNA lab", arie: "Meet Arie", faq: "FAQ" },
+  extraStyle: "biology",
+  module: true,
 }];
 
 function renderPage(page, bundle) {
@@ -76,7 +86,8 @@ function renderPage(page, bundle) {
   <link rel="canonical" href="${url}">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/${page.stylesheet || "landing"}.css">
-  ${page.extraStyle ? `<link rel="stylesheet" href="/${page.extraStyle}.css">` : ""}
+  ${page.extraStyle ? `<link rel="stylesheet" href="/science.css">
+  <link rel="stylesheet" href="/${page.extraStyle}.css">` : ""}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${business.name}">
   <meta property="og:url" content="${url}">
@@ -92,7 +103,7 @@ function renderPage(page, bundle) {
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   ${pixel}
   ${page.inlineInquiry ? '<script defer src="/inquiry.js"></script>' : '<script defer src="/subject-page.js"></script>'}
-  <script defer src="/${slug}.js"></script>
+  <script ${page.module ? 'type="module"' : "defer"} src="/${slug}.js"></script>
 </head>
 <body>
   ${fallback}

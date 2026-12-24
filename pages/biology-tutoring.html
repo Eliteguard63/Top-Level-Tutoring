@@ -1,0 +1,166 @@
+<section class="split hero">
+  <div>
+    <small>Biology tutoring &nbsp; / &nbsp; Greater Sacramento</small>
+    <h1>See how <br><b>life works.</b></h1>
+    <p class="lead">How does a human cell copy six billion letters of DNA? From your first cell diagram to college genetics, work through biology one question at a time with Arie.</p>
+    <a class="cta" href="#request">Request a Session &nbsp; ↗</a>
+    <span class="rate">{{rate}} · In Folsom, El Dorado Hills or online</span>
+  </div>
+  <div class="visual">
+    <small>DNA &nbsp; / &nbsp; Double helix &nbsp; / &nbsp; Drag to rotate</small>
+    <canvas id="ring" width="690" height="500" tabindex="0" aria-describedby="caption"
+      aria-label="DNA double helix. Drag horizontally or use left and right arrows to rotate."></canvas>
+    <div class="readout" hidden>
+      <button id="zip">Unzip DNA</button>
+      <button id="play">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+    <p id="caption" role="status">White dots show hydrogen bonds. A–T has two and G–C has three.</p>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>Explore by course</small>
+  <h2>Bring the problem that stumped you.</h2>
+  <div id="levels" role="group" aria-label="Course" hidden>
+    <button aria-controls="elementary">Elementary</button>
+    <button aria-controls="middle">Middle school</button>
+    <button aria-controls="high">High school</button>
+    <button aria-controls="advanced">AP &amp; college</button>
+  </div>
+  <div class="sample split" id="elementary">
+    <div>
+      <h3>What does a plant need to grow?</h3>
+      <p>Use familiar examples to explore plant parts, food chains and habitats.</p>
+      <a href="#request"><b>Request biology help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-0">
+      <small>Try one</small>
+      <p id="quiz-0">Which part absorbs most of the water from the soil?</p>
+      <button>Leaves</button><button data-correct>Roots</button><button>Flowers</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Root hairs provide a large surface for absorbing water.</p>
+    </div>
+  </div>
+  <div class="sample split" id="middle">
+    <div>
+      <h3>Where does a tree get its mass?</h3>
+      <p>Connect cells, photosynthesis and ecosystems by following matter through a plant.</p>
+      <a href="#request"><b>Request biology help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-1">
+      <small>Try one</small>
+      <p id="quiz-1">Where does most of the carbon in wood come from?</p>
+      <button>Soil minerals</button><button>Sunlight</button><button data-correct>Carbon dioxide</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Leaves take in carbon dioxide. Photosynthesis incorporates that carbon into sugars.</p>
+    </div>
+  </div>
+  <div class="sample split" id="high">
+    <div>
+      <h3>Can two carriers have an affected child?</h3>
+      <p>Draw a Punnett square and connect inheritance to chromosomes and meiosis.</p>
+      <a href="#request"><b>Request biology help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-2">
+      <small>Try one</small>
+      <p id="quiz-2">For Aa × Aa, what is the probability of an aa offspring?</p>
+      <button data-correct>25%</button><button>50%</button><button>75%</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Each parent passes a with probability ½. Multiply ½ by ½ to get ¼.</p>
+    </div>
+  </div>
+  <div class="sample split" id="advanced">
+    <div>
+      <h3>Why do cells need oxygen?</h3>
+      <p>Trace electrons through cellular respiration and connect membrane gradients to ATP synthesis.</p>
+      <a href="#request"><b>Request biology help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="quiz-3">
+      <small>Try one</small>
+      <p id="quiz-3">What accepts electrons at the end of the aerobic respiratory chain in mitochondria?</p>
+      <button data-correct>Oxygen</button><button>ATP</button><button>Glucose</button>
+      <p role="status">Choose an answer.</p>
+      <p data-solution>Oxygen accepts electrons and combines with protons to form water.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lab">
+  <small>Interactive DNA lab</small>
+  <h2>How does one molecule become two?</h2>
+  <div class="split">
+    <div>
+      <small>01 &nbsp; / &nbsp; Replication</small>
+      <h3>Follow the fork.</h3>
+      <p>Slide the fork to the right. As the <b>original strands</b> separate, each serves as a template for a <b class="new">new strand</b>.</p>
+      <p>DNA polymerase builds in the 5′ to 3′ direction. The leading strand grows toward the fork. The lagging strand grows in short pieces away from it.</p>
+    </div>
+    <div class="diagram">
+      <svg id="fork" viewBox="0 0 520 260" role="img"
+        aria-label="Replication fork moving right. The upper template runs 3′ to 5′ and the lower one 5′ to 3′. The leading strand grows rightward and lagging fragments grow leftward.">
+        <g fill="none" stroke-linecap="round" stroke-width="5">
+          <path id="rungs" stroke="#397198" stroke-width="3"/>
+          <path id="templates" stroke="#57f3dc"/>
+          <g stroke="#ffca77">
+            <path id="leading"/>
+            <path id="lagging"/>
+            <path id="tips" stroke-width="4"/>
+          </g>
+        </g>
+        <g fill="white" font-size="18">
+          <text x="32" y="27">Leading strand</text><text x="32" y="245">Lagging strand</text>
+          <text x="4" y="56">3′</text><text x="4" y="216">5′</text>
+          <text x="496" y="123">5′</text><text x="496" y="150">3′</text>
+        </g>
+      </svg>
+      <label for="step">Fork position <output id="percent" for="step">54%</output></label>
+      <input type="range" min="0" max="100" value="54" id="step" disabled>
+      <p>Arrows show the 5′ → 3′ direction of synthesis.</p>
+    </div>
+  </div>
+  <div class="split">
+    <div>
+      <small>02 &nbsp; / &nbsp; Base pairing</small>
+      <h3>Build the other strand.</h3>
+      <p>Read the template from left to right. Pick the matching base for each highlighted letter to build a new strand from 5′ to 3′.</p>
+      <p><b>A</b>denine pairs with <b>T</b>hymine.<br><b>G</b>uanine pairs with <b>C</b>ytosine.</p>
+    </div>
+    <div class="sheet" id="pairing">
+      <small>Template &nbsp; 3′ → 5′</small>
+      <div id="strand" aria-label="Template and matching strand" role="group">ATGCCGTA</div>
+      <small>Your strand &nbsp; 5′ → 3′</small>
+      <div id="keys" role="group" aria-label="Choose the matching base" hidden>
+        <button>A</button><button>T</button><button>G</button><button>C</button><button>Reset</button>
+      </div>
+      <p id="result" role="status" aria-atomic="true"></p>
+      <noscript>Matching strand 5′–TACGGCAT–3′.</noscript>
+    </div>
+  </div>
+  <details><summary>About these models</summary>
+    <p>The helix shows a short, idealized stretch of right-handed B-DNA with about 10.5 base pairs per turn. The opening leaves part of the helix paired so you can see the fork. Each base stays attached to its sugar-phosphate backbone.</p>
+    <p>The fork diagram compresses several steps and omits primers, enzymes and the joining of fragments. Teal shows the original strands and gold shows new DNA. The short pieces on the lagging strand are called Okazaki fragments.</p>
+  </details>
+</section>
+
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. When we sit down together, I’ll ask you to show me the last line of your work that made sense.</p>
+      <p>If meiosis feels like a blur, we’ll draw one pair of chromosomes and track where each copy goes. Then you’ll try a different problem and walk me through your reasoning.</p>
+      <a href="#request">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions families ask</h2>
+  <details><summary>What should I bring?</summary><p>Bring a homework problem, a recent quiz or a topic you’d like to understand. For AP Biology or college biology tutoring, include your course name and the unit you’re studying.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet at an agreed location in <a href="/sacramento-tutoring">Greater Sacramento</a>, subject to availability, or join Arie for online biology tutoring via Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+  <details><summary>Who should make the request?</summary><p>For grades K–8, a parent or guardian must submit the request using their own contact information.</p></details>
+</section>
