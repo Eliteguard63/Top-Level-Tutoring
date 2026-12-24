@@ -48,9 +48,9 @@ function HeroRating({ data }) {
   const { rating, userRatingCount: count } = data || {};
   if (!Number.isFinite(rating) || rating < 1 || rating > 5 || !Number.isInteger(count) || count < 1) return null;
 
-  return <a className="hero-rating" href="#google-reviews"
-    aria-label={`Read ${count} Google ${count === 1 ? "review" : "reviews"}, rated ${rating} out of 5`}>
+  return <a className="hero-rating" href="#google-reviews">
     <strong>{rating.toFixed(1)}</strong>
+    <span className="sr-only"> out of 5 from </span>
     <span className="stars" aria-hidden="true" style={{ "--filled": `${rating * 20}%` }}>★★★★★</span>
     <span>{count} Google {count === 1 ? "review" : "reviews"}</span>
   </a>;

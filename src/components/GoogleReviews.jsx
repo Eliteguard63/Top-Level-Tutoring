@@ -287,7 +287,7 @@ export default function GoogleReviews({ data, loading }) {
                     >
                       <img
                         src={review.authorAttribution.photoUri}
-                        alt=""
+                        alt={`Google profile for ${review.authorAttribution.displayName || "this reviewer"}`}
                         className="h-10 w-10 rounded-full object-cover shadow-sm ring-2 ring-white"
                         referrerPolicy="no-referrer"
                       />

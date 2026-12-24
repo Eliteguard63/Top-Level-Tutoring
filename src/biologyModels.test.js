@@ -83,7 +83,7 @@ test("the fork and continuous leading end advance right while fragments grow lef
     expect(next.leading[0]).toBe(32);
     expect(next.leading[1]).toBeGreaterThan(previous.leading[1]);
     expect(next.leading[1]).toBeLessThan(next.fork);
-    next.fragments.forEach(([start, end], i) => {
+    for (const [i, [start, end]] of next.fragments.entries()) {
       expect(start).toBeGreaterThan(end);
       expect(start).toBeLessThan(next.edge);
       if (i) expect(end).toBeGreaterThan(next.fragments[i - 1][0]);
@@ -91,7 +91,7 @@ test("the fork and continuous leading end advance right while fragments grow lef
         expect(start).toBe(previous.fragments[i][0]);
         expect(end).toBeLessThanOrEqual(previous.fragments[i][1]);
       }
-    });
+    }
     previous = next;
   }
   expect(previous.fragments.length).toBeGreaterThan(4);

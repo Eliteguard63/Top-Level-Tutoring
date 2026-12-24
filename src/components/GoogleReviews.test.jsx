@@ -24,7 +24,10 @@ test("one request populates the carousel and fractional hero rating", async () =
     ok: true,
     json: async () => ({
       rating: 4.6, userRatingCount: 27,
-      reviews: [{ name: "fixture", rating: 4, text: { text: "Test fixture" } }],
+      reviews: [{
+        name: "fixture", rating: 4, text: { text: "Test fixture" },
+        authorAttribution: { displayName: "Example", photoUri: "/avatar.jpg", uri: "https://example.org/" },
+      }],
     }),
   });
   await renderHome();
@@ -32,6 +35,8 @@ test("one request populates the carousel and fractional hero rating", async () =
   expect(badge.hash).toBe("#google-reviews");
   expect(badge.textContent).toContain("4.6");
   expect(badge.textContent).toContain("27 Google reviews");
+  expect(badge.textContent).toContain("4.6 out of 5 from");
+  expect(document.querySelector('#google-reviews a[href="https://example.org/"] img').alt).toContain("Example");
   expect(badge.querySelector(".stars").style.getPropertyValue("--filled")).toBe("92%");
   expect(document.querySelector("#google-reviews article").textContent).toContain("Test fixture");
 });
