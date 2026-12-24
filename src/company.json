@@ -1,0 +1,10 @@
+{
+  "name": "Top Level Tutoring",
+  "founder": "Arie Keuning",
+  "founderRole": "Founder and Lead Tutor",
+  "serviceAreas": ["Greater Sacramento", "Folsom", "El Dorado Hills"],
+  "hourlyRate": 50,
+  "formats": ["Either / No preference", "In-person", "Online"],
+  "phone": "+15306832309",
+  "email": "arie@topleveltutoring.com"
+}

@@ -1,11 +1,6 @@
-export const business = {
-  name: "Top Level Tutoring",
-  founder: "Arie Keuning",
-  founderRole: "Founder and Lead Tutor",
-  serviceAreas: ["Greater Sacramento", "Folsom", "El Dorado Hills"],
-  hourlyRate: 50,
-  formats: ["Either / No preference", "In-person", "Online"],
-};
+import business from "./company.json";
+
+export { business };
 
 export const RATE = `$${business.hourlyRate} per hour`;
 export const localArea = `${business.serviceAreas[0]}, including ${business.serviceAreas.slice(1).join(" and ")}`;

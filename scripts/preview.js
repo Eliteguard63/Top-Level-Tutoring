@@ -19,6 +19,7 @@ function preview(directory, reviews) {
     if (fs.statSync(file).isFile()) files.set("/" + name.split(path.sep).join("/"), file);
   }
   const aliases = new Map(config.redirects.map(rule => [rule.source, rule.destination]));
+  const pages = new Map(config.rewrites.map(rule => [rule.source, rule.destination]));
   return http.createServer(async (req, res) => {
     res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gstatic.com https://lh3.googleusercontent.com; form-action 'none'; frame-src https://www.youtube-nocookie.com");
     if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405).end();
@@ -31,6 +32,9 @@ function preview(directory, reviews) {
       return res.writeHead(400).end();
     }
     if (aliases.has(route)) return res.writeHead(308, { Location: aliases.get(route) + search }).end();
+    if (pages.has(route.slice(0, -1)) && route.endsWith("/")) {
+      return res.writeHead(308, { Location: route.slice(0, -1) + search }).end();
+    }
     if (route === "/api/google-reviews") {
       res.setHeader("Content-Type", "application/json");
       res.setHeader("Cache-Control", "no-store");
@@ -43,7 +47,7 @@ function preview(directory, reviews) {
       }
     }
     if (route.startsWith("/api/")) return res.writeHead(404).end();
-    const match = files.get(route === "/" ? "/index.html" : route);
+    const match = files.get(route === "/" ? "/index.html" : pages.get(route) || route);
     const file = match || files.get("/404.html");
     res.statusCode = match ? 200 : 404;
     const type = types[path.extname(file)] || "application/octet-stream";

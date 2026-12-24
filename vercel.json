@@ -3,7 +3,12 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "build",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/math-tutoring", "destination": "/math-tutoring.html" }
+  ],
   "redirects": [
+    { "source": "/math-tutoring.html", "destination": "/math-tutoring", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/schedule-session", "destination": "/schedule-session.html", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy-policy.html", "permanent": true },

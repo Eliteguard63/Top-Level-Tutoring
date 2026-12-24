@@ -1,0 +1,154 @@
+<section class="split hero">
+  <div>
+    <small>Math tutoring &nbsp; / &nbsp; Greater Sacramento</small>
+    <h1>Math finally <br><b>makes sense.</b></h1>
+    <p class="lead">From your first fractions to your first derivative, work one-on-one with Arie to find the step that’s giving you trouble.</p>
+    <a class="cta" href="#request">Request a Session <span>↗</span></a>
+    <span class="rate">{{rate}} · In Folsom, El Dorado Hills or online</span>
+  </div>
+  <div class="visual">
+    <svg id="wave" viewBox="0 0 600 390" role="img" aria-label="A point travels across a sine wave. Its tangent tilts upward on rising sections and downward on falling sections.">
+    <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse" x="12" y="15">
+    <path d="M36 0H0V36" stroke="#75baff" stroke-opacity=".18" fill="none"/>
+    </pattern>
+    <radialGradient id="maskGrad">
+    <stop offset=".55" stop-color="white"/>
+    <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="fade">
+    <rect width="600" height="390" fill="url(#maskGrad)"/>
+    </mask>
+    <filter id="glow" x="-50%" y="-80%" width="200%" height="260%">
+    <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <linearGradient id="azure">
+    <stop stop-color="#2663ff" stop-opacity="0"/>
+    <stop offset=".19" stop-color="#388aff"/>
+    <stop offset=".52" stop-color="#92dcff"/>
+    <stop offset=".82" stop-color="#388aff"/>
+    <stop offset="1" stop-color="#2663ff" stop-opacity="0"/>
+    </linearGradient>
+    </defs>
+    <rect width="600" height="390" fill="url(#grid)" mask="url(#fade)"/>
+    <path d="M15 195H585M300 18V372" stroke="#89b8e0" opacity=".6"/>
+    <g fill="#bcd6ed" font-family="monospace" font-size="17">
+    <text x="575" y="182">x</text>
+    <text x="311" y="29">y</text>
+    <text x="475" y="220">π</text>
+    <text x="104" y="220">−π</text>
+    <text x="274" y="94">1</text>
+    <text x="264" y="311">−1</text>
+    </g>
+    <g fill="none" stroke="url(#azure)">
+    <path id="sinus" stroke-width="4"/>
+    <use href="#sinus" stroke-width="12" filter="url(#glow)"/>
+    </g>
+    <g id="marker">
+    <path id="tan" stroke="#57f3dc" stroke-width="3"/>
+    <circle r="26" fill="#57f3dc" opacity=".35" filter="url(#glow)"/>
+    <circle r="16" stroke="#57f3dc" fill="none"/>
+    <circle r="8" fill="white" stroke="#57f3dc" stroke-width="3"/>
+    </g>
+    </svg>
+    <div class="readout">
+      <span>y = sin(x)</span>
+      <b id="slope"></b>
+      <button id="run" aria-controls="wave" hidden>Ⅱ Pause</button>
+    </div>
+  </div>
+</section>
+<section id="courses" class="band">
+  <small>Explore by grade</small>
+  <h2>Bring the problem that stumped you.</h2>
+  <div id="levels" role="group" aria-label="School level" hidden>
+    <button aria-controls="elementary">Elementary</button>
+    <button aria-controls="middle">Middle school</button>
+    <button aria-controls="high">High school</button>
+    <button aria-controls="college">College</button>
+  </div>
+  <div class="sample split" id="elementary">
+    <div>
+      <h3>Can two fractions look different and still be equal?</h3>
+      <p>Practice fractions, decimals and word problems by drawing what the numbers mean.</p>
+      <a href="#request"><b>Request math help ↗</b></a>
+    </div>
+    <div class="sheet">
+      <label for="pieces">Match half a bar using eighths.</label>
+      <div class="bars" aria-hidden="true"><i></i><i></i></div>
+      <div class="bars" id="parts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <input type="range" id="pieces" min="0" max="8" value="3" disabled>
+      <output id="result" for="pieces">4/8 = 1/2</output>
+    </div>
+  </div>
+  <div class="sample split" id="middle">
+    <div>
+      <h3>What stays the same when a recipe doubles?</h3>
+      <p>Use ratios, proportions and equations to make sense of everyday problems.</p>
+      <a href="#request"><b>Request math help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="recipe">
+      <p class="problem" id="recipe">2 cups make 8 servings. How many cups make 20 servings?</p>
+      <button>4</button><button data-correct>5</button><button>6</button>
+      <p role="status">Choose an answer.</p>
+      <p data-hint hidden>Find the servings per cup first.</p>
+      <p data-solution>One cup makes 4 servings. Divide 20 by 4 to get 5 cups.</p>
+    </div>
+  </div>
+  <div class="sample split" id="high">
+    <div>
+      <h3>Where does a parabola cross the x-axis?</h3>
+      <p>Connect algebra to graphs, from factoring quadratics to trigonometry and precalculus.</p>
+      <a href="#request"><b>Request math help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="equation">
+      <p class="problem" id="equation">x² − 5x + 6 = 0</p>
+      <button>−2, −3</button><button>1, 6</button><button data-correct>2, 3</button>
+      <p role="status">Choose an answer.</p>
+      <p data-hint hidden>Look for two numbers with sum 5 and product 6.</p>
+      <p data-solution>Factor it as (x − 2)(x − 3) = 0. Either factor can be zero.</p>
+    </div>
+  </div>
+  <div class="sample split" id="college">
+    <div>
+      <h3>How fast is the curve rising?</h3>
+      <p>Work through algebra and trigonometry in college calculus. Try the graph below to check your answer.</p>
+      <a href="#request"><b>Request math help ↗</b></a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="power-rule">
+      <p class="problem" id="power-rule">If f(x) = x² / 2, what is f′(1)?</p>
+      <button>½</button><button data-correct>1</button><button>2</button>
+      <p role="status">Choose an answer.</p>
+      <p data-hint hidden>Differentiate first, then substitute 1.</p>
+      <p data-solution>The power rule gives f′(x) = x. At x = 1 the tangent slope is 1.</p>
+    </div>
+  </div>
+</section>
+<section id="lab" class="band site">
+  <small>Interactive math lab</small>
+  <h2>See a derivative take shape.</h2>
+  <p class="lead">Drag the point along the curve. Then shrink the gap between P and Q to see the slope at a single point.</p>
+  <div id="calculus-root" data-bundle="{{bundle}}">
+    <p>For f(x) = x² / 2, the tangent slope at x is x. As the horizontal gap approaches zero, the secant slope approaches this same value.</p>
+  </div>
+</section>
+<section id="arie" class="light">
+  <div class="split">
+    <img loading="lazy" decoding="async" width="4032" height="3024" alt="Arie Keuning speaking into a microphone at a panel" src="/arie-keuning.jpg">
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I’m a molecular biology student and the founder of {{company}}. When we sit down together, I’ll ask you to show me the last line of your work that made sense.</p>
+      <p>If adding fractions is the sticking point, we’ll draw the pieces. Then you’ll try a different problem and walk me through your reasoning.</p>
+      <a href="#request">Work with Arie ↗</a>
+    </div>
+  </div>
+</section>
+<section id="faq" class="faq">
+  <small>Before your first session</small>
+  <h2>Questions families ask</h2>
+  <details><summary>What should I bring?</summary><p>Bring a homework problem, a recent quiz or a topic you’d like to understand. Your work so far helps Arie see where to start.</p></details>
+  <details><summary>Can we meet in person or online?</summary><p>Meet in Folsom or El Dorado Hills, or join by Zoom with a shared whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
+  <details><summary>Who should make the request?</summary><p>For grades K–8, a parent or guardian should submit the request using their own contact information.</p></details>
+</section>

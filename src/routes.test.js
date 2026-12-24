@@ -1,16 +1,28 @@
 /** @jest-environment node */
 const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { tmpdir } = require("os");
+const { pages, renderPage } = require("../scripts/pages");
 const preview = require("../scripts/preview");
 const config = require("../vercel.json");
 
 const reviews = async () => ({ status: 200, text: async () => '{"reviews":[]}' });
-let server;
+let server, directory;
 beforeAll(async () => {
-  server = preview("public", reviews);
+  directory = fs.mkdtempSync(path.join(tmpdir(), "tutoring-routes-"));
+  for (const name of fs.readdirSync("public").filter(file => /\.(html|js|css|txt|svg|xml)$/.test(file))) {
+    fs.copyFileSync(path.join("public", name), path.join(directory, name));
+  }
+  for (const page of pages) {
+    fs.writeFileSync(path.join(directory, page.slug + ".html"), renderPage(page, "/bundle.js"));
+  }
+  server = preview(directory, reviews);
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 });
 afterAll(async () => {
   await new Promise(resolve => server.close(resolve));
+  fs.rmSync(directory, { recursive: true });
 });
 
 function get(path) {
@@ -28,13 +40,18 @@ test("Vercel builds static files without the CRA catch-all", () => {
   expect(config.framework).toBeNull();
   expect(config.outputDirectory).toBe("build");
   expect(config.buildCommand).toBe("npm run build");
-  expect(config.rewrites).toBeUndefined();
+  expect(config.trailingSlash).toBe(false);
+  expect(config.rewrites).toEqual(pages.map(({ slug }) => ({
+    source: "/" + slug, destination: "/" + slug + ".html",
+  })));
   expect(config.routes).toBeUndefined();
   expect(config.redirects.every(rule => rule.permanent)).toBe(true);
 });
 
 test.each([
   ["/", "text/html", "Math and"],
+  ["/math-tutoring", "text/html", "Math finally"],
+  ["/math-tutoring?utm_source=test", "text/html", "Math finally"],
   ["/schedule-session.html", "text/html", "Request a Tutoring Session"],
   ["/privacy-policy.html", "text/html", "Privacy Policy"],
   ["/thank-you.html", "text/html", "noindex"],
@@ -51,7 +68,13 @@ test.each([
   expect(body).toContain(expected);
 });
 
-test.each(["/missing", "/math-tutoring", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
+test.each(["/math-tutoring/", "/math-tutoring.html"])("math alias %s is permanent", async path => {
+  const { status, headers } = await get(path + "?utm_source=test");
+  expect(status).toBe(308);
+  expect(headers.location).toBe("/math-tutoring?utm_source=test");
+});
+
+test.each(["/missing", "/math-tutoring/missing", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
   "missing %s returns a branded HTTP 404", async path => {
     const { status, body } = await get(path);
     expect(status).toBe(404);

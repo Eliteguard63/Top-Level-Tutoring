@@ -1,0 +1,106 @@
+/* Static landing pages. Interactive graph styles come from the shared lab chunk. */
+* { box-sizing:border-box }
+body { margin:0; color:#f5fbff; font:16px/1.5 Arial,sans-serif; --mint:#57f3dc; --muted:#b1c7df; --edge:#264465 }
+main,header,footer { width:min(91%,1400px); margin:auto }
+header,footer,nav,strong,.readout { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { padding:23px 0; border-bottom:1px solid var(--edge) }
+strong { gap:10px; font-size:20px; letter-spacing:-.6px }
+b,a { color:var(--mint) }
+small { font:bold 12px/1.5 monospace; letter-spacing:1.45px; color:var(--mint); text-transform:uppercase }
+h1,h2,h3 { line-height:1.06; letter-spacing:-.05em; margin:0 }
+p { color:var(--muted); margin:10px 0 20px }
+button,select,input { font:inherit; cursor:pointer; accent-color:var(--mint) }
+button { color:inherit; background:#102846; border:1px solid #325374; border-radius:9px; padding:9px 15px; font-size:14px; min-height:42px }
+button:hover { border-color:var(--mint) }
+:focus-visible { outline:3px solid #ffbe64; outline-offset:2px }
+.skip { position:absolute; top:-100px; background:#061326; padding:10px }
+.skip:focus { top:6px }
+details { margin-top:18px; color:var(--muted); font-size:14px }
+summary { cursor:pointer; color:var(--mint) }
+footer { font-size:14px; color:var(--muted); border-top:1px solid var(--edge); padding:25px 0 }
+[hidden] { display:none !important }
+
+#levels button { flex:1; font-size:17px; font-weight:600; padding:14px; border-radius:10px 10px 0 0; background:none; border-color:transparent; color:var(--muted) }
+#levels button[aria-pressed=true] { background:#102c4b; color:var(--mint); border-bottom:2px solid var(--mint) }
+#levels button:hover,.sheet button[aria-pressed=true] { border-color:var(--mint) }
+#pieces { width:100%; height:28px; margin:2px 0 9px }
+#result { color:var(--mint); font:700 15px monospace }
+.sheet .bars:first-of-type i:first-child { background:var(--mint) }
+#parts .filled { background:#529eff }
+#calculus-root.pending { min-height:650px }
+#calculus-root canvas { display:block }
+.light a:focus-visible { outline-color:#061326 }
+@media(max-width:860px) {
+  #levels button { font-size:16px; padding:13px 4px }
+  #calculus-root.pending { min-height:990px }
+  small { font-size:11px }
+}
+body { background: radial-gradient(ellipse 45% 570px at 73% 270px,#103261,transparent),#061326 }
+
+a { text-decoration: none }
+header a,footer a { color: inherit }
+header nav { display: flex; gap: 30px; font-size: 15px }
+a:hover { text-decoration: underline; text-underline-offset: 5px }
+.cta { display: inline-flex; align-items: center; gap: 20px; background: var(--mint); color: #05152a; font-size: 16px; font-weight: bold; border-radius: 8px; padding: 15px 22px }
+header .cta { font-size: 14px; padding: 11px 16px }
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5%; align-items: center }
+.hero { padding: clamp(65px,7vw,112px) 0 }
+h1 { font-size: clamp(52px,6.4vw,100px); line-height: 1; margin: 22px 0 }
+h2 { font-size: clamp(35px,3.7vw,60px); margin: 14px 0 25px }
+.lead { font-size: clamp(18px,1.45vw,22px); max-width: 46ch; margin: 0 0 30px }
+.rate { display: block; margin-top: 16px; color: #bfd2e8; font-size: 14px }
+.visual { min-width: 0 }
+#wave { width: 100%; display: block; overflow: visible }
+.readout { display: flex; align-items: center; justify-content: space-between; font: 14px monospace; color: #bdd9ff }
+.readout button { border-radius: 40px; background: #092343 }
+.band { padding: 70px 0; border-top: 1px solid var(--edge) }
+#levels { display: grid; grid-template-columns: repeat(4,1fr) }
+#levels button { max-width: none }
+.sample { background: #102c4b; padding: clamp(25px,4vw,58px); border-radius: 0 0 15px 15px; min-height: 320px }
+.sample h3 { font-size: clamp(25px,2.3vw,38px); line-height: 1.15; letter-spacing: -.035em }
+.sample p { font-size: 17px }
+.sheet { background: #071c35; padding: 25px; border-radius: 12px }
+.bars { display: flex; gap: 3px; margin: 12px 0 }
+.bars i { flex: 1; background: #224366; height: 32px; border-radius: 3px }
+.sheet button { margin: 5px 3px }
+.sheet p { margin-bottom: 0; font-size: 15px }
+.sheet .problem { font: 22px monospace; margin: 0 0 16px; color: white }
+.light { width: 100%; border-radius: 18px; background: #eff6ff; color: #061326; padding: 64px 0; margin: 60px 0 }
+.light>div { width: min(90%,1250px); margin: auto }
+.light img { width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; border-radius: 14px }
+.light small,.light a { color: #066960; font-weight: bold }
+.light p { color: #243e57; font-size: 18px }
+#calculus-root .lab { border-radius: 14px }
+.faq details { font-size: 17px; border-bottom: 1px solid var(--edge); padding: 0 0 20px }
+.faq summary { color: white }
+.faq p { max-width: 67ch }
+.last { text-align: center; padding: 65px 0 85px }
+.last p { font-size: 18px }
+footer { flex-wrap: wrap }
+a:focus-visible,summary:focus-visible { outline: 3px solid #fcaa38; outline-offset: 4px }
+
+@media(max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 32px }
+  header nav { display: none }
+  header strong { font-size: 16px; line-height: 1.1 }
+  header .cta { font-size: 12px; padding: 12px; white-space: nowrap }
+  header { padding: 16px 0 }
+  .hero { padding: 44px 0 }
+  .band { padding: 42px 0 }
+  #levels { grid-template-columns: 1fr 1fr }
+  .readout { font-size: 12px }
+  .sample { padding: 20px }
+  .sheet { padding: 16px }
+  .light { margin: 30px 0; padding: 40px 0 }
+  .visual { max-width: 550px; width: 100%; margin: auto }
+  h1 { font-size: clamp(48px,12vw,75px) }
+  .last { padding: 40px 0 }
+  .light img { max-height: 450px }
+}
+
+/* Keep the worked solutions readable when interactive controls are unavailable. */
+#levels[hidden] ~ .sample :is(button,[role=status],#pieces,.bars) { display:none }
+@media(scripting:none) {
+  .visual { display:none }
+  .hero { grid-template-columns:1fr }
+}
