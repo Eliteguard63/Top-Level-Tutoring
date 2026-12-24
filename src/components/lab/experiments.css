@@ -1,0 +1,59 @@
+.site .stem-lab.experiment figure::before { display:none }
+.site .stem-lab.experiment figure canvas { cursor:crosshair }
+.site .stem-lab.experiment figure canvas:active { cursor:grabbing }
+.site .stem-lab.experiment figure canvas.flight { cursor:default }
+.site .stem-lab.experiment .controls { flex-wrap:wrap; gap:6px }
+.site .stem-lab.experiment .controls button { font-weight:600 }
+.site .stem-lab.experiment .controls button.primary { background:var(--mint); color:#061326; font-weight:bold }
+.site .stem-lab.experiment .controls button:hover { filter:brightness(1.13) }
+.site .stem-lab.experiment .controls button[aria-pressed=true] { color:var(--mint); border-color:var(--mint) }
+.site .stem-lab.experiment .panel { padding:clamp(18px,2vw,34px) }
+.site .stem-lab.experiment .panel h3 { font-size:clamp(27px,2.35vw,39px) }
+.site .stem-lab.experiment .panel p { line-height:1.45 }
+.site .stem-lab.experiment .panel select { margin-bottom:4px }
+.site .stem-lab.experiment .tog button { padding:8px 5px }
+.site .stem-lab.experiment .row label { font-size:15px }
+.site .stem-lab.experiment input[type=range] { height:39px }
+.experiment output { color:var(--mint); font:700 15px monospace }
+.experiment .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:14px 0 20px }
+.experiment .stats div,.experiment .eq { background:#071b33; padding:12px; border-radius:8px; font-size:14px; color:#bad0e4 }
+.experiment .stats b { display:block; font:600 clamp(17px,1.4vw,23px) monospace; margin-top:5px }
+.experiment .eq { font:17px/1.55 monospace; margin:12px 0 }
+.experiment .stats .gold { color:#ffc36b }
+.experiment .flight-stats { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.experiment .flight-stats div { padding:10px 7px }
+.experiment .flight-stats b { font-size:clamp(14px,1.14vw,19px) }
+.site .stem-lab.experiment .legend { gap:19px }
+.experiment .legend span { display:flex; align-items:center }
+.site .stem-lab.experiment .legend i { width:20px; height:3px; border-radius:1px; background:var(--mint) }
+.site .stem-lab.experiment .legend .function { background:#68b3ff }
+.site .stem-lab.experiment .legend .acceleration { background:#ffc36b }
+.site .stem-lab.experiment .legend .secant { background:repeating-linear-gradient(90deg,#ffc36b 0 6px,transparent 6px 9px) }
+.experiment .timeline { position:absolute; bottom:68px; width:100% }
+.experiment .timeline label { display:block; text-align:center; color:#cee4ff; font:12px monospace }
+.site .stem-lab.experiment #flight { width:88%; margin:auto; height:28px }
+@media (max-width:860px) {
+  .site .stem-lab.experiment figure { height:clamp(412px,100vw,515px) }
+  .site .stem-lab.experiment .panel { padding:20px }
+  .site .stem-lab.experiment .legend { gap:12px }
+  .site .stem-lab.experiment .controls button { font-size:13px; padding:7px 12px }
+  .experiment .timeline { bottom:57px }
+}
+@media (max-width:410px), (min-width:861px) and (max-width:970px) {
+  .site .stem-lab.experiment .controls button { padding:6px 8px; font-size:12px }
+  .experiment .stats div { padding:8px }
+  .experiment .flight-stats { gap:4px }
+  .experiment .flight-stats div { font-size:12px; padding:8px 4px }
+  .experiment .flight-stats b { font-size:13px }
+  .site .stem-lab.experiment .panel { padding:16px }
+  .site .stem-lab.experiment .top { font-size:10px }
+  .experiment .eq { font-size:15px }
+  .site .stem-lab.experiment .legend { font-size:11px }
+}
+@media (max-width:375px) {
+  .site .stem-lab.experiment .controls { left:1%; right:1%; gap:4px }
+  .site .stem-lab.experiment .controls button { padding:6px; font-size:11px }
+  .site .stem-lab.experiment .controls .reset { font-size:18px }
+  .experiment .reset span { display:none }
+  .experiment .eq { font-size:14px; padding:10px }
+}

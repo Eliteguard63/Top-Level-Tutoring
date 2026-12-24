@@ -23,6 +23,8 @@ beforeEach(() => {
   window.fetch = jest.fn();
   window.fbq = jest.fn();
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  // Keep the explorer offscreen during isolated form and tracking tests.
+  window.IntersectionObserver = class { observe() {} disconnect() {} };
   document.body.innerHTML = '<div id="root"></div>';
   root = createRoot(find("#root"));
   localStorage.clear();
@@ -31,6 +33,7 @@ beforeEach(() => {
 
 afterEach(() => {
   act(() => root.unmount());
+  delete window.IntersectionObserver;
   jest.useRealTimers();
 });
 

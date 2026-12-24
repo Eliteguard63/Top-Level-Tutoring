@@ -23,10 +23,12 @@ afterEach(() => {
 test("switching subjects mounts only the active lab and keeps the study list", async () => {
   const get = s => host.querySelector(s);
   const choose = async n => act(async () => get(".tabs button:nth-child(" + n + ")").click());
-  act(() => root.render(<StrictMode><SubjectExplorer /></StrictMode>));
-  expect(get(".subject").textContent).toContain("fractions");
-  expect(get("canvas")).toBeNull();
+  await act(async () => root.render(<StrictMode><SubjectExplorer /></StrictMode>));
+  expect(get(".lab-intro").textContent).toContain("fractions");
+  expect(get("#fn").options).toHaveLength(4);
+  const graph = get("canvas");
   await choose(2);
+  expect(host.contains(graph)).toBe(false);
   expect(get(".controls button").textContent).toContain("Play");
   expect(host.querySelectorAll(".seq button")).toHaveLength(21);
   act(() => get(".seq button:nth-child(3)").click());
@@ -38,8 +40,10 @@ test("switching subjects mounts only the active lab and keeps the study list", a
   expect(get("#choose").options).toHaveLength(8);
   expect(get("[role=status]").textContent).toContain("104.0°");
   await choose(4);
-  expect(get(".subject").textContent).toContain("forces");
-  expect(get("canvas")).toBeNull();
+  expect(get(".lab-intro").textContent).toContain("forces");
+  expect(get("#choose")).toBeNull();
+  expect(get("#flight")).toBeTruthy();
+  expect(host.querySelectorAll("canvas")).toHaveLength(1);
   expect(get("#services summary").textContent).toContain("All subjects");
 });
 
