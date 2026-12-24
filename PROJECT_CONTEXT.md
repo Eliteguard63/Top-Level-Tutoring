@@ -48,4 +48,10 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Preserve the approved `design-reference/Chemistry-Tutoring.html` design for `/chemistry-tutoring`, including “See how chemistry fits together.”, the rotating planar benzene ring, toggleable schematic π density, four course exercises, water/CO₂ polarity and the shared eight-molecule laboratory. Keep the orbital illustration qualitative and retain the laboratory’s measurement caveats.
 - Use the subject-page template, lazy React lab and editable Chemistry scheduling preset. Only an explicit High school course selection specifies a single academic level. Foundations, AP & college and Organic leave the level open. Use one-time session storage for the level, expire it after 60 seconds and preserve the K–8 guardian check on edits. Keep student information out of URLs.
 
+## Phase 4C.5 biology direction
+
+- Use only the approved `design-reference/Biology-Tutoring-v2.html` for `/biology-tutoring`. Preserve “See how life works.”, four course exercises, the founder introduction, the interactive fork, matching exercise and educational limitations. Keep the homepage's separate 21-pair laboratory intact.
+- The right-handed V2 hero has 25 pairs at about 10.5 pairs per turn. Keep bases anchored to continuous backbones, with two dotted bonds for A–T and three for G–C. At maximum opening nine pairs remain joined to show the fork. Show antiparallel templates, continuous leading synthesis and discontinuous lagging synthesis, both 5′ to 3′.
+- Preset editable Biology. Carry explicit Elementary, Middle school and High school choices through the shared one-time handoff. The default example and combined AP & college tab leave the grade open. Preserve K–8 guardian safeguards.
+
 See [PROGRESS.md](PROGRESS.md) for implementation status.
