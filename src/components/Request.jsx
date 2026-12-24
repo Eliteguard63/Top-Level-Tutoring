@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { business, levels, RATE } from "../business";
+import TutoringFormat from "./TutoringFormat";
+
+function Pricing() {
+  return <div>
+    <span className="tag">In person &amp; online</span>
+    <h2>Request a session</h2>
+    <div className="price">{RATE}</div>
+    <p>Meet locally or work together over Zoom with a shared interactive whiteboard. The rate is the same from your first session onward.</p>
+    <p>Arie will follow up to confirm a time. For K–8 students, a parent or guardian should make the request.</p>
+    <div className="links">
+      <a href="#student">Student questionnaire ↗</a>
+      <a href="#parent">Parent questionnaire ↗</a>
+    </div>
+    <details>
+      <summary>Scheduling and contact</summary>
+      <p>Weeknight and weekend sessions are available. No contracts. Cancel anytime.</p>
+      <p>Call or leave a voicemail at <a href="tel:+15306832309">530-683-2309</a> or email <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>.</p>
+    </details>
+  </div>;
+}
+
+export default function Request({ showContact }) {
+  const [level, setLevel] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const guardian = levels.some(item => item.label === level && item.guardian);
+  const contact = guardian ? "Parent or guardian" : "Your";
+  const open = expanded || showContact;
+  return <section className="frame band split" id="request">
+    <Pricing />
+    <form id="contact" className="request-form" action="https://formspree.io/f/xblonwwg"
+      method="POST" onSubmit={window.submitInquiry}>
+      <input type="hidden" name="_subject" value={"New message from " + business.name} />
+      <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
+      <label>Student level
+        <select name="level" required value={level} onChange={event => setLevel(event.target.value)}>
+          <option value="" disabled>Select a level</option>
+          {levels.map(item => <option key={item.label}>{item.label}</option>)}
+          <option>General inquiry</option>
+        </select>
+      </label>
+      <TutoringFormat />
+      {!open && <button type="button" className="cta" aria-controls="contact-details"
+        onClick={event => {
+          const form = event.currentTarget.form;
+          if (!form.elements.namedItem("level").reportValidity()) return;
+          setExpanded(true);
+          requestAnimationFrame(() => form.querySelector("#contact-details input")?.focus());
+        }}>Continue →</button>}
+      <fieldset id="contact-details" hidden={!open} disabled={!open}>
+        {guardian && <label><input type="checkbox" name="guardianConfirmed" required /> I am the parent or guardian and these are my contact details.</label>}
+        <label>{contact} name<input key={"name" + guardian} type="text" name="name" autoComplete="name" required /></label>
+        <label>{contact} email<input key={"email" + guardian} type="email" name="email" autoComplete="email" required /></label>
+        <label>What would you like help with?<textarea name="message" rows="4" required /></label>
+        <p role="alert" tabIndex={-1} />
+        <button type="submit" className="cta">Send inquiry →</button>
+      </fieldset>
+      <small>Prefer to include your phone number? <a href="/schedule-session.html">Use the scheduling form ↗</a></small>
+    </form>
+  </section>;
+}

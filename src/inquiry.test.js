@@ -90,6 +90,12 @@ function openForm(path, index = path === "student" ? 2 : 3, goal = path === "stu
   if (path === "schedule" || path === "contact") {
     selectOption(form.elements.namedItem("level"), levels[index].label);
   }
+  if (path === "contact") {
+    expect(find("#contact-details").hidden).toBe(true);
+    act(() => find('[aria-controls="contact-details"]').click());
+    expect(find("#contact-details").hidden).toBe(false);
+    expect(window.fetch).not.toHaveBeenCalled();
+  }
   return form;
 }
 
@@ -184,6 +190,7 @@ test.each(["student", "parent"])("%s can backtrack to change level and switch go
 
 test("quiz reaches 100% on its last answer", () => {
   act(() => root.render(<App />));
+  act(() => find("#quiz summary").click());
   for (let question = 0; question < 6; question++) {
     act(() => find("#quiz [aria-pressed]").click());
     if (question < 5) {

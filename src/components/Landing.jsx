@@ -1,0 +1,128 @@
+import { useEffect, useRef, useState } from "react";
+import { business, levels, RATE } from "../business";
+import MoleculeViewer from "./MoleculeViewer";
+
+export function Navigation() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const header = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event) {
+      if (!header.current.contains(event.target)) setOpen(false);
+    }
+    function escape(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, [open]);
+  return (
+    <header className="frame" ref={header}
+      onClick={e => { if (e.target.closest("a")) setOpen(false); }}>
+      <a className="logo" href="#top"><img src="/mark.svg" alt="" width="38" height="32" />{business.name}</a>
+      <button className="menu" ref={toggle} aria-expanded={open} aria-controls="navigation"
+        aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path d={open ? "M4 4L18 18M4 18L18 4" : "M1 5H21M1 11H21M1 17H21"} stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </button>
+      <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
+        <a href="#subjects">Subjects</a><a href="#arie">Meet Arie</a><a href="#request">Pricing</a>
+      </nav>
+      <a className="cta" href="#request">Request a Session</a>
+    </header>
+  );
+}
+
+export function Hero() {
+  return <div className="hero frame">
+    <div>
+      <span className="tag">{business.serviceAreas[0]} &nbsp; / &nbsp; Online</span>
+      <h1>Math and <br />science, <br /><em>made clear.</em></h1>
+      <p>One-on-one tutoring from elementary school through college. Meet in person in Folsom or El Dorado Hills, or join online from anywhere.</p>
+      <div className="actions">
+        <a className="cta" href="#request">Request a Session &nbsp; ↗</a>
+        <a href="#subjects">Explore subjects ↓</a>
+      </div>
+      <small>{RATE} &nbsp; · &nbsp; In person or online</small>
+    </div>
+    <MoleculeViewer />
+  </div>;
+}
+
+const topics = [
+  ["Math", "From fractions to calculus", "Draw a fraction, solve an equation or see what a derivative tells you about a curve."],
+  ["Biology", "From cells to ecosystems", "Trace a trait through a family tree or work through an AP Biology data question."],
+  ["Chemistry", "From atoms to reactions", "Use a molecular model to explain why water bends and methane forms a tetrahedron."],
+  ["Physics", "From motion to energy", "Sketch the forces on a moving object before choosing an equation."],
+];
+
+export function SubjectExplorer() {
+  const [topic, setTopic] = useState(topics[0]);
+  return <section id="subjects" className="frame band">
+    <span className="tag">What we're working on</span>
+    <h2>Bring the problem that stumped you.</h2>
+    <div className="tabs" role="group" aria-label="Explore subjects">
+      {topics.map(item => <button key={item[0]} aria-pressed={item === topic}
+        onClick={() => setTopic(item)}>{item[0]}</button>)}
+    </div>
+    <div className="subject" aria-live="polite">
+      <h3>{topic[1]}</h3><p>{topic[2]}</p>
+    </div>
+    <details id="services">
+      <summary>All subjects and study skills by level</summary>
+      {levels.map(level => <p key={level.label}><strong>{level.label}</strong><br />{level.subjects.join(" · ")}</p>)}
+      <p>Personalized lesson plans include guided practice, test preparation, study strategies and weekly goals.</p>
+    </details>
+  </section>;
+}
+
+export function Founder() {
+  const [video, setVideo] = useState(false);
+  return <div className="paper" id="arie">
+    <section className="frame split band" id="about">
+      <img className="portrait" width="4032" height="3024" loading="lazy" decoding="async"
+        src="/arie-keuning.jpg" alt="Arie Keuning speaking at an education panel" />
+      <div>
+        <span className="tag">Founder &amp; Lead Tutor</span>
+        <h2>Meet {business.founder}</h2>
+        <p>I'm a molecular biology student and the founder of {business.name}. I like to start with a simple question. Where did the problem stop making sense?</p>
+        <p>We'll work through that step together. Then you’ll try a new problem and explain your reasoning back to me. That’s how we find out what clicked and what still needs practice.</p>
+        <a href="#request"><b>Work with Arie ↗</b></a>
+        <details id="video" onToggle={e => setVideo(e.currentTarget.open)}>
+          <summary>Watch Arie’s tutoring overview</summary>
+          {video && <iframe title="Top Level Tutoring — A Personalized Approach"
+            src="https://www.youtube-nocookie.com/embed/BJMI5NYQ3yg" allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin" />}
+        </details>
+      </div>
+    </section>
+  </div>;
+}
+
+export function Footer() {
+  return <footer className="frame">
+    <span>© {new Date().getFullYear()} {business.name}</span>
+    <div className="links">
+      <a href="tel:+15306832309">530-683-2309</a>
+      <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>
+    </div>
+    <div className="links">
+      <a href="/privacy-policy.html">Privacy policy</a>
+      <a href="https://www.instagram.com/ariekeuning">Instagram</a>
+      <a href="https://www.facebook.com/ariekeuning">Facebook</a>
+      <a href="https://www.linkedin.com/in/arie-keuning-370636139">LinkedIn</a>
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </footer>;
+}
