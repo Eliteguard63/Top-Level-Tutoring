@@ -1,6 +1,7 @@
 // src/components/StudentFlow.jsx
 import TutoringFormat from "./TutoringFormat";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
+import useFlowSteps from "./useFlowSteps";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* ---------------------------
@@ -29,9 +30,9 @@ const backBtnBase =
   "shadow-sm hover:shadow-md";
 
 export default function StudentFlow() {
-  const [role] = useState("student");
+  const role = "student";
   const [level, setLevel] = useState("");
-  const [step, setStep] = useState("intro");
+  const { step, advance, back, progressPct } = useFlowSteps();
 
   const [subject, setSubject] = useState("");
   const [topicDetails, setTopicDetails] = useState("");
@@ -58,8 +59,7 @@ export default function StudentFlow() {
     setStudyOptions((prev) => ({ ...prev, [option]: !prev[option] }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = (e) => {
 
     const formData = new FormData();
     formData.append("tutoringFormat", format);
@@ -76,43 +76,8 @@ export default function StudentFlow() {
     formData.append("level", level);
     formData.append("canCall", canCall ? "Yes" : "No");
 
-    await fetch("https://formspree.io/f/xblonwwg", {
-      method: "POST",
-      body: formData,
-      headers: { Accept: "application/json" },
-    }).then((response) => {
-      if (response.ok) {
-        window.location.replace("/thank-you.html");
-      } else {
-        alert("Something went wrong. Please try again.");
-      }
-    });
+    return window.submitInquiry(e, formData);
   };
-
-  /* ---------------------------
-     Progress bar calculation
-  ---------------------------- */
-  const stepOrder = useMemo(
-    () => [
-      "intro",
-      "select-level",
-      "highschool-options",
-      "highschool-test",
-      "highschool-master",
-      "highschool-study",
-      "college-options",
-      "college-test",
-      "college-master",
-      "college-study",
-      "time-selection",
-      "final-info",
-    ],
-    []
-  );
-
-  const currentIndex = Math.max(0, stepOrder.indexOf(step));
-  const totalSteps = stepOrder.length;
-  const progressPct = Math.round((currentIndex / (totalSteps - 1)) * 100);
 
   return (
   <div className="relative min-h-screen flex flex-col overflow-hidden">
@@ -209,7 +174,7 @@ export default function StudentFlow() {
                     whileHover={{ scale: 1.02, y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ type: "tween", duration: 0.12 }}
-                    onClick={() => setStep("select-level")}
+                    onClick={() => advance("select-level")}
                     className={`w-full text-lg py-4 ${ctaGradient}`}
                   >
                     Let’s Get Started !!
@@ -248,7 +213,7 @@ export default function StudentFlow() {
                       transition={{ type: "tween", duration: 0.12 }}
                       onClick={() => {
                         setLevel("High School");
-                        setStep("highschool-options");
+                        advance("highschool-options");
                       }}
                       className={`w-80 sm:w-96 text-lg py-4 ${ctaGradient}`}
                     >
@@ -261,7 +226,7 @@ export default function StudentFlow() {
                       transition={{ type: "tween", duration: 0.12 }}
                       onClick={() => {
                         setLevel("College");
-                        setStep("college-options");
+                        advance("college-options");
                       }}
                       className={`w-80 sm:w-96 text-lg py-4 ${ctaGradient}`}
                     >
@@ -273,7 +238,7 @@ export default function StudentFlow() {
                     whileHover={{ y: -1, scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ type: "tween", duration: 0.12 }}
-                    onClick={() => setStep("intro")}
+                    onClick={back}
                     className={backBtnBase + " mt-8"}
                   >
                     &larr; Back
@@ -309,7 +274,7 @@ export default function StudentFlow() {
                                 whileHover={{ scale: 1.02, y: -2 }}
                                 whileTap={{ scale: 0.98 }}
                                 transition={{ type: "tween", duration: 0.12 }}
-                                onClick={() => setStep(`${lvl}-master`)}
+                                onClick={() => advance(`${lvl}-master`)}
                                 className={`w-80 sm:w-96 text-lg py-4 ${ctaGradient}`}
                               >
                                 Master a Subject
@@ -319,7 +284,7 @@ export default function StudentFlow() {
                                 whileHover={{ scale: 1.02, y: -2 }}
                                 whileTap={{ scale: 0.98 }}
                                 transition={{ type: "tween", duration: 0.12 }}
-                                onClick={() => setStep(`${lvl}-test`)}
+                                onClick={() => advance(`${lvl}-test`)}
                                 className={`w-80 sm:w-96 text-lg py-4 ${ctaGradient}`}
                               >
                                 Prepare for a Test
@@ -329,7 +294,7 @@ export default function StudentFlow() {
                                 whileHover={{ scale: 1.02, y: -2 }}
                                 whileTap={{ scale: 0.98 }}
                                 transition={{ type: "tween", duration: 0.12 }}
-                                onClick={() => setStep(`${lvl}-study`)}
+                                onClick={() => advance(`${lvl}-study`)}
                                 className={`w-80 sm:w-96 text-lg py-4 ${ctaGradient}`}
                               >
                                 Build Stronger Study Skills
@@ -340,7 +305,7 @@ export default function StudentFlow() {
                               whileHover={{ y: -1, scale: 1.03 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() => setStep("select-level")}
+                              onClick={back}
                               className={backBtnBase + " mt-6"}
                             >
                               &larr; Back
@@ -372,7 +337,7 @@ export default function StudentFlow() {
                               whileHover={{ scale: 1.02, y: -2 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() => setStep("time-selection")}
+                              onClick={() => advance("time-selection")}
                               className={`w-full text-lg py-3 ${ctaGradient}`}
                             >
                               Next
@@ -382,7 +347,7 @@ export default function StudentFlow() {
                               whileHover={{ y: -1, scale: 1.03 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() => setStep(`${lvl}-options`)}
+                              onClick={back}
                               className={backBtnBase + " mt-4"}
                             >
                               &larr; Back
@@ -414,7 +379,7 @@ export default function StudentFlow() {
                               whileHover={{ scale: 1.02, y: -2 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() => setStep("time-selection")}
+                              onClick={() => advance("time-selection")}
                               className={`w-full text-lg py-3 ${ctaGradient}`}
                             >
                               Next
@@ -424,7 +389,7 @@ export default function StudentFlow() {
                               whileHover={{ y: -1, scale: 1.03 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() => setStep(`${lvl}-options`)}
+                              onClick={back}
                               className={backBtnBase + " mt-4"}
                             >
                               &larr; Back
@@ -476,7 +441,7 @@ export default function StudentFlow() {
                               whileHover={{ scale: 1.02, y: -2 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() => setStep("time-selection")}
+                              onClick={() => advance("time-selection")}
                               className={`w-full text-lg py-3 ${ctaGradient}`}
                             >
                               Next
@@ -486,9 +451,7 @@ export default function StudentFlow() {
                               whileHover={{ y: -1, scale: 1.03 }}
                               whileTap={{ scale: 0.98 }}
                               transition={{ type: "tween", duration: 0.12 }}
-                              onClick={() =>
-                                setStep(step === "highschool-study" ? "highschool-options" : "college-options")
-                              }
+                              onClick={back}
                               className={backBtnBase + " mt-4"}
                             >
                               &larr; Back
@@ -548,7 +511,7 @@ export default function StudentFlow() {
                     whileHover={{ scale: 1.02, y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ type: "tween", duration: 0.12 }}
-                    onClick={() => setStep("final-info")}
+                    onClick={() => advance("final-info")}
                     className={`w-full text-lg py-3 ${ctaGradient}`}
                   >
                     Next
@@ -558,15 +521,7 @@ export default function StudentFlow() {
                     whileHover={{ y: -1, scale: 1.03 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ type: "tween", duration: 0.12 }}
-                    onClick={() =>
-                      setStep(
-                        subject
-                          ? subject.match(/chem|bio|math|calc|stat|phys|org/i)
-                            ? "college-master"
-                            : "highschool-master"
-                          : "select-level"
-                      )
-                    }
+                    onClick={back}
                     className={backBtnBase + " mt-4"}
                   >
                     &larr; Back
@@ -584,7 +539,7 @@ export default function StudentFlow() {
                   transition={stepTransition}
                   className="relative w-full"
                 >
-                  <form onSubmit={handleSubmit}>
+                  <form action="https://formspree.io/f/xblonwwg" method="POST" onSubmit={handleSubmit}>
                     <h1 className="text-3xl font-bold text-gray-900 mb-6">
                       Your Contact Information
                     </h1>
@@ -628,6 +583,7 @@ export default function StudentFlow() {
                       Would you like to receive a phone call?
                     </label>
 
+                    <p role="alert" tabIndex={-1} className="font-medium text-red-800" />
                     <motion.button
                       whileHover={{ scale: 1.02, y: -2 }}
                       whileTap={{ scale: 0.98 }}
@@ -642,7 +598,7 @@ export default function StudentFlow() {
                       whileHover={{ y: -1, scale: 1.03 }}
                       whileTap={{ scale: 0.98 }}
                       transition={{ type: "tween", duration: 0.12 }}
-                      onClick={() => setStep("time-selection")}
+                      onClick={back}
                       type="button"
                       className={backBtnBase + " mt-4"}
                     >

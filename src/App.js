@@ -200,7 +200,8 @@ function ReadinessQuiz({ visible = false, onStudent, onParent, innerRef }) {
   }, [answers, step]);
 
   const current = questions[step];
-  const progress = Math.round((step / total) * 100);
+  const answered = questions.filter(question => answers[question.id] != null).length;
+  const progress = Math.round((answered / total) * 100);
 
   function select(value) {
     setAnswers(a => ({ ...a, [current.id]: value }));
@@ -229,7 +230,7 @@ function ReadinessQuiz({ visible = false, onStudent, onParent, innerRef }) {
     return Object.entries(answers).reduce((sum, [, v]) => sum + (weights[v] ?? 0), 0);
   }, [answers]);
 
-  const done = Object.keys(answers).length === total;
+  const done = answered === total;
 
   let band = "Explorer", color = "from-emerald-500 to-cyan-500", msg = "You’re in good shape—let’s sharpen with targeted practice and a study blueprint.";
   if (score >= 4 && score <= 7) { band = "Momentum Builder"; color = "from-cyan-500 to-indigo-500"; msg = "You’ll benefit from consistent problem-solving reps + structured weekly goals."; }
@@ -252,7 +253,7 @@ function ReadinessQuiz({ visible = false, onStudent, onParent, innerRef }) {
         <div className="mx-auto mt-3 mb-8 h-1 w-28 bg-gradient-to-r from-cyan-400 to-violet-400 rounded-full" />
 
         {/* progress */}
-        <div className="relative h-2 w-full rounded-full bg-white/60 ring-1 ring-white/60 overflow-hidden">
+        <div role="progressbar" aria-label="Quiz progress" aria-valuenow={progress} className="relative h-2 w-full rounded-full bg-white/60 ring-1 ring-white/60 overflow-hidden">
           <motion.div
             className="h-full bg-gradient-to-r from-cyan-500 via-sky-500 to-violet-500"
             style={{ width: `${progress}%` }}
@@ -539,7 +540,7 @@ useEffect(() => {
 
 // --- open correct flow when URL hash is present and keep it in sync
 useEffect(() => {
-  const applyHash = () => {
+  const applyHash = (event) => {
     const h = (window.location.hash || "").toLowerCase();
 
     // show the correct flow based on hash
@@ -554,8 +555,8 @@ useEffect(() => {
       });
     }
 
-    // optional: Meta Pixel page view tracking
-    if (window.fbq) window.fbq("track", "PageView");
+    // The HTML Pixel snippet already records the initial page load.
+    if (event && window.fbq) window.fbq("track", "PageView");
   };
 
   applyHash(); // run on page load
@@ -1327,22 +1328,7 @@ function NavLinkFancy({ href, children }) {
         <form
           action="https://formspree.io/f/xblonwwg"
           method="POST"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const form = e.target;
-            const data = new FormData(form);
-            fetch(form.action, {
-              method: form.method,
-              body: data,
-              headers: { Accept: 'application/json' },
-            }).then((response) => {
-              if (response.ok) {
-                window.location.href = '/thank-you.html';
-              } else {
-                alert("Something went wrong. Please try again.");
-              }
-            });
-          }}
+          onSubmit={window.submitInquiry}
           className="max-w-xl mx-auto"
         >
           {/* Honeypot (optional anti-spam) */}
@@ -1370,6 +1356,7 @@ function NavLinkFancy({ href, children }) {
             />
           </div>
           <TutoringFormat />
+          <p role="alert" tabIndex={-1} className="font-medium text-red-800" />
           <button
             type="submit"
             className="w-full rounded-lg bg-cyan-600 px-4 py-3 text-white font-semibold hover:bg-cyan-700"
