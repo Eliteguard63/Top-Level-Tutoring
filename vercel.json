@@ -9,8 +9,12 @@
     { "source": "/sacramento-tutoring", "destination": "/sacramento-tutoring.html" },
     { "source": "/chemistry-tutoring", "destination": "/chemistry-tutoring.html" },
     { "source": "/biology-tutoring", "destination": "/biology-tutoring.html" },
-    { "source": "/physics-tutoring", "destination": "/physics-tutoring.html" }
+    { "source": "/physics-tutoring", "destination": "/physics-tutoring.html" },
+    { "source": "/((?!api/|static/).+)", "destination": "/api/not-found" }
   ],
+  "functions": {
+    "api/not-found.js": { "includeFiles": "public/404.html" }
+  },
   "redirects": [
     { "source": "/physics-tutoring.html", "destination": "/physics-tutoring", "permanent": true },
     { "source": "/biology-tutoring.html", "destination": "/biology-tutoring", "permanent": true },

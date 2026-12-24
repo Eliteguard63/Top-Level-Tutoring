@@ -41,11 +41,21 @@ test("Vercel builds static files without the CRA catch-all", () => {
   expect(config.outputDirectory).toBe("build");
   expect(config.buildCommand).toBe("npm run build");
   expect(config.trailingSlash).toBe(false);
-  expect(config.rewrites).toEqual(pages.map(({ slug }) => ({
+  expect(config.rewrites.slice(0, -1)).toEqual(pages.map(({ slug }) => ({
     source: "/" + slug, destination: "/" + slug + ".html",
   })));
   expect(config.routes).toBeUndefined();
   expect(config.redirects.every(rule => rule.permanent)).toBe(true);
+});
+
+test("the final rewrite handles unknown pages without taking over root, API or static paths", () => {
+  const fallback = config.rewrites.at(-1);
+  expect(fallback.destination).toBe("/api/not-found");
+  const matches = new RegExp("^" + fallback.source + "$");
+  for (const url of ["/", "/api/google-reviews", "/static/js/main.js"]) expect(url).not.toMatch(matches);
+  for (const url of ["/folsom-tutoring", "/el-dorado-hills-tutoring", "/missing/file.html"]) {
+    expect(url).toMatch(matches);
+  }
 });
 
 test.each([
@@ -88,8 +98,9 @@ test.each(pages)("landing page aliases for $slug are permanent", async ({ slug }
 
 test.each(["/missing", "/math-tutoring/missing", "/sacramento-tutoring/missing", "/biology-tutoring/missing", "/folsom-tutoring", "/a/b.html", "/static/js/gone.js"])(
   "missing %s returns a branded HTTP 404", async path => {
-    const { status, body } = await get(path);
+    const { status, headers, body } = await get(path);
     expect(status).toBe(404);
+    if (!path.startsWith("/static/")) expect(headers["x-robots-tag"]).toBe("noindex");
     expect(body).toContain("Page Not Found | Top Level Tutoring");
     expect(body).toContain("noindex");
     expect(body).not.toContain('id="root"');

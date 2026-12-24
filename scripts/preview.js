@@ -5,6 +5,7 @@ const http = require("http");
 const path = require("path");
 const { createGzip } = require("zlib");
 const config = require("../vercel.json");
+const notFound = require("../api/not-found");
 
 const types = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
@@ -19,7 +20,8 @@ function preview(directory, reviews) {
     if (fs.statSync(file).isFile()) files.set("/" + name.split(path.sep).join("/"), file);
   }
   const aliases = new Map(config.redirects.map(rule => [rule.source, rule.destination]));
-  const pages = new Map(config.rewrites.map(rule => [rule.source, rule.destination]));
+  const pages = new Map(config.rewrites.slice(0, -1).map(rule => [rule.source, rule.destination]));
+  const fallback = new RegExp("^" + config.rewrites.at(-1).source + "$");
   return http.createServer(async (req, res) => {
     res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gstatic.com https://lh3.googleusercontent.com; form-action 'none'; frame-src https://www.youtube-nocookie.com");
     if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405).end();
@@ -48,6 +50,7 @@ function preview(directory, reviews) {
     }
     if (route.startsWith("/api/")) return res.writeHead(404).end();
     const match = files.get(route === "/" ? "/index.html" : pages.get(route) || route);
+    if (!match && fallback.test(route)) return notFound(req, res);
     const file = match || files.get("/404.html");
     res.statusCode = match ? 200 : 404;
     const type = types[path.extname(file)] || "application/octet-stream";
