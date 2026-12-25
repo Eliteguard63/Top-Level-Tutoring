@@ -137,8 +137,9 @@ export function Founder() {
       <div>
         <span className="tag">Founder &amp; Lead Tutor</span>
         <h2>Meet {business.founder}</h2>
-        <p>I'm a molecular biology student and the founder of {business.name}. I like to start with a simple question. Where did the problem stop making sense?</p>
-        <p>We'll work through that step together. Then you’ll try a new problem and explain your reasoning back to me. That’s how we find out what clicked and what still needs practice.</p>
+        <p>As a molecular biology student and the founder of {business.name}, I've always been fascinated by how complex ideas can become surprisingly simple when they're explained the right way.</p>
+        <p>I believe every student is capable of understanding challenging material. Sometimes, all it takes is a different perspective, a little patience, and someone willing to meet them where they are.</p>
+        <p>My goal is to help students develop the confidence, curiosity, and independent thinking they need to succeed long after our sessions end.</p>
         <a href="#request"><b>Work with Arie ↗</b></a>
         <details id="video" onToggle={e => setVideo(e.currentTarget.open)}>
           <summary>Watch Arie’s tutoring overview</summary>
