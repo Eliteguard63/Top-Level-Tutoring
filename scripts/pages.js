@@ -190,7 +190,7 @@ function renderPage(page, bundle) {
     ${page.inlineInquiry || page.school ? "" : `<section class="last" id="request">
       <small>One-on-one ${page.city || subject} tutoring</small>
       <h2>What are you working on?</h2>
-      <p>${page.city ? "Tell us your grade level and topic. We’ll follow up to confirm a time." : "Tell Arie your grade level and topic. He’ll follow up to confirm a time."}</p>
+      <p>Tell us your grade level and topic. We’ll follow up to confirm a time.</p>
       <a class="cta" href="/schedule-session.html${subject ? "?subject=" + subject : ""}">Request a Session ${page.city ? "→" : "↗"}</a>
       <span class="rate">${rate} · Opens the scheduling form</span>
     </section>`}
