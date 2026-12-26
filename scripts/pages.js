@@ -90,6 +90,17 @@ const pages = [{
   school: "college",
   audience: "College and university students",
   navigation: { courses: "Courses", lab: "Rate lab", arie: "Meet Arie", faq: "FAQ" },
+}, {
+  slug: "folsom-tutoring",
+  link: "Folsom tutoring",
+  title: "Math & Science Tutoring in Folsom, CA | In Person & Online",
+  description: "Explore water pressure at Folsom Dam and practice math and science from elementary school through college. Request one-on-one tutoring in Folsom or online.",
+  service: "Math and science tutoring in Folsom",
+  areaServed: ["Folsom, California"],
+  navigation: { lab: "Dam lab", courses: "By grade", arie: "Our founder", faq: "FAQ" },
+  extraStyle: "folsom",
+  city: "Folsom",
+  requestCopy: "Tell us your grade level and topic. We’ll follow up to confirm a time.",
 }];
 
 function renderPage(page, bundle) {
@@ -167,10 +178,10 @@ function renderPage(page, bundle) {
   <main id="main">
     ${content}
     ${page.inlineInquiry || page.school ? "" : `<section class="last" id="request">
-      <small>One-on-one ${subject} tutoring</small>
+      <small>One-on-one ${page.city || subject} tutoring</small>
       <h2>What are you working on?</h2>
-      <p>Tell Arie your grade level and topic. He’ll follow up to confirm a time.</p>
-      <a class="cta" href="/schedule-session.html?subject=${subject}">Request a Session ↗</a>
+      <p>${page.requestCopy || "Tell Arie your grade level and topic. He’ll follow up to confirm a time."}</p>
+      <a class="cta" href="/schedule-session.html${subject ? "?subject=" + subject : ""}">Request a Session ${page.city ? "→" : "↗"}</a>
       <span class="rate">${rate} · Opens the scheduling form</span>
     </section>`}
   </main>

@@ -14,12 +14,14 @@
     { "source": "/middle-school-tutoring", "destination": "/middle-school-tutoring.html" },
     { "source": "/high-school-tutoring", "destination": "/high-school-tutoring.html" },
     { "source": "/college-tutoring", "destination": "/college-tutoring.html" },
+    { "source": "/folsom-tutoring", "destination": "/folsom-tutoring.html" },
     { "source": "/((?!api/|static/).+)", "destination": "/api/not-found" }
   ],
   "functions": {
     "api/not-found.js": { "includeFiles": "public/404.html" }
   },
   "redirects": [
+    { "source": "/folsom-tutoring.html", "destination": "/folsom-tutoring", "permanent": true },
     { "source": "/elementary-tutoring.html", "destination": "/elementary-tutoring", "permanent": true },
     { "source": "/middle-school-tutoring.html", "destination": "/middle-school-tutoring", "permanent": true },
     { "source": "/high-school-tutoring.html", "destination": "/high-school-tutoring", "permanent": true },

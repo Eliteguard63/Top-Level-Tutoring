@@ -62,6 +62,7 @@
       }
       return;
     }
+    if (!subject) return; // A city exercise does not imply a scheduling preference.
     // Only an explicit choice goes to the next form. Keep school level out of URLs.
     request.addEventListener("click", () => {
       try {

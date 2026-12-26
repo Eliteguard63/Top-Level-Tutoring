@@ -1,0 +1,169 @@
+<section class="split hero">
+  <div>
+    <small>One-on-one tutoring &nbsp; / &nbsp; Folsom, CA</small>
+    <h1>Math &amp; science<br>in <b>Folsom.</b></h1>
+    <p class="lead">Why is Folsom Dam thicker at the bottom? Start with a question you can picture. Work through the math one-on-one, in person in Folsom or online.</p>
+    <a class="cta" href="#request">Request a Session →</a>
+    <span class="rate">{{rate}} · Elementary through college</span>
+  </div>
+  <div class="visual" id="lab">
+    <small>Folsom Dam &nbsp; / &nbsp; Water pressure</small>
+    <svg viewBox="0 0 600 338" role="img" aria-label="A cross section of a lake against a dam. A sensor moves down the upstream wall. Longer arrows show greater pressure at depth.">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#0b2849"/><stop offset=".55" stop-color="#397e9d"/><stop offset="1" stop-color="#ffd796"/>
+        </linearGradient>
+        <linearGradient id="lake" x2="0" y2="1">
+          <stop stop-color="#10b8bf"/><stop offset=".25" stop-color="#086e91"/><stop offset="1" stop-color="#082044"/>
+        </linearGradient>
+        <linearGradient id="wall" x2="1" y2=".4">
+          <stop stop-color="#d0e0ee"/><stop offset="1" stop-color="#516984"/>
+        </linearGradient>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" stroke="#a4fbff" stroke-opacity=".14" fill="none"/>
+        </pattern>
+        <path id="pine" d="M0 0v-8h-12l8-15h-5l7-14h-4l6-19 6 19H2l7 14H4l8 15H1V0Z"/>
+        <path id="arrow" d="M0 0h-10l-7-6m7 6-7 6" stroke="#bbffff" stroke-width="3" fill="none"/>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h600v150H0z"/>
+      <circle cx="158" cy="85" r="51" fill="#ffdc97" opacity=".14"/>
+      <circle cx="158" cy="85" r="34" fill="#ffe3ac"/>
+      <path fill="#54849b" d="M0 64l83 41 33-9 58 15 108-60 56 27 52-23 80 41 84-45 46 29v73H0Z"/>
+      <path fill="#245775" d="M0 73l67 24 56 30 97-37 36 15 63-20 67 29 94-35 44 13 76-22v91H0Z"/>
+      <g fill="#10334e">
+        <path d="M0 95q70 7 126 45l167-22 51 9 83-26 69 17 104-23v244H0Z"/>
+        <use href="#pine" x="14" y="104"/><use href="#pine" x="34" y="112"/><use href="#pine" x="57" y="119"/>
+        <use href="#pine" x="547" y="118"/><use href="#pine" x="571" y="108"/><use href="#pine" x="593" y="100"/>
+      </g>
+      <path fill="url(#lake)" d="M0 140H404V338H0Z"/>
+      <path fill="url(#grid)" d="M0 140H404V338H0Z"/>
+      <path stroke="#aaffef" stroke-width="3" d="M0 140H404M510 302H600"/>
+      <path stroke="#fae7ac" opacity=".65" stroke-width="3" d="M102 145h110m-90 6h65m-46 7h42"/>
+      <path fill="#0885a1" d="M510 304h90v34h-90z"/>
+      <path fill="url(#wall)" d="M404 112h42v42l97 184H404Z"/>
+      <path stroke="#334e69" stroke-width="3" fill="none" d="M420 119v219m14-180 83 180M420 239h51m-51 60h79"/>
+      <path stroke="#e7f4ff" stroke-width="6" d="M397 112h56"/>
+      <path fill="none" stroke="#b6d6ef" stroke-width="2" d="M403 110V99h44v11m-22-11v11"/>
+      <g stroke="#bbffff" stroke-width="3">
+        <path d="M357 180h37m-69 40h69m-101 40h101m-133 40h133"/>
+        <use href="#arrow" x="404" y="180"/><use href="#arrow" x="404" y="220"/>
+        <use href="#arrow" x="404" y="260"/><use href="#arrow" x="404" y="300"/>
+      </g>
+      <g id="sensor" transform="translate(0 220)">
+        <path stroke="#ffce7a" stroke-width="2" stroke-dasharray="6 5" d="M131 0h273"/>
+        <rect x="24" y="-19" width="107" height="38" rx="8" fill="#061326"/>
+        <text id="meter" x="77" y="8" text-anchor="middle" fill="#ffda8f" font-family="monospace" font-size="24">20 m</text>
+        <circle cx="404" r="15" fill="#ffcc70" opacity=".35"/>
+        <circle cx="404" r="8" fill="#ffcc70" stroke="#061326" stroke-width="3"/>
+      </g>
+    </svg>
+    <label for="depth">Sensor depth <b id="depthValue">20 m</b></label>
+    <input type="range" min="0" max="40" value="20" id="depth" disabled>
+    <div class="pressure">Water pressure <output for="depth" id="pressure">196.2 kPa</output></div>
+    <details><summary>Why does pressure increase?</summary>
+      <p>Go deeper and the column of water above the sensor weighs more. That extra push is one reason engineers give a gravity dam a wider base to resist sliding and tipping. Each extra meter adds 9.81 kilopascals of pressure. Try doubling the depth from 10 to 20 meters.</p>
+      <p>Gauge pressure = density × gravity × depth. This illustration uses still fresh water at 1,000 kg/m³ and gravity of 9.81 m/s². It excludes air pressure and uses illustrative depths. The drawing is schematic.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <small>Try a problem by grade</small>
+  <h2>One dam, four ways to think.</h2>
+  <div id="levels" role="group" aria-label="Grade level" hidden>
+    <button aria-controls="elementary">Elementary</button>
+    <button aria-controls="middle-school">Middle school</button>
+    <button aria-controls="high-school">High school</button>
+    <button aria-controls="college">College</button>
+  </div>
+  <div class="sample split" id="elementary">
+    <div>
+      <h3>Counting steps</h3>
+      <p>Imagine a sensor moving down 5 meters at a time.</p>
+      <a href="/elementary-tutoring">Elementary tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-0">
+      <small>Elementary</small>
+      <p id="question-0">Starting at the surface, how deep is it after three steps?</p>
+      <button>10 m</button><button data-correct>15 m</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>Count three jumps of five from zero.</span>
+      <p data-solution>5 + 5 + 5 = 15 meters.</p>
+    </div>
+  </div>
+  <div class="sample split" id="middle-school">
+    <div>
+      <h3>Proportional reasoning</h3>
+      <p>At 10 meters the sensor reads 98.1 kPa. At 20 meters it reads 196.2 kPa.</p>
+      <a href="/middle-school-tutoring">Middle school tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-1">
+      <small>Middle school</small>
+      <p id="question-1">How many times as large is the second reading?</p>
+      <button data-correct>2 times</button><button>4 times</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>What number times 98.1 gives 196.2?</span>
+      <p data-solution>Doubling the depth doubles the water pressure.</p>
+    </div>
+  </div>
+  <div class="sample split" id="high-school">
+    <div>
+      <h3>Slope with units</h3>
+      <p>Plot depth on the horizontal axis and pressure on the vertical axis.</p>
+      <a href="/high-school-tutoring">High school tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-2">
+      <small>High school</small>
+      <p id="question-2">Pressure rises by 98.1 kPa over 10 meters. What is the slope?</p>
+      <button>981 kPa/m</button><button data-correct>9.81 kPa/m</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>Divide the change in pressure by the change in depth.</span>
+      <p data-solution>98.1 kPa ÷ 10 m = 9.81 kPa/m.</p>
+    </div>
+  </div>
+  <div class="sample split" id="college">
+    <div>
+      <h3>From pressure to force</h3>
+      <p>On a vertical wall, pressure increases linearly from zero at the surface to 196.2 kPa at 20 meters.</p>
+      <a href="/college-tutoring">College tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-3">
+      <small>College</small>
+      <p id="question-3">What total horizontal force acts on a 1-meter-wide strip over that depth?</p>
+      <button data-correct>1,962 kN</button><button>3,924 kN</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>Use the average pressure over the strip.</span>
+      <p data-solution>The area under the pressure curve is a triangle. Multiply ½ × 196.2 kN/m² × 20 m × 1 m.</p>
+    </div>
+  </div>
+</section>
+<section class="band split" aria-labelledby="schools">
+  <div>
+    <small>Local schools</small>
+    <h2 id="schools">Tutoring for Folsom students</h2>
+  </div>
+  <div>
+    <p>We offer <a href="/high-school-tutoring">high school tutoring</a> for students at Vista del Lago High School, Folsom High School and other local high schools.</p>
+    <p>We also work with <a href="/elementary-tutoring">elementary</a> and <a href="/middle-school-tutoring">middle school</a> students across the Folsom Cordova Unified School District. Families from other districts, private schools and homeschool programs are welcome, too.</p>
+  </div>
+</section>
+<section id="arie" class="light">
+  <div class="split">
+    <div class="portrait"><img loading="lazy" decoding="async" alt="{{founder}} speaking at a panel" src="/arie-keuning.jpg" width="4032" height="3024"></div>
+    <div>
+      <small>Founder &amp; lead tutor</small>
+      <h2>Meet {{founder}}.</h2>
+      <p>I study Biochemistry and Molecular Biology at UC Davis, where I have a 4.0 GPA and serve as a student ambassador. I tutor <a href="/math-tutoring">math</a>, <a href="/physics-tutoring">physics</a>, <a href="/chemistry-tutoring">chemistry</a> and <a href="/biology-tutoring">biology</a>.</p>
+      <p>Whether you want to raise your grade, aim for better AP exam scores or finally understand a tricky concept, we’ll build a plan around your goal. That might mean practicing timed questions or learning to explain your reasoning clearly in free-response answers.</p>
+      <a href="#request">Request a Session →</a>
+    </div>
+  </div>
+</section>
+<section id="faq" class="faq">
+  <small>For Folsom families and students</small>
+  <h2>Before your first session</h2>
+  <details><summary>Where do we meet in Folsom?</summary><p>Choose in-person tutoring and mention Folsom in your request. We’ll follow up to find a time and meeting place that work for you. You can also explore tutoring across <a href="/sacramento-tutoring">Greater Sacramento</a>.</p></details>
+  <details><summary>Can we work online instead?</summary><p>Yes. We’ll use a shared whiteboard on Zoom to draw diagrams and work through each step together.</p></details>
+  <details><summary>How much does a session cost?</summary><p>In person in Folsom or online, the rate is {{rate}} from the first session.</p></details>
+  <details><summary>Who submits the request?</summary><p>For grades K–8, a parent or guardian must make the request using their own contact details. Your session is booked once we confirm the details with you.</p></details>
+</section>

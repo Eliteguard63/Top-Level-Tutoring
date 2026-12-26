@@ -140,3 +140,9 @@ The owner approved both Phase 3A and 3B. Local tag `phase-3a-approved` preserves
 
 1. Review physical devices, Safari/Firefox, screen readers and embedded video content. Confirm live Formspree delivery and Meta attribution only with authorization.
 2. Review unused media before removal. Obtain fresh authorization for future pushes and deployments.
+
+## Folsom tutoring — Approved locally
+
+- Added /folsom-tutoring with a schematic Folsom Dam pressure sensor, four grade exercises, founder introduction, FAQ and shared scheduler. Added homepage and reciprocal landing links, service metadata, aliases and sitemap entry.
+- Production build and 280 tests passed. Checked Chromium at 320, 390, 768, 861, 1024 and 1440 px, keyboard sensor input, exercise answers and the scheduler link. No live submission or deployment.
+- Owner approved the school coverage, founder section and company voice. Deployment awaits separate approval.

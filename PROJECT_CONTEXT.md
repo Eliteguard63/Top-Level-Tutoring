@@ -2,7 +2,8 @@
 
 ## Approved business direction
 
-Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational company serving Greater Sacramento, including Folsom and El Dorado Hills. The company is preparing to expand and recruit additional tutors.
+Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational company serving Greater Sacramento, including El Dorado Hills. The company is preparing to expand and recruit additional tutors.
+Arie’s major is Biochemistry and Molecular Biology. He approves either subject name alone or the full major name in page bios.
 
 **Primary customer action — Request a Session.** A request is an inquiry. A booking requires follow-up confirmation.
 
@@ -10,6 +11,7 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Give both formats equal prominence and the same price. In-person tutoring serves the local community. Online tutoring uses Zoom and interactive whiteboards.
 - Collect and submit the customer's preference for In-person, Online or Either / No preference.
 - Serve Elementary School (K–5), Middle School (6–8), High School (9–12) and College / University. Tailor subject suggestions and questions to each level. Use parent or guardian contact information for K–8.
+- Use “we,” “us” and “our” for Top Level Tutoring in service descriptions, FAQs and session requests. Reserve first-person singular for Arie’s founder introduction.
 - Identify Arie as Founder and Lead Tutor. Do not imply additional instructors are currently available.
 
 ## Approved design direction
@@ -27,7 +29,7 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 ## Phase 4B search and inquiry direction
 
 - Keep React and CRA. Serve useful HTML immediately with absolute production canonicals under `https://www.topleveltutoring.com`. The static homepage summary is replaced when React mounts. Keep it, the scheduler and the JSON-LD consistent with `src/business.js`. Keep the Pixel initialization outside the React root.
-- Subject and service-area destinations use clean paths. `/folsom-tutoring` remains a reserved example. Use shared build-time HTML templates and a published-page inventory with distinct content, links, metadata and sitemap entries. Add exact path mappings only for real documents. Preserve existing `.html` destinations, hashes, API routes and true 404s. No browser automation in the production build.
+- Subject and service-area destinations use clean paths. The owner approved starting `/folsom-tutoring` with a Folsom Dam learning activity. Use shared build-time HTML templates and a published-page inventory with distinct content, links, metadata and sitemap entries. Add exact path mappings only for real documents. Preserve existing `.html` destinations, hashes, API routes and true 404s. No browser automation in the production build.
 - Keep K–8 adult confirmation on all four forms. When the scheduler cannot initialize validation, show direct adult contact instructions without a submittable form. Browser checks alone cannot enforce provider acceptance.
 
 ## Phase 4C.2 mathematics direction
@@ -41,7 +43,7 @@ Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational
 - Use the approved local `design-reference/Sacramento-Tutoring-20.html` for `/sacramento-tutoring`. Its 20 places are examples. Accept inquiries equally throughout Greater Sacramento, including unlisted towns and omitted locations. Arie personally confirms availability and scheduling at mutually agreed in-person locations. Avoid geographic rejection, radius or travel-time rules, residential addresses, implied offices and door-to-door guarantees.
 - Offer in-person and online tutoring via Zoom with interactive whiteboards equally at $50/hour from the first session. Keep the map optional, “Another community” editable and all inquiry selections changeable. Apply the shared K–8 guardian rules. Send a supplied town only with the inquiry. Keep personal details and free text out of analytics and URLs.
 - Keep map and crawlable place names together in `pages/sacramento-communities.json`. Preserve [Census place](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt) and [water](https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Water&year=2024) credits and the [Mapzen/AWS](https://registry.opendata.aws/terrain-tiles/) and [USGS/NOAA attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) in `scripts/sacramento.js`.
-- Future location pages require separate approval and useful, distinct local content. Use the shared `scripts/pages.js` inventory, initial HTML, a service linked to the same organization, a unique canonical, internal links, sitemap entry, exact rewrite and alias redirects. Keep unpublished destinations including Folsom and El Dorado Hills as genuine 404s.
+- Future location pages require separate approval and useful, distinct local content. Use the shared `scripts/pages.js` inventory, initial HTML, a service linked to the same organization, a unique canonical, internal links, sitemap entry, exact rewrite and alias redirects. Keep unpublished destinations including El Dorado Hills as genuine 404s.
 
 ## Phase 4C.4 chemistry direction
 
