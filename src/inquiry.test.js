@@ -169,6 +169,19 @@ test("homepage keeps credentials in the founder block and uses company language 
   expect(find('footer a[href="/el-dorado-hills-tutoring"]')).toBeTruthy();
 });
 
+test("the homepage and organization schema point to the business social profiles", () => {
+  act(() => root.render(<App />));
+  const initial = new DOMParser().parseFromString(html("index"), "text/html");
+  const [organization, founder] = JSON.parse(initial.querySelector('script[type="application/ld+json"]').textContent)["@graph"];
+  for (const url of ["https://www.instagram.com/topleveltutoring123/", "https://www.facebook.com/profile.php?id=61581682088136"]) {
+    expect(organization.sameAs).toContain(url);
+    expect(founder.sameAs).not.toContain(url);
+    expect(initial.querySelector(`footer a[href="${url}"]`)).toBeTruthy();
+    expect(find(`footer a[href="${url}"]`)).toBeTruthy();
+  }
+  expect(founder.sameAs).toEqual([find('footer a[href*="linkedin.com"]').href]);
+});
+
 test("homepage links to the published subjects in their selected panels and footer", async () => {
   act(() => root.render(<App />));
   for (const { page } of levels) {

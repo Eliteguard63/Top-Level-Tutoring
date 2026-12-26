@@ -3,8 +3,8 @@
 ## Phase 4C — Sitewide consistency
 
 - Updated the company voice across the service pages, inquiries, questionnaires, search descriptions and confirmations. Standardized founder education, portrait crop, local coverage, K–8 language, footer navigation and direct contact options. Retained the original image, video, price, scheduler and grade selections.
-- Removed the personal Instagram and Facebook destinations from the homepage and founder schema. Keep the founder LinkedIn identified separately. Use only verified business links. Scheduling and check-ins are described without unconfirmed guarantees.
-- Production build and all 301 tests passed. Chromium reviewed 18 views from 320 to 1440 CSS pixels at seven widths, including all 110 landing-page links, the ten scheduler handoffs and the regional form. Checked menus, keyboard FAQs, video target, and direct contact with scripts on and off. Form delivery, third-party services and physical devices were outside this check. The Cloud network policy blocks direct verification of the live domain.
+- Vercel confirmed the consistency release at d243500. The homepage footer and organization schema now use the business Facebook Page and Instagram handle supplied by the owner. The founder LinkedIn remains separate. Scheduling and check-ins are described without unconfirmed guarantees.
+- Production build and all 302 tests passed. Chromium reviewed 18 views from 320 to 1440 CSS pixels at seven widths, including all 110 landing-page links, the ten scheduler handoffs and the regional form. Checked menus, keyboard FAQs, video target, and direct contact with scripts on and off. Form delivery, third-party services and physical devices were outside this check. The Cloud network policy blocks direct verification of the live domain.
 
 ## Phase 4C — Production through Physics
 

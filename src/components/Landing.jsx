@@ -170,6 +170,8 @@ export function Footer() {
     </div>
     <div className="directory-bottom">
       <span>© {new Date().getFullYear()} {business.name}</span>
+      <a href="https://www.instagram.com/topleveltutoring123/">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61581682088136">Facebook</a>
       <a href="https://www.linkedin.com/in/arie-keuning-370636139">Founder’s LinkedIn</a>
       <a href="#top">Back to top ↑</a>
     </div>
