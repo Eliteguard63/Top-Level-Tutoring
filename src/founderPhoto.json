@@ -1,4 +1,0 @@
-{
-  "srcSet": "/arie-keuning-640.webp 640w, /arie-keuning-1152.webp 1152w, /arie-keuning-1728.webp 1728w, /arie-keuning-2240.webp 2240w",
-  "sizes": "(max-width: 940px) min(135vw, 1110px), (min-width: 1367px) min(70vw, 1110px), min(68vw, 850px)"
-}

@@ -2,7 +2,7 @@ import { business, levels, localArea, RATE } from "../business";
 import TutoringFormat from "./TutoringFormat";
 import React, { useState } from "react";
 import useFlowSteps from "./useFlowSteps";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 /* ---------------------------
    Motion / style utilities
@@ -25,10 +25,6 @@ function focusStep(heading) {
 }
 
 export default function InquiryFlow({ role }) {
-  return <MotionConfig reducedMotion="user"><Steps role={role} /></MotionConfig>;
-}
-
-function Steps({ role }) {
   const parent = role === "parent";
   const [level, setLevel] = useState(null);
   const [goal, setGoal] = useState("");

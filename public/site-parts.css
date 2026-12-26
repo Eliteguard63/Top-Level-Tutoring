@@ -1,5 +1,5 @@
 /* Shared by the homepage and the static tutoring pages. */
-.founder-photo { display:block; overflow:hidden; border-radius:14px; width:100%; max-width:740px; margin:auto }
+.founder-photo { overflow:hidden; border-radius:14px; width:100%; max-width:740px; margin:auto }
 .founder-photo img {
   display:block; width:100%; height:auto; aspect-ratio:1.36; object-fit:cover;
   transform:scale(1.5); transform-origin:6% 0;

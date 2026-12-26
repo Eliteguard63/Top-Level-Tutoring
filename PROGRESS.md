@@ -1,6 +1,14 @@
 # Project progress
 
-## Phase 4E — First local optimization pass
+## Phase 4E — Revised local release candidate
+
+- Owner chose the original JPEG and initial questionnaire bundle. Restored both to the 73aabd9 implementation. Retained accessibility fixes and regression coverage. Existing media is untouched. No push or deployment.
+- Production build and 352 tests passed. All 12 founder sections used the original JPEG in Chromium and Firefox. The homepage portrait screenshot at 390 px and DPR 2 matched the production baseline capture byte for byte. Both questionnaires reached the required guardian confirmation with subsequent scripts blocked in Chromium. No scripts were requested during questionnaire entry or navigation. Optional labs still load on demand.
+- Chromium checked 18 views at seven widths from 320 to 1440 px without page overflow. The automated mobile axe scan reported no violations in those states. All 13 local sitemap destinations returned 200 with expected canonicals and unique titles and descriptions. Both questionnaire links to the short request form use a React route.
+- Firefox ESR 153.8 checked 16 documents at 320, 390 and 1440 px and both questionnaire flows at 320 px. Both browsers loaded all four homepage labs and passed step focus, Back and K–8 confirmation checks. No live requests were submitted.
+- Remaining checks include physical devices, Safari, screen readers, zoom and captions. Verify live search indexing and field performance separately.
+
+## Phase 4E — Superseded local experiment
 
 - Compared with production 73aabd9. Deferred both questionnaires and Framer Motion. Main JS fell from 101.98 to 59.71 kB gzip. Added a short-form fallback for failed downloads. Kept the original photo and CSS crop. All 12 founder sections chose 116,844 bytes instead of 2,149,372 at 390 px and DPR 2. WebP derivatives use ImageMagick 7 with auto-orientation, resize to widths 640, 1152, 1728 and 2240, metadata stripped and quality 84.
 - Added step focus, persistent labels, one availability heading at H1, stronger outlines, taller questionnaire links and underlined inline contacts. Build and 352 tests passed. Chromium checked 18 views at seven widths from 320 to 1440 with no page overflow. At 390 px axe-core 4.10.3 flagged three links before and none after in the tested views. All 13 sitemap URLs returned 200 locally with distinct titles and descriptions and correct canonicals.

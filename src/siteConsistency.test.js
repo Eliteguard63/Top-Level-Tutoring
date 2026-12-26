@@ -71,23 +71,12 @@ test.each(pages)("$slug offers reviews at the request and uses the shared websit
   expect(pixel).not.toContain("'Lead'");
 });
 
-test("founder images share responsive sources with a lazy original JPEG fallback", () => {
-  const photo = require("./founderPhoto.json");
+test("every landing page displays the original founder JPEG at all screen sizes", () => {
   for (const page of pages) {
     const doc = parse(renderPage(page, "/bundle.js"));
-    const source = doc.querySelector('#arie picture source[type="image/webp"]');
-    expect(source.getAttribute("srcset")).toBe(photo.srcSet);
-    expect(source.getAttribute("sizes")).toBe(photo.sizes);
-    const img = doc.querySelector("#arie picture img");
-    expect(img.getAttribute("loading")).toBe("lazy");
+    const img = doc.querySelector("#arie .founder-photo img");
     expect(img.getAttribute("src")).toBe("/arie-keuning.jpg");
-  }
-  const variants = photo.srcSet.split(", ");
-  expect(variants.length).toBeGreaterThanOrEqual(3);
-  for (const variant of variants) {
-    const [file, width] = variant.split(" ");
-    const image = readFileSync("public" + file);
-    expect(image.toString("ascii", 8, 12)).toBe("WEBP");
-    expect(image.length).toBeLessThan(parseInt(width, 10) <= 1152 ? 150000 : 350000);
+    expect(img.getAttribute("loading")).toBe("lazy");
+    expect(doc.querySelector("#arie source, #arie img[srcset]")).toBeNull();
   }
 });

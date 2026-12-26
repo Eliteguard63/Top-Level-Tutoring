@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { business, levels, RATE } from "../business";
 import footerLinks from "../footerLinks.json";
-import photo from "../founderPhoto.json";
 import MoleculeViewer from "./MoleculeViewer";
 
 export function Navigation() {
@@ -134,11 +133,10 @@ export function Founder() {
   const [video, setVideo] = useState(false);
   return <div className="paper" id="arie">
     <section className="frame split band" id="about">
-      <picture className="founder-photo">
-        <source type="image/webp" srcSet={photo.srcSet} sizes={photo.sizes} />
-        <img width="3024" height="4032" loading="lazy" decoding="async"
+      <div className="founder-photo">
+        <img width="4032" height="3024" loading="lazy" decoding="async"
           src="/arie-keuning.jpg" alt={`${business.founder} speaking at an education panel`} />
-      </picture>
+      </div>
       <div>
         <span className="tag">Founder &amp; Lead Tutor</span>
         <h2>Meet {business.founder}</h2>

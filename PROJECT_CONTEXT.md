@@ -27,6 +27,11 @@ Arie’s major is Biochemistry and Molecular Biology. He approves either subject
 - Offer on-demand Google reviews by each landing page request with a direct Google Maps fallback. Leave the resizable message field unchanged.
 - Distinguish the five website forms. Send a Lead only for a confirmed tutoring request, excluding general questions. Preserve the fixed campaign labels and privacy rules described in PHASE_4_MARKETING.md. The website release does not launch advertising.
 
+## Phase 4E reliability and accessibility
+
+- Serve the original founder JPEG with the approved crop on every device. Keep both questionnaires and their animation code in the initial application bundle. Continue loading optional STEM labs on demand.
+- Preserve step focus, visible field labels, mobile tap targets, contrast and automated regression checks. Continue browser, search and simulation checks. Leave legacy media in place pending review.
+
 ## Approved design direction
 
 - The approved **Immersive STEM** reference is `design-reference/Top-Level-STEM.html`. Keep that local file out of Git and the production build. Preserve its stair-step mark, midnight navy (#061326), luminous teal (#57f3dc), Arial and monospace hierarchy, illuminated grid, light founder section and dark inquiry panel.

@@ -53,23 +53,24 @@ test.each(["index", "schedule-session", "thank-you"])("%s fires one initial Page
   expect(window.fbq.mock.calls.filter(([type]) => type === "track")).toEqual([["track", "PageView"]]);
 });
 
-test("section links do not duplicate PageViews and questionnaire transitions count once", async () => {
+test("section links do not duplicate PageViews and questionnaire transitions count once", () => {
   const scroll = jest.spyOn(window, "scrollTo").mockImplementation(() => {});
   act(() => root.render(<App />));
-  async function visit(hash) {
+  function visit(hash) {
     const oldURL = window.location.href;
     window.history.replaceState(null, "", "/" + hash);
-    await act(async () => { window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL })); });
+    act(() => window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL })));
   }
-  await visit("#request");
-  await visit("#subjects");
+  visit("#request");
+  visit("#subjects");
   expect(window.fbq).not.toHaveBeenCalled();
-  await visit("#student");
+  // Both questionnaires must be ready immediately, even without a second download.
+  visit("#student");
   expect(find("h1").textContent).toContain("students");
   clickStep();
-  await visit("#parent");
+  visit("#parent");
   expect(find("h1").textContent).toContain("parents and guardians");
-  await visit("");
+  visit("");
   scroll.mockRestore();
   expect(window.fbq.mock.calls).toEqual(Array(3).fill(["track", "PageView"]));
 });
@@ -173,8 +174,9 @@ test.each([
 
 test("homepage keeps credentials in the founder block and uses company language for requests", () => {
   act(() => root.render(<App />));
-  expect(find("#arie picture source").getAttribute("srcset")).toBe(require("./founderPhoto.json").srcSet);
-  expect(find("#arie picture img").getAttribute("loading")).toBe("lazy");
+  expect(find("#arie .founder-photo img").getAttribute("src")).toBe("/arie-keuning.jpg");
+  expect(find("#arie source, #arie img[srcset]")).toBeNull();
+  expect(find("#arie .founder-photo img").getAttribute("loading")).toBe("lazy");
   expect(find("#arie").textContent).toContain(business.founderEducation);
   expect(find("#request").textContent).toContain("a parent or guardian must");
   expect(find("#request").textContent).not.toContain("Arie");
