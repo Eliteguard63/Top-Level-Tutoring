@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { business, levels, RATE } from "../business";
+import footerLinks from "../footerLinks.json";
 import MoleculeViewer from "./MoleculeViewer";
 
 export function Navigation() {
@@ -37,7 +38,7 @@ export function Navigation() {
         </svg>
       </button>
       <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
-        <a href="#subjects">Subjects</a><a href="#arie">Meet Arie</a><a href="#request">Pricing</a>
+        <a href="#subjects">Subjects</a><a href="#arie">Our founder</a><a href="#request">Pricing</a>
       </nav>
       <a className="cta" href="#request">Request a Session</a>
     </header>
@@ -61,9 +62,9 @@ export function Hero({ reviews }) {
     <div>
       <span className="tag">{business.serviceAreas[0]} &nbsp; / &nbsp; Online</span>
       <h1>Math and <br />science, <br /><em>made clear.</em></h1>
-      <p>One-on-one tutoring from elementary school through college. Meet in person in Folsom or El Dorado Hills, or join online from anywhere.</p>
+      <p>One-on-one tutoring from elementary school through college. Meet in person in Greater Sacramento, including Folsom and El Dorado Hills, or join online from anywhere.</p>
       <div className="actions">
-        <a className="cta" href="#request">Request a Session &nbsp; ↗</a>
+        <a className="cta" href="#request">Request a Session &nbsp; →</a>
         <a href="#subjects">Explore subjects ↓</a>
       </div>
       <div className="hero-meta">
@@ -123,7 +124,7 @@ export function SubjectExplorer() {
         <strong>{level.page ? <a href={level.page}>{level.label} →</a> : level.label}</strong>
         <br />{level.subjects.join(" · ")}
       </p>)}
-      <p>Personalized lesson plans include guided practice, test preparation, study strategies and weekly goals.</p>
+      <p>We tailor practice, test preparation and study strategies to your goals.</p>
     </details>
   </section>;
 }
@@ -132,15 +133,16 @@ export function Founder() {
   const [video, setVideo] = useState(false);
   return <div className="paper" id="arie">
     <section className="frame split band" id="about">
-      <img className="portrait" width="4032" height="3024" loading="lazy" decoding="async"
-        src="/arie-keuning.jpg" alt="Arie Keuning speaking at an education panel" />
+      <div className="founder-photo">
+        <img width="4032" height="3024" loading="lazy" decoding="async"
+          src="/arie-keuning.jpg" alt={`${business.founder} speaking at an education panel`} />
+      </div>
       <div>
         <span className="tag">Founder &amp; Lead Tutor</span>
         <h2>Meet {business.founder}</h2>
-        <p>As a molecular biology student and the founder of {business.name}, I've always been fascinated by how complex ideas can become surprisingly simple when they're explained the right way.</p>
-        <p>I believe every student is capable of understanding challenging material. Sometimes, all it takes is a different perspective, a little patience, and someone willing to meet them where they are.</p>
-        <p>My goal is to help students develop the confidence, curiosity, and independent thinking they need to succeed long after our sessions end.</p>
-        <a href="#request"><b>Work with Arie ↗</b></a>
+        <p>{business.founderEducation}</p>
+        <p>I founded {business.name} to help students make sense of math and science. Whether you want to raise your grade, aim for better AP exam scores or understand a tricky concept, we’ll start with your goal and build a plan together.</p>
+        <a href="#request"><b>Request a Session →</b></a>
         <details id="video" onToggle={e => setVideo(e.currentTarget.open)}>
           <summary>Watch Arie’s tutoring overview</summary>
           {video && <iframe title="Top Level Tutoring — A Personalized Approach"
@@ -153,26 +155,23 @@ export function Founder() {
 }
 
 export function Footer() {
-  return <footer className="frame">
-    <span>© {new Date().getFullYear()} {business.name}</span>
-    <div className="links">
-      <a href="/math-tutoring">Math tutoring</a>
-      <a href="/biology-tutoring">Biology Tutoring</a>
-      <a href="/chemistry-tutoring">Chemistry Tutoring</a>
-      <a href="/physics-tutoring">Physics Tutoring</a>
-      {levels.filter(level => level.page).map(level => <a key={level.page} href={level.page}>{level.label}</a>)}
-      <a href="/sacramento-tutoring">Service areas</a>
-      <a href="/folsom-tutoring">Folsom tutoring</a>
-      <a href="/el-dorado-hills-tutoring">El Dorado Hills tutoring</a>
-      <a href={`tel:${business.phone}`}>530-683-2309</a>
-      <a href={`mailto:${business.email}`}>{business.email}</a>
+  return <footer className="frame directory">
+    <div className="directory-groups">
+      {Object.entries(footerLinks).map(([heading, links]) => <div key={heading}>
+        <h2>{heading}</h2>
+        {Object.entries(links).map(([path, label]) => <a key={path} href={`/${path}`}>{label}</a>)}
+      </div>)}
+      <div>
+        <h2>Contact us</h2>
+        <a href={`tel:${business.phone}`}>530-683-2309</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href="/privacy-policy.html">Privacy policy</a>
+      </div>
     </div>
-    <div className="links">
-      <a href="/privacy-policy.html">Privacy policy</a>
-      <a href="https://www.instagram.com/ariekeuning">Instagram</a>
-      <a href="https://www.facebook.com/ariekeuning">Facebook</a>
-      <a href="https://www.linkedin.com/in/arie-keuning-370636139">LinkedIn</a>
+    <div className="directory-bottom">
+      <span>© {new Date().getFullYear()} {business.name}</span>
+      <a href="https://www.linkedin.com/in/arie-keuning-370636139">Founder’s LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
     </div>
-    <a href="#top">Back to top ↑</a>
   </footer>;
 }

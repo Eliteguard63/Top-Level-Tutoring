@@ -122,11 +122,10 @@ export default function InquiryFlow({ role }) {
                 <h1 className="text-3xl font-bold mb-4">
                   {parent ? "Welcome, parents and guardians!" : "Welcome, students!"}
                 </h1>
-                <p className="text-lg mb-2">
-                  I’m {business.founder}, founder and lead tutor at {business.name}.
-                </p>
                 <p className="text-base mb-8">
-                  You’ll answer a few quick questions so I can put together a personalized plan.
+                  {parent
+                    ? "Tell us about your student so we can plan your first session."
+                    : "Tell us what you want to learn so we can plan your first session."}
                 </p>
 
                 <motion.button
@@ -198,7 +197,7 @@ export default function InquiryFlow({ role }) {
                 <p className="text-base mb-2">{level.label}</p>
                 {level.guardian && (
                   <p className="mb-4">
-                    A parent or guardian should complete this request. Please leave out the student’s personal information.
+                    A parent or guardian must complete this request. Please leave out the student’s personal information.
                   </p>
                 )}
                 {step === "options" ? (
@@ -420,7 +419,7 @@ export default function InquiryFlow({ role }) {
           <span className="tag">In person &amp; online</span>
           <h2>{RATE}</h2>
           <p>Meet in person in {localArea}, or online via Zoom with interactive whiteboards.</p>
-          <p>Work one-on-one with Arie to practice challenging problems and build study habits that last.</p>
+          <p>Work one-on-one with us to practice challenging problems and build study habits that last.</p>
           <img src="/Pic2.jpg" alt="Tutoring session" />
         </aside>
       </main>

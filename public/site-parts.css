@@ -1,0 +1,34 @@
+/* Shared by the homepage and the static tutoring pages. */
+.founder-photo { overflow:hidden; border-radius:14px; width:100%; max-width:740px; margin:auto }
+.founder-photo img {
+  display:block; width:100%; height:auto; aspect-ratio:1.36; object-fit:cover;
+  transform:scale(1.5); transform-origin:6% 0;
+}
+footer.directory, .site footer.directory {
+  display:block; border-top:1px solid #32506d; padding:36px 0 24px; color:#c8d9ec;
+  font:15px/1.5 Arial,sans-serif;
+}
+.directory-groups { display:grid; grid-template-columns:repeat(3,1fr) minmax(224px,1.2fr); gap:24px }
+.directory-groups > div { min-width:0; display:flex; flex-direction:column; align-items:flex-start }
+.directory-groups h2, .site .directory-groups h2 {
+  font:bold 13px/1.4 monospace; color:#57f3dc; margin:0 0 10px;
+  letter-spacing:1.4px; text-transform:uppercase;
+}
+.directory a { color:inherit; text-decoration:none; padding:6px 0; overflow-wrap:anywhere }
+.directory a:hover, .directory a:focus-visible { color:#57f3dc; text-decoration:underline; text-underline-offset:4px }
+.directory-bottom, .directory .credits {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; margin-top:24px;
+  border-top:1px solid #263f59; padding-top:16px; font-size:14px;
+}
+.directory-bottom > :first-child { margin-right:auto }
+.directory .credits { font-size:13px; color:#abc1d9 }
+@media(max-width:860px) {
+  .directory-groups { grid-template-columns:1fr 1fr; gap:24px 16px }
+  .directory-groups a, .site .directory-groups a { padding:9px 0 }
+}
+@media(max-width:540px) {
+  .directory-groups > div:last-child { grid-column:1/-1 }
+  .directory-groups > div:nth-child(3) { grid-column:1/-1 }
+  .directory-groups h2, .site .directory-groups h2 { font-size:12px; letter-spacing:1px }
+}
+.directory [aria-current="page"] { color:white; font-weight:bold; padding:6px 0 }

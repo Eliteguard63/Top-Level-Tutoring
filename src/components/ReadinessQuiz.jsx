@@ -113,7 +113,7 @@ export default function ReadinessQuiz() {
   const done = answered === total;
 
   let band = "Explorer", msg = "You’re in good shape—let’s sharpen with targeted practice and a study blueprint.";
-  if (score >= 4 && score <= 7) { band = "Momentum Builder"; msg = "You’ll benefit from consistent problem-solving reps + structured weekly goals."; }
+  if (score >= 4 && score <= 7) { band = "Momentum Builder"; msg = "Try setting a weekly goal and practicing a few problems at a time."; }
   if (score >= 8) { band = "Launch Support"; msg = "Let’s stabilize the foundation quickly and build confident test-day habits."; }
 
 
@@ -127,7 +127,7 @@ export default function ReadinessQuiz() {
         {done ? <>
           <h3>{band}</h3>
           <p>{msg}</p>
-          <p>One-on-one tutoring includes weekly goals, check-ins, practice and study strategies tailored to your current unit.</p>
+          <p>We’ll help you set goals, practice the skills in your current unit and choose study strategies that fit your schedule.</p>
           <div className="links">
             <a className="cta" href="#request">Request a Session</a>
             <a href="#student">I’m a Student</a><a href="#parent">I’m a Parent</a>

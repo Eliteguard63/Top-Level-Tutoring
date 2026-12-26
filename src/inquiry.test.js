@@ -158,6 +158,17 @@ test.each([
   expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
 });
 
+test("homepage keeps credentials in the founder block and uses company language for requests", () => {
+  act(() => root.render(<App />));
+  expect(find("#arie").textContent).toContain(business.founderEducation);
+  expect(find("#request").textContent).toContain("a parent or guardian must");
+  expect(find("#request").textContent).not.toContain("Arie");
+  expect(find('footer a[href*="/ariekeuning"]')).toBeNull();
+  expect(find('footer a[href="/privacy-policy.html"]')).toBeTruthy();
+  expect(find('footer a[href="/folsom-tutoring"]')).toBeTruthy();
+  expect(find('footer a[href="/el-dorado-hills-tutoring"]')).toBeTruthy();
+});
+
 test("homepage links to the published subjects in their selected panels and footer", async () => {
   act(() => root.render(<App />));
   for (const { page } of levels) {

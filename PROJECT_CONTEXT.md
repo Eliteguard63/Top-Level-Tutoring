@@ -2,7 +2,7 @@
 
 ## Approved business direction
 
-Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational company serving Greater Sacramento, including El Dorado Hills. The company is preparing to expand and recruit additional tutors.
+Arie Keuning is the founder and lead tutor. Top Level Tutoring is an educational company serving Greater Sacramento, including Folsom and El Dorado Hills. The company is preparing to expand and recruit additional tutors.
 Arie’s major is Biochemistry and Molecular Biology. He approves either subject name alone or the full major name in page bios.
 
 **Primary customer action — Request a Session.** A request is an inquiry. A booking requires follow-up confirmation.
@@ -13,6 +13,12 @@ Arie’s major is Biochemistry and Molecular Biology. He approves either subject
 - Serve Elementary School (K–5), Middle School (6–8), High School (9–12) and College / University. Tailor subject suggestions and questions to each level. Use parent or guardian contact information for K–8.
 - Use “we,” “us” and “our” for Top Level Tutoring in service descriptions, FAQs and session requests. Reserve first-person singular for Arie’s founder introduction.
 - Identify Arie as Founder and Lead Tutor. Do not imply additional instructors are currently available.
+
+## Phase 4C consistency
+
+- Keep the approved UC Davis credentials in the first-person founder section and adapt the teaching example to the audience. Use the original photo with the shared city crop. Keep the homepage video.
+- Group tutoring links by subject, grade level and location. Show contact options and privacy links. Keep Instagram and Facebook links specific to the business. Do not substitute personal profiles.
+- Use mandatory wording for parent or guardian requests through grade 8. Confirm availability before booking. Preserve editable subject, school and format choices.
 
 ## Approved design direction
 
@@ -43,7 +49,7 @@ Arie’s major is Biochemistry and Molecular Biology. He approves either subject
 - Use the approved local `design-reference/Sacramento-Tutoring-20.html` for `/sacramento-tutoring`. Its 20 places are examples. Accept inquiries equally throughout Greater Sacramento, including unlisted towns and omitted locations. Arie personally confirms availability and scheduling at mutually agreed in-person locations. Avoid geographic rejection, radius or travel-time rules, residential addresses, implied offices and door-to-door guarantees.
 - Offer in-person and online tutoring via Zoom with interactive whiteboards equally at $50/hour from the first session. Keep the map optional, “Another community” editable and all inquiry selections changeable. Apply the shared K–8 guardian rules. Send a supplied town only with the inquiry. Keep personal details and free text out of analytics and URLs.
 - Keep map and crawlable place names together in `pages/sacramento-communities.json`. Preserve [Census place](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt) and [water](https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Water&year=2024) credits and the [Mapzen/AWS](https://registry.opendata.aws/terrain-tiles/) and [USGS/NOAA attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) in `scripts/sacramento.js`.
-- Future location pages require separate approval and useful, distinct local content. Use the shared `scripts/pages.js` inventory, initial HTML, a service linked to the same organization, a unique canonical, internal links, sitemap entry, exact rewrite and alias redirects. The owner approved Folsom and requested an El Dorado Hills page for review. Keep other unpublished destinations as genuine 404s.
+- Future location pages require separate approval and useful, distinct local content. Use the shared `scripts/pages.js` inventory, initial HTML, a service linked to the same organization, a unique canonical, internal links, sitemap entry, exact rewrite and alias redirects. The owner approved both Folsom and El Dorado Hills. Keep other unpublished destinations as genuine 404s.
 
 ## Phase 4C.4 chemistry direction
 

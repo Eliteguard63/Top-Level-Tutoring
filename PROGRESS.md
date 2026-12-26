@@ -1,5 +1,11 @@
 # Project progress
 
+## Phase 4C — Sitewide consistency
+
+- Updated the company voice across the service pages, inquiries, questionnaires, search descriptions and confirmations. Standardized founder education, portrait crop, local coverage, K–8 language, footer navigation and direct contact options. Retained the original image, video, price, scheduler and grade selections.
+- Removed the personal Instagram and Facebook destinations from the homepage and founder schema. Keep the founder LinkedIn identified separately. Use only verified business links. Scheduling and check-ins are described without unconfirmed guarantees.
+- Production build and all 301 tests passed. Chromium reviewed 18 views from 320 to 1440 CSS pixels at seven widths, including all 110 landing-page links, the ten scheduler handoffs and the regional form. Checked menus, keyboard FAQs, video target, and direct contact with scripts on and off. Form delivery, third-party services and physical devices were outside this check. The Cloud network policy blocks direct verification of the live domain.
+
 ## Phase 4C — Production through Physics
 
 [Production](https://www.topleveltutoring.com/) and GitHub `main` reached `b6ff1b8` on `phase-4c-release.1` ([Vercel status](https://api.github.com/repos/Eliteguard63/Top-Level-Tutoring/deployments/8814908234/statuses)). The growth branch contains the same application. The first rollout, `phase-4c-release` at `02f9ae8`, improved review link names, touch targets and scheduling link visibility. It exposed a Vercel fallback that served the homepage with HTTP 200 for missing URLs. The follow-up routes unmatched pages to the branded HTTP 404 handler. The previous production baseline is `phase-3-release` at `a84c60b`.
@@ -151,4 +157,4 @@ The owner approved both Phase 3A and 3B. Local tag `phase-3a-approved` preserves
 
 - Preserved approved Folsom at 7690360. Added /el-dorado-hills-tutoring with an illustrative foothill slope lab, four practice questions, local school examples, FAQ, metadata and sitemap. Both cities share the founder section, company voice and links to all other landing pages.
 - Production build and 287 tests passed across 18 suites. Chromium checked both pages at nine widths from 320 to 1920 px, all 51 slope settings, correct and incorrect answers, scheduling links and no-script solutions. Checked switching between cities in the downloadable preview.
-- Awaiting owner approval before any push or deployment. No live inquiries sent. Verify production URLs and indexing after release.
+- Owner approved both cities. Vercel confirmed production at 8b58db1 and the eight closing request updates at 14bf1c8. No live inquiries sent.

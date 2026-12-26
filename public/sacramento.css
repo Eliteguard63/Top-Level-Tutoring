@@ -51,7 +51,6 @@ button[aria-pressed=true] { color:var(--m); border-color:var(--m); background:#1
 .light { background:#ecf5ff; color:#061326 }
 .light p { color:#274461; font-size:18px }
 .light small,.light a { color:#066458; font-weight:bold }
-.light img { display:block; height:auto; border-radius:16px; width:100%; aspect-ratio:1.27; object-fit:cover }
 summary { cursor:pointer; padding:18px 0 }
 details { border-bottom:1px solid var(--line) }
 .panel h3 { margin-top:0 }
@@ -60,7 +59,7 @@ details { border-bottom:1px solid var(--line) }
 footer { flex-wrap:wrap; font-size:14px }
 footer a { text-decoration:underline }
 #go { margin-top:18px }
-.note { font-size:14px; color:#acc4de }
+.note { overflow-wrap:anywhere; font-size:14px; color:#acc4de }
 .map .caption { position:absolute; top:4%; left:4% }
 .pin line { stroke:#93cbe4; stroke-width:1.6 }
 
@@ -68,7 +67,6 @@ footer a { text-decoration:underline }
   .split { grid-template-columns:1fr; gap:32px; padding:40px 0 }
   nav { display:none }
   .intro p { max-width:60ch }
-  .light img { max-height:480px }
   .map { max-width:730px }
   .block { padding:36px 0 }
 }

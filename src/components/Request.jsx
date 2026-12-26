@@ -9,14 +9,14 @@ function Pricing() {
     <div className="price">{RATE}</div>
     <p>Meet locally or work together over Zoom with a shared interactive whiteboard. The rate is the same from your first session onward.</p>
     <a className="areas" href="/sacramento-tutoring">Explore our service areas →</a>
-    <p>Arie will follow up to confirm a time. For K–8 students, a parent or guardian should make the request.</p>
+    <p>We’ll follow up to confirm a time. For grades K–8, a parent or guardian must submit the request using their own contact information.</p>
     <div className="links">
-      <a href="#student">Student questionnaire ↗</a>
-      <a href="#parent">Parent questionnaire ↗</a>
+      <a href="#student">Student questionnaire →</a>
+      <a href="#parent">Parent questionnaire →</a>
     </div>
     <details>
       <summary>Scheduling and contact</summary>
-      <p>Weeknight and weekend sessions are available. No contracts. Cancel anytime.</p>
+      <p>Tell us which days and times work for you. We’ll confirm availability and answer any questions about scheduling or cancellations.</p>
       <p>Call or leave a voicemail at <a href="tel:+15306832309">530-683-2309</a> or email <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>.</p>
     </details>
   </div>;
@@ -57,7 +57,7 @@ export default function Request({ showContact }) {
         <p role="alert" tabIndex={-1} />
         <button type="submit" className="cta">Send inquiry →</button>
       </fieldset>
-      <small>Prefer to include your phone number? <a href="/schedule-session.html">Use the scheduling form ↗</a></small>
+      <small>Prefer to include your phone number? <a href="/schedule-session.html">Use the scheduling form →</a></small>
     </form>
   </section>;
 }

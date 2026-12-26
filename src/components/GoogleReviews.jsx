@@ -355,7 +355,7 @@ export default function GoogleReviews({ data, loading }) {
                       className="ml-1"
                       aria-hidden="true"
                     >
-                      ↗
+                      →
                     </span>
                   </a>
                 )}
@@ -384,9 +384,9 @@ export default function GoogleReviews({ data, loading }) {
       )}
       {data && <>
         <div className="links">
-          <a href={data.googleMapsLinks?.reviewsUri || listing} target="_blank" rel="noopener noreferrer">Read all reviews ↗</a>
+          <a href={data.googleMapsLinks?.reviewsUri || listing} target="_blank" rel="noopener noreferrer">Read all reviews →</a>
           {data.googleMapsLinks?.writeAReviewUri &&
-            <a href={data.googleMapsLinks.writeAReviewUri} target="_blank" rel="noopener noreferrer">Write a review ↗</a>}
+            <a href={data.googleMapsLinks.writeAReviewUri} target="_blank" rel="noopener noreferrer">Write a review →</a>}
           {maxIndex > 0 && <button onClick={() => setAutoPlay(!autoPlay)}>{autoPlay ? "Pause slides" : "Play slides"}</button>}
         </div>
         <small className="block text-center mt-4">Reviews provided by Google Maps.</small>

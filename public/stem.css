@@ -61,7 +61,6 @@ button:disabled { opacity:.6; cursor:default }
 .paper { background:#f3f7fc; color:#0a1c36 }
 .site .paper p { color:#39516c }
 .paper .tag,.paper summary { color:#006969 }
-.portrait { width:100%; height:440px; object-fit:cover; object-position:50% 24%; border-radius:10px }
 .split { gap:7% }
 .tabs { display:flex; gap:10px; flex-wrap:wrap; margin:34px 0 0 }
 .tabs button { font:19px/1.55 Arial,sans-serif; flex:1; padding:14px; border-bottom:2px solid #42617d }
@@ -103,7 +102,7 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 }
 .site input[type=checkbox] { width:18px; height:18px; vertical-align:middle; accent-color:var(--mint) }
 .request-form button { margin:15px 0 }
-.request-form small { display:block }
+.request-form small { display:block; overflow-wrap:anywhere }
 .request-form a { color:var(--mint) }
 .site [role=alert] { color:#ffc0aa }
 .site [role=alert]:empty { margin:0 }
@@ -179,7 +178,6 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
   .tabs button { font-size:1.12em; padding:.74em }
   .subject { padding-block:1.4em; min-height:11em }
   .subject p { max-width:75ch }
-  .portrait { height:clamp(440px, var(--frame) * .38, 626px) }
   .site .paper p { max-width:56ch }
   #google-reviews { padding-block:calc(var(--space) * .8) }
   #google-reviews article { height:18.25em; padding:1.2em }
@@ -215,7 +213,6 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
   .actions { gap:12px }
   .site .cta { padding:13px }
   .tabs button { flex-basis:42% }
-  .site .portrait { height:360px }
   .actions a+a { font-size:14px }
   .viewer { width:100%; margin:auto }
   .viewer:before { inset:-5% }
@@ -231,7 +228,6 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
   .viewer button { font-size:13px; padding:6px 10px }
   .tag { font-size:11px; letter-spacing:1.35px }
   .request-form,.flow-panel { padding:18px }
-  .site .portrait { height:auto; aspect-ratio:1.1 }
   .site .hero h1 { font-size:clamp(46px,13.3vw,52px) }
   .hero .actions { gap:8px 12px }
   .tabs button { padding:14px 6px }

@@ -1,0 +1,19 @@
+{
+  "Subjects": {
+    "math-tutoring": "Math",
+    "chemistry-tutoring": "Chemistry",
+    "biology-tutoring": "Biology",
+    "physics-tutoring": "Physics"
+  },
+  "Grade levels": {
+    "elementary-tutoring": "Elementary school",
+    "middle-school-tutoring": "Middle school",
+    "high-school-tutoring": "High school",
+    "college-tutoring": "College"
+  },
+  "Locations": {
+    "sacramento-tutoring": "Greater Sacramento",
+    "folsom-tutoring": "Folsom",
+    "el-dorado-hills-tutoring": "El Dorado Hills"
+  }
+}

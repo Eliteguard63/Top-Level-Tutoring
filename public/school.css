@@ -18,7 +18,6 @@ button,summary,header .cta { min-height:44px }
 #levels button { padding:10px 2px; font-size:14px }
 .choices,.sheet h3 { margin-top:12px }
 #arie > .split { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) }
-#arie img { display:block; object-position:50% 35%; image-orientation:from-image }
 
 /* College kinetics graph and numerical readouts. */
 .keys,#readings { display:flex; justify-content:center; gap:20px; align-items:center }

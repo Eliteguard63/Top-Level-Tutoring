@@ -4,8 +4,6 @@
 #lab input { width:100%; height:36px; margin:0 }
 #lab b,#lab output { font:bold clamp(16px,1.5vw,22px) monospace; color:#ffda8f }
 #lab output { color:var(--mint) }
-.portrait { overflow:hidden; border-radius:14px }
-.portrait img { display:block; transform:scale(1.5); transform-origin:6% 0 }
 .slope-results,.slope-results span { display:flex; justify-content:space-between; align-items:baseline; gap:6px; flex-wrap:wrap }
 #lab .slope-results b { color:var(--mint) }
 @media (min-width:861px) {

@@ -68,7 +68,6 @@ h2 { font-size: clamp(35px,3.7vw,60px); margin: 14px 0 25px }
 .sheet .problem { font: 22px monospace; margin: 0 0 16px; color: white }
 .light { width: 100%; border-radius: 18px; background: #eff6ff; color: #061326; padding: 64px 0; margin: 60px 0 }
 .light>div { width: min(90%,1250px); margin: auto }
-.light img { width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; border-radius: 14px }
 .light small,.light a { color: #066960; font-weight: bold }
 .light p { color: #243e57; font-size: 18px }
 #calculus-root .lab { border-radius: 14px }
@@ -96,7 +95,6 @@ a:focus-visible,summary:focus-visible { outline: 3px solid #fcaa38; outline-offs
   .visual { max-width: 550px; width: 100%; margin: auto }
   h1 { font-size: clamp(48px,12vw,75px) }
   .last { padding: 40px 0 }
-  .light img { max-height: 450px }
 }
 
 /* Keep the worked solutions readable when interactive controls are unavailable. */

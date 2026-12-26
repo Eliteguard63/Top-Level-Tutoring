@@ -3,9 +3,9 @@
     <small>College tutoring &nbsp; / &nbsp; STEM</small>
     <h1>Why does <br>the reaction <br><b>slow down?</b></h1>
     <p>A reactant halves in concentration every two minutes. Does that mean the same amount disappears each minute?</p>
-    <p>Move along the curve to compare the rate now with the rate at the start. Then bring a problem from your own course to a one-on-one session with Arie.</p>
-    <a class="cta" href="{{schedule}}">Request a Session ↗</a>
-    <span class="rate">{{rate}} · Folsom, El Dorado Hills or Zoom</span>
+    <p>Move along the curve to compare the rate now with the rate at the start. Tell us what you’d like to master in your course, and we’ll plan a one-on-one session around it.</p>
+    <a class="cta" href="{{schedule}}">Request a Session →</a>
+    <span class="rate">{{rate}} · In Greater Sacramento or online</span>
   </div>
 
   <div class="visual" id="lab">
@@ -68,7 +68,7 @@
     <div>
       <h3>The derivative as a rate</h3>
       <p data-hint>Differentiate each term first. Then substitute the time into the derivative.</p>
-      <a href="{{schedule}}">Request tutoring ↗</a>
+      <a href="{{schedule}}">Request tutoring →</a>
     </div>
     <div class="sheet" role="group" aria-labelledby="question-0">
       <small>Try one</small>
@@ -84,7 +84,7 @@
     <div>
       <h3>Following electrons</h3>
       <p data-hint>A curved arrow starts at the electrons that move. Identify the nucleophile and its available pair.</p>
-      <a href="{{schedule}}">Request tutoring ↗</a>
+      <a href="{{schedule}}">Request tutoring →</a>
     </div>
     <div class="sheet" role="group" aria-labelledby="question-1">
       <small>Try one</small>
@@ -100,7 +100,7 @@
     <div>
       <h3>Membrane transport</h3>
       <p data-hint>Compare solute concentrations on both sides. Assume only water can cross and initial pressures are equal.</p>
-      <a href="{{schedule}}">Request tutoring ↗</a>
+      <a href="{{schedule}}">Request tutoring →</a>
     </div>
     <div class="sheet" role="group" aria-labelledby="question-2">
       <small>Try one</small>
@@ -116,13 +116,13 @@
 
 <section id="arie" class="light">
   <div class="split">
-    <img loading="lazy" decoding="async" alt="{{founder}} speaking into a microphone at a panel" src="/arie-keuning.jpg" width="4032" height="3024">
+    <div class="founder-photo"><img loading="lazy" decoding="async" alt="{{founder}} speaking at a panel" src="/arie-keuning.jpg" width="4032" height="3024"></div>
     <div>
       <small>Founder &amp; lead tutor</small>
       <h2>Meet {{founder}}.</h2>
-      <p>I’m a molecular biology student and the founder of {{company}}. I like to start with the line in your notes where you lost the thread.</p>
-      <p>In organic chemistry, I might ask you to point to the electron pair that starts a curved arrow. Then we’ll change the substrate and see whether your explanation still works.</p>
-      <a href="{{schedule}}">Work with Arie ↗</a>
+      <p>{{founderEducation}}</p>
+      <p>I’ll help you turn your course goals into a study plan. In organic chemistry, we might trace where electrons move in one reaction, then change the starting molecule and predict what happens next.</p>
+      <a href="{{schedule}}">Request a Session →</a>
     </div>
   </div>
 </section>
@@ -133,7 +133,7 @@
   <details><summary>What should I bring to a session?</summary><p>Bring a practice problem, your attempt and the relevant lecture notes. Your instructor’s notation helps us keep the work consistent with your course.</p></details>
   <details><summary>Can we prepare for a midterm?</summary><p>Yes. Share the exam topics and date. We can work through a representative problem, then have you try a similar one independently.</p></details>
   <details><summary>Can we work on graded assignments?</summary><p>We’ll follow your course rules. If outside help is restricted, we can practice the underlying concept with a separate example.</p></details>
-  <details><summary>Can we meet in person or online?</summary><p>Meet in Folsom or El Dorado Hills, or join by Zoom with a shared interactive whiteboard. Arie will confirm the time and meeting details with you.</p></details>
+  {{meetingFAQ}}
   <details><summary>How much does tutoring cost?</summary><p>Every session is {{rate}}, including the first. The rate is the same for both formats.</p></details>
 </section>
 
@@ -141,6 +141,6 @@
   <small>One-on-one college tutoring</small>
   <h2>Let’s talk about a session.</h2>
   <p>Tell us what you need help with. Include your course and any upcoming exam date. We’ll follow up to confirm a time.</p>
-  <a class="cta" href="{{schedule}}">Request a Session ↗</a>
+  <a class="cta" href="{{schedule}}">Request a Session →</a>
   <span class="rate">{{rate}} · Opens the scheduling form</span>
 </section>
