@@ -91,7 +91,7 @@
       confirmation.required = guardian;
       confirmation.disabled = !guardian;
       confirmation.checked = false;
-      for (const [field, label] of [["name", "Name"], ["email", "Email"], ["phone", "Phone Number"]]) {
+      for (const [field, label] of [["name", "name"], ["email", "email"], ["phone", "phone number"]]) {
         const input = schedule.elements.namedItem(field);
         if (guardian) input.value = "";
         schedule.querySelector('label[for="' + field + '"] span').textContent =

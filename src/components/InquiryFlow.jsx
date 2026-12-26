@@ -20,7 +20,7 @@ export default function InquiryFlow({ role }) {
   const [goal, setGoal] = useState("");
   const guardian = parent || level?.guardian;
   const contact = guardian ? "Parent or guardian" : "Your";
-  const { step, advance, back, progressPct } = useFlowSteps();
+  const { step, advance, back, stepNumber, stepCount, progressPct } = useFlowSteps();
 
   const [subject, setSubject] = useState("");
   const [topicDetails, setTopicDetails] = useState("");
@@ -97,7 +97,9 @@ export default function InquiryFlow({ role }) {
       </header>
       <main className="frame band split">
         <div className="flow-panel">
-          {/* Progress bar (no step text) */}
+          <div className="tag mb-2" role="status">
+            {step === "intro" ? `Optional questionnaire · ${stepCount} steps` : `Step ${stepNumber} of ${stepCount}`}
+          </div>
           <div role="progressbar" aria-label="Inquiry progress" aria-valuenow={progressPct} className="relative mb-6">
             <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
               <motion.div
@@ -138,15 +140,7 @@ export default function InquiryFlow({ role }) {
                   Let’s Get Started
                 </motion.button>
 
-                <motion.button
-                  whileHover={{ y: -1, scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "tween", duration: 0.12 }}
-                  onClick={() => (window.location.href = "/")}
-                  className="back mt-6"
-                >
-                  &larr; Back to Home
-                </motion.button>
+                <a className="back inline-block mt-4" href="#request">Use the short request form instead →</a>
               </motion.div>
             )}
 

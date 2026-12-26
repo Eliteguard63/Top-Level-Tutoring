@@ -8,5 +8,7 @@ export default function useFlowSteps() {
   );
   const back = () => setHistory(path => path.length > 1 ? path.slice(0, -1) : path);
   // All routes have five transitions from introduction to contact details.
-  return { step, advance, back, progressPct: (history.length - 1) * 20 };
+  const stepNumber = history.length - 1;
+  const stepCount = 5;
+  return { step, advance, back, stepNumber, stepCount, progressPct: stepNumber * 100 / stepCount };
 }

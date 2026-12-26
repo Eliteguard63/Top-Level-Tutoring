@@ -122,3 +122,18 @@ test.each([
   link.click();
   expect(JSON.parse(sessionStorage.getItem("math-level")).choice).toBe(level);
 });
+
+test("every math request link carries an explicit choice and clears stale selections", () => {
+  for (const link of document.querySelectorAll('a[href^="/schedule-session.html"]')) {
+    link.addEventListener("click", e => e.preventDefault());
+    sessionStorage.setItem("math-level", "stale");
+    link.click();
+    expect(sessionStorage.getItem("math-level")).toBeNull();
+  }
+  find('[aria-controls="middle"]').click();
+  for (const link of document.querySelectorAll('a[href^="/schedule-session.html"]')) {
+    sessionStorage.removeItem("math-level");
+    link.click();
+    expect(JSON.parse(sessionStorage.getItem("math-level")).choice).toBe("middle");
+  }
+});

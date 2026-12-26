@@ -10,6 +10,7 @@ function Pricing() {
     <p>Meet locally or work together over Zoom with a shared interactive whiteboard. The rate is the same from your first session onward.</p>
     <a className="areas" href="/sacramento-tutoring">Explore our service areas →</a>
     <p>We’ll follow up to confirm a time. For grades K–8, a parent or guardian must submit the request using their own contact information.</p>
+    <small>Optional questionnaires</small>
     <div className="links">
       <a href="#student">Student questionnaire →</a>
       <a href="#parent">Parent questionnaire →</a>
@@ -34,6 +35,7 @@ export default function Request({ showContact }) {
       method="POST" onSubmit={window.submitInquiry}>
       <input type="hidden" name="_subject" value={"New message from " + business.name} />
       <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
+      <span className="tag" role="status">{open ? "Step 2 of 2 · Contact details" : "Step 1 of 2 · Preferences"}</span>
       <label>Student level
         <select name="level" required value={level} onChange={event => setLevel(event.target.value)}>
           <option value="" disabled>Select a level</option>
@@ -41,6 +43,7 @@ export default function Request({ showContact }) {
           <option>General inquiry</option>
         </select>
       </label>
+      {level === "General inquiry" && <small>For general questions, please leave out student details. To request K–8 tutoring, choose the student’s level and have a parent or guardian complete the form.</small>}
       <TutoringFormat />
       {!open && <button type="button" className="cta" aria-controls="contact-details"
         onClick={event => {

@@ -20,6 +20,11 @@ Arie’s major is Biochemistry and Molecular Biology. He approves either subject
 - Group tutoring links by subject, grade level and location. Show contact options and privacy links. Keep Instagram and Facebook links specific to the business. Do not substitute personal profiles.
 - Use mandatory wording for parent or guardian requests through grade 8. Confirm availability before booking. Preserve editable subject, school and format choices.
 
+## Phase 4D booking flow
+
+- Open the scheduler directly from subject, school and city pages. Keep the regional form on the Sacramento page. Carry forward relevant editable selections, keeping grade level out of URLs.
+- Show the rate, follow-up expectations and Google reviews link near the scheduling form. Keep the short homepage form available from both optional questionnaire introductions and show progress in each flow.
+
 ## Approved design direction
 
 - The approved **Immersive STEM** reference is `design-reference/Top-Level-STEM.html`. Keep that local file out of Git and the production build. Preserve its stair-step mark, midnight navy (#061326), luminous teal (#57f3dc), Arial and monospace hierarchy, illuminated grid, light founder section and dark inquiry panel.

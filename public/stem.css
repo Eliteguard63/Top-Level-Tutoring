@@ -252,3 +252,21 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 @media(prefers-reduced-motion:reduce) {
   html,.site * { scroll-behavior:auto !important; transition:none !important; animation:none !important }
 }
+
+/* Keep level and contact fields within easy reach on a phone. */
+.scheduler { align-items:start; padding-block:clamp(28px,4vw,64px) }
+.site .scheduler h1 { font-size:clamp(36px,4.5vw,66px); margin:12px 0 }
+.site .session-intro p { margin:12px 0; max-width:42ch }
+.scheduler .review-link { display:inline-block; color:var(--mint); padding:9px 0; font-weight:700 }
+.scheduler .review-link:hover { text-decoration:underline }
+.scheduler .request-form label:first-child { margin-top:0 }
+.scheduler .request-form small { font-size:14px; color:#c1d6eb }
+.scheduler .request-form .cta { width:100% }
+.scheduler [data-guardian-confirmation] { padding:12px; background:#071c34; border-radius:8px }
+.scheduler [data-guardian-confirmation] input { margin:0 6px 0 0 }
+@media(max-width:800px) {
+  .scheduler { gap:16px; max-width:590px }
+  .site .session-intro p { font-size:16px; margin:8px 0 }
+  .scheduler .price { font-size:22px }
+  .scheduler .review-link { padding-block:8px; font-size:16px }
+}

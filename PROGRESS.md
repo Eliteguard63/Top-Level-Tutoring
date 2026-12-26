@@ -1,5 +1,12 @@
 # Project progress
 
+## Phase 4D — Booking flow approved for production
+
+- Vercel reported success for the previous business social links release at 1a65481. Checked the homepage footer URLs against the owner’s Facebook Page ID and Instagram handle. Direct access to the live site remains blocked here.
+- The four subject pages and both city pages open the scheduler directly. Selected grade and subject remain editable. Kept Sacramento’s inline form. Simplified the scheduling introduction, added a Google reviews link, and clarified contact requirements and the optional questionnaires.
+- Build and 314 tests passed. Chromium checked all 11 landing-page entry points, the scheduler, and both questionnaire shortcuts. Checked form layouts from 320 to 1440 CSS pixels. Simulated a required guardian confirmation, failed submission and successful retry with one Lead event. No live forms or analytics were sent.
+- The owner approved this booking update for deployment. Live delivery, ad attribution and provider-side conversion reporting still need verification.
+
 ## Phase 4C — Sitewide consistency
 
 - Updated the company voice across the service pages, inquiries, questionnaires, search descriptions and confirmations. Standardized founder education, portrait crop, local coverage, K–8 language, footer navigation and direct contact options. Retained the original image, video, price, scheduler and grade selections.

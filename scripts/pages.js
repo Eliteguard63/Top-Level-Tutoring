@@ -126,7 +126,8 @@ function renderPage(page, bundle) {
         priceCurrency: "USD", unitCode: "HUR", unitText: "hour" } },
   };
   if (page.audience) schema.audience = { "@type": "Audience", audienceType: page.audience };
-  const schedule = "/schedule-session.html?from=school";
+  const schedule = page.school ? "/schedule-session.html?from=school"
+    : subject ? `/schedule-session.html?subject=${subject}` : "/schedule-session.html";
   const values = {
     rate, bundle, schedule, founder: business.founder, company: business.name,
     founderEducation: business.founderEducation, email: business.email,
@@ -180,7 +181,7 @@ function renderPage(page, bundle) {
     <nav aria-label="On this page">
       ${Object.entries(page.navigation).map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}
     </nav>
-    <a class="cta" href="${page.school ? schedule : "#request"}">Request a Session</a>
+    <a class="cta" href="${page.inlineInquiry ? "#request" : schedule}">Request a Session</a>
   </header>
   <main id="main">
     ${content}
@@ -188,7 +189,7 @@ function renderPage(page, bundle) {
       <small>One-on-one ${page.city || subject} tutoring</small>
       <h2>What are you working on?</h2>
       <p>Tell us your grade level and topic. We’ll follow up to confirm a time.</p>
-      <a class="cta" href="/schedule-session.html${subject ? "?subject=" + subject : ""}">Request a Session →</a>
+      <a class="cta" href="${schedule}">Request a Session →</a>
       <span class="rate">${rate} · Opens the scheduling form</span>
     </section>`}
   </main>

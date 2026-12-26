@@ -41,14 +41,14 @@
     <a href="/" class="logo"><img src="/mark.svg" width="38" height="32" alt="">Top Level Tutoring</a>
     <a href="/">← Back to Home</a>
   </header>
-  <main class="frame split band">
-    <div>
-      <span class="tag">In person &amp; online</span>
+  <main class="frame split band scheduler">
+    <div class="session-intro">
+      <span class="tag">One-on-one tutoring</span>
       <h1>Request a Tutoring Session</h1>
       <div class="price">$50 per hour</div>
-      <p>Every session, including your first, includes one-on-one instruction, guided practice and a plan for what to work on next.</p>
-      <p>Meet in Greater Sacramento, including Folsom and El Dorado Hills, or work online via Zoom with interactive whiteboards. Both formats cost the same.</p>
-      <p>We’ll follow up to confirm availability, timing and format. For grades K–8, a parent or guardian must submit the request using their own contact information.</p>
+      <p>Meet in Greater Sacramento or online via Zoom. Both formats cost the same from day one.</p>
+      <p>We’ll follow up to confirm a time and format before your session is booked.</p>
+      <a class="review-link" href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x49234d275d676131:0xe98ae127fa1bb9d3!9m1!1b1?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" target="_blank" rel="noopener noreferrer" aria-label="Read Google reviews (opens in a new tab)">Read Google reviews →</a>
     </div>
     <div class="request-form" id="schedule-contact">
       <h2>Request by phone or email</h2>
@@ -68,7 +68,7 @@
         <div>
           <label for="level">
             <span>Educational level</span>
-            <select id="level" name="level" required>
+            <select id="level" name="level" aria-describedby="guardian-note" required>
               <option value="">Select a level</option>
               <option data-level="elementary" data-guardian>Elementary School (K–5)</option>
               <option data-level="middle" data-guardian>Middle School (6–8)</option>
@@ -76,25 +76,27 @@
               <option data-level="college">College / University</option>
             </select>
           </label>
+          <small id="guardian-note">For grades K–8, a parent or guardian must submit the request using their own contact information.</small>
           <!-- contact fields -->
           <label hidden data-guardian-confirmation>
             <input type="checkbox" name="guardianConfirmed" />
             I am the parent or guardian and these are my contact details.
           </label>
           <label for="name">
-            <span>Your Name</span>
-            <input id="name" name="name" type="text" required />
+            <span>Your name</span>
+            <input id="name" name="name" autocomplete="name" type="text" required />
           </label>
 
           <label for="email">
-            <span>Your Email</span>
-            <input id="email" name="email" type="email" required />
+            <span>Your email</span>
+            <input id="email" name="email" autocomplete="email" type="email" required />
           </label>
 
           <label for="phone">
-            <span>Phone Number</span>
-            <input id="phone" name="phone" type="tel" required />
+            <span>Phone number</span>
+            <input id="phone" name="phone" autocomplete="tel" type="tel" required aria-describedby="phone-hint" />
           </label>
+          <small id="phone-hint">For scheduling and follow-up.</small>
 
           <!-- end contact fields -->
           <label for="tutoringFormat">
@@ -107,21 +109,19 @@
           </label>
 
           <label for="subject" hidden>
-            <span>Subject</span>
+            <span>Subject (optional)</span>
             <input id="subject" name="subject" type="text" disabled>
           </label>
           <label for="message">
             <span>What would you like help with?</span>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea id="message" name="message" rows="3" required aria-describedby="message-hint"></textarea>
           </label>
+          <small id="message-hint">A topic or goal is enough. Please leave out children’s personal details.</small>
         </div>
 
         <p role="alert" tabindex="-1"></p>
         <div>
-          <button class="cta" type="submit">
-            Submit Request
-          </button>
-
+          <button class="cta" type="submit">Send request →</button>
         </div>
         <small>Prefer to contact us directly? Call <a href="tel:+15306832309">530-683-2309</a> or email <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>.</small>
       </form>

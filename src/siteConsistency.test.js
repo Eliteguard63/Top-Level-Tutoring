@@ -45,3 +45,15 @@ test("inquiry copy and social previews use company language", () => {
   expect(form.querySelector('a[href^="mailto:"]')).toBeTruthy();
   expect(form.querySelector('a[href^="tel:"]')).toBeTruthy();
 });
+
+test.each(pages)("$slug opens the form directly from the header, introduction and founder section", page => {
+  const doc = parse(renderPage(page, "/bundle.js"));
+  const expected = page.inlineInquiry ? "#request" : doc.querySelector("#request a.cta").getAttribute("href");
+  for (const selector of ["header a.cta", "main a.cta", "#arie h2 ~ a"]) {
+    expect(doc.querySelector(selector).getAttribute("href")).toBe(expected);
+  }
+  if (!page.inlineInquiry) {
+    expect(expected).toMatch(/^\/schedule-session\.html/);
+    expect(doc.querySelector('a[href="#request"]')).toBeNull();
+  }
+});

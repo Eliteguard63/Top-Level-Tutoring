@@ -50,26 +50,21 @@
       }
     }
 
-    // A school page already identifies a level. Only an explicit course selection
-    // on the high school or college page should suggest a subject.
-    if (school) {
-      for (const link of document.querySelectorAll('a[href^="/schedule-session.html"]')) {
-        link.addEventListener("click", () => {
-          try {
-            sessionStorage.setItem("school-level", JSON.stringify({ choice: school, course, time: Date.now() }));
-          } catch { /* The scheduler still allows manual selection. */ }
-        });
-      }
-      return;
+    // Every entry point should use the same one-time, editable selection.
+    // A city exercise alone does not establish a scheduling preference.
+    if (!school && !subject) return;
+    const key = school ? "school-level" : subject + "-level";
+    for (const link of document.querySelectorAll('a[href^="/schedule-session.html"]')) {
+      link.addEventListener("click", () => {
+        try {
+          sessionStorage.removeItem(key);
+          if (school || choice) {
+            const selection = school ? { choice: school, course } : { choice };
+            sessionStorage.setItem(key, JSON.stringify({ ...selection, time: Date.now() }));
+          }
+        } catch { /* The scheduler still allows manual selection. */ }
+      });
     }
-    if (!subject) return; // A city exercise does not imply a scheduling preference.
-    // Only an explicit choice goes to the next form. Keep school level out of URLs.
-    request.addEventListener("click", () => {
-      try {
-        sessionStorage.removeItem(subject + "-level");
-        if (choice) sessionStorage.setItem(subject + "-level", JSON.stringify({ choice, time: Date.now() }));
-      } catch { /* The scheduler is still usable with storage blocked. */ }
-    });
   }
 
   function deferLab() {
