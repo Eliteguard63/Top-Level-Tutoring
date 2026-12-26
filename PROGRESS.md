@@ -1,12 +1,21 @@
 # Project progress
 
-## Phase 4D — Reviews and attribution approved for production
+## Phase 4D — Advertising readiness reviewed
 
-- Vercel reported production success for the approved booking flow at b8a7a4d. The owner approved the next release and requested Formspree verification. The resizable message field is unchanged.
+- Reviewed the December audit and follow-up against the current offer. Use the $50 rate from the first hour. Keep the first parent campaign in Meta Instant Forms, with an untagged optional website visit. No ads launched or spend authorized.
+- All 349 tests passed. The local production build passed a Chromium check of ten tagged draft links across five destinations. Checked layouts at 320, 375, 390, 768 and 1440 px, the guardian gate, the four allowed labels in simulated requests, and one explicit Lead per confirmation. Checked booking links, founder sections, reviews links, price and privacy links on all eleven landing pages.
+- The Folsom and El Dorado Hills ads share local_trust. Use distinct ad names and IDs in Meta. Website form labels alone cannot distinguish those two ads. No live paid attribution was tested.
+- Before spending, test the native form through Leads Center, verify access and follow-up, examine the old custom conversion, check permissions and consent, and approve creative and budget. Website measurement evidence follows below.
+
+## Phase 4D — Reviews and attribution in production
+
+- Vercel confirmed production deployment of 6143f04 after the booking flow release at b8a7a4d. The resizable message field is unchanged.
 - Added on-demand Google reviews near the request on all 11 landing pages. Reviewers retain attribution, with a direct Google Maps link when the service is unavailable.
 - Distinguish five website forms, keep general questions out of explicit Meta Leads and disable Pixel autoConfig consistently. Added restricted website campaign labels to Formspree and updated privacy disclosures. See PHASE_4_MARKETING.md.
-- Build and 340 tests passed. Chromium checked keyboard expansion, the fallback link, one reviews request per page and layout at widths 320–1440. Mocked a tagged visit, failed request, retry, confirmation reload and general question with storage blocked. No live submissions, ad changes or analytics tests.
-- At release preparation the Cloud network blocked both the production domain and Formspree. Check end-to-end delivery separately. Provider enforcement, live review content, Pixel receipt, consent and account-side automatic events remain unverified.
+- Build and 340 tests passed. Chromium checked keyboard expansion, the fallback link, one reviews request per page and layout at widths 320–1440. Mocked a tagged visit, failed request, retry, confirmation reload and general question with storage blocked. Automated checks used simulated form and analytics responses.
+- Checked the unmodified scheduler and confirmation scripts from 6143f04 in Chromium with external traffic blocked. The Pixel queue had no Lead on simulated failure, one Schedule Page Lead on confirmed retry despite a double submit, and only PageView events on confirmation and refresh. This verifies the local queue only.
+- Verified live Formspree delivery in Gmail for Homepage / General inquiry and Schedule Page / Tutoring request. The scheduling notification arrived one second after the matching Meta event.
+- The owner’s live Test Events check with ad blockers off on dataset ending 2392 showed an initial PageView, one processed browser Lead and a confirmation PageView. Refreshing the thank-you page produced only a PageView. The owner reviewed Traffic Permissions and reported that the domain confirmation warning cleared, leaving no active Meta diagnostics. Ad attribution, consent settings, provider-side guardian enforcement and live review content remain separate checks.
 
 ## Phase 4D — Booking flow approved for production
 

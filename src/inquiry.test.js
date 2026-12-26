@@ -2,6 +2,7 @@ import { readFileSync } from "fs";
 import { act, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { pages, renderPage } from "../scripts/pages";
 import ParentFlow from "./components/ParentFlow";
 import StudentFlow from "./components/StudentFlow";
 import { business, levels, RATE } from "./business";
@@ -35,6 +36,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   delete window.IntersectionObserver;
+  delete window.websiteCampaign;
   jest.useRealTimers();
 });
 
@@ -380,12 +382,29 @@ test("general questions reach the inbox without inflating tutoring leads", async
   expect(form.querySelector('[type="submit"]').textContent).toBe("Sent");
 });
 
-test("ad labels survive navigation and retry, never enter explicit Meta events and clear on success", async () => {
-  window.history.replaceState(null, "", "/math-tutoring?utm_source=instagram&utm_medium=paid_social&utm_campaign=spring_2027&utm_content=founder&utm_term=ignored&fbclid=ignored");
+const campaignLinks = ["instagram", "facebook"].flatMap(platform => [
+  ["math-tutoring", "confidence"],
+  ["physics-tutoring", "expertise"],
+  ["folsom-tutoring", "local_trust"],
+  ["el-dorado-hills-tutoring", "local_trust"],
+  ["", "founder"],
+].map(([slug, creative]) => [platform, slug, creative]));
+
+test.each(campaignLinks)("%s /%s keeps %s attribution through retry and clears it on success", async (platform, slug, creative) => {
+  const tags = { utm_source: platform, utm_medium: "paid_social", utm_campaign: "spring_2027", utm_content: creative };
+  const params = new URLSearchParams({ ...tags, utm_term: "ignored", fbclid: "ignored" });
+  window.history.replaceState(null, "", `/${slug}?${params}`);
   jest.isolateModules(() => require("../public/campaign"));
-  window.history.replaceState(null, "", "/schedule-session.html?subject=math");
-  jest.isolateModules(() => require("../public/campaign"));
-  const form = openForm("schedule");
+  if (slug) {
+    const html = renderPage(pages.find(page => page.slug === slug), "/bundle.js");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const link = doc.querySelector(".hero a.cta").getAttribute("href");
+    expect(link).toMatch(/^\/schedule-session\.html/);
+    window.history.replaceState(null, "", link);
+    jest.isolateModules(() => require("../public/campaign"));
+  }
+  const form = openForm(slug ? "schedule" : "contact");
+  const source = slug ? "Schedule Page" : "Homepage";
   window.history.replaceState(null, "", "/");
   fillContact(form);
   window.fetch.mockRejectedValueOnce(new Error("offline"))
@@ -393,15 +412,17 @@ test("ad labels survive navigation and retry, never enter explicit Meta events a
   for (let i = 0; i < 2; i++) {
     await act(async () => { form.querySelector('[type="submit"]').click(); });
     const data = window.fetch.mock.calls[i][1].body;
-    expect(data.get("utm_source")).toBe("instagram");
-    expect(data.get("utm_campaign")).toBe("spring_2027");
+    for (const [key, value] of Object.entries(tags)) expect(data.get(key)).toBe(value);
+    expect(data.get("websiteForm")).toBe(source);
     expect(data.has("utm_term")).toBe(false);
     expect(data.has("fbclid")).toBe(false);
-    if (!i) expect(window.websiteCampaign.current()).toBeTruthy();
+    if (!i) {
+      expect(window.websiteCampaign.current()).toEqual(tags);
+      expect(window.fbq).not.toHaveBeenCalled();
+    }
   }
   expect(window.websiteCampaign.current()).toBeNull();
-  expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
-  delete window.websiteCampaign;
+  expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source }]]);
 });
 
 test("blocked analytics cannot turn a confirmed request into a retry", async () => {
