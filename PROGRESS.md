@@ -1,5 +1,13 @@
 # Project progress
 
+## Phase 4D — Reviews and attribution approved for production
+
+- Vercel reported production success for the approved booking flow at b8a7a4d. The owner approved the next release and requested Formspree verification. The resizable message field is unchanged.
+- Added on-demand Google reviews near the request on all 11 landing pages. Reviewers retain attribution, with a direct Google Maps link when the service is unavailable.
+- Distinguish five website forms, keep general questions out of explicit Meta Leads and disable Pixel autoConfig consistently. Added restricted website campaign labels to Formspree and updated privacy disclosures. See PHASE_4_MARKETING.md.
+- Build and 340 tests passed. Chromium checked keyboard expansion, the fallback link, one reviews request per page and layout at widths 320–1440. Mocked a tagged visit, failed request, retry, confirmation reload and general question with storage blocked. No live submissions, ad changes or analytics tests.
+- At release preparation the Cloud network blocked both the production domain and Formspree. Check end-to-end delivery separately. Provider enforcement, live review content, Pixel receipt, consent and account-side automatic events remain unverified.
+
 ## Phase 4D — Booking flow approved for production
 
 - Vercel reported success for the previous business social links release at 1a65481. Checked the homepage footer URLs against the owner’s Facebook Page ID and Instagram handle. Direct access to the live site remains blocked here.

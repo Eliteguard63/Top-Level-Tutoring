@@ -348,7 +348,7 @@ export default function InquiryFlow({ role }) {
                 transition={stepTransition}
                 className="relative w-full"
               >
-                <form action="https://formspree.io/f/xblonwwg" method="POST" onSubmit={handleSubmit}>
+                <form data-inquiry={role} action="https://formspree.io/f/xblonwwg" method="POST" onSubmit={handleSubmit}>
                   <h1 className="text-3xl font-bold mb-6">
                     {guardian ? "Parent or guardian contact information" : "Your contact information"}
                   </h1>

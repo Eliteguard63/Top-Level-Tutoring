@@ -59,3 +59,23 @@ Include a working privacy policy link and a review step. Avoid collecting a chil
 Keep Meta Instant Form submissions separate from website inquiries. Do not trigger an extra website Lead on an optional post-submit visit. Use campaign, ad and form identifiers for native leads and UTMs for website links. Deduplicate follow-ups privately. Keep customer data outside Git.
 
 Track new inquiry, contacted, qualified, scheduled, first paid session and repeat session. Qualified means a reachable family whose subject, format, availability and rate fit. Report spend, unique inquiries, qualified inquiries, paying students and collected revenue by source weekly. Divide spend by each stage count for the corresponding cost. Mark zero denominators unavailable. Compare first paid students by acquisition cohort and allow for follow-up time.
+
+## Phase 4D | Approved website measurement
+
+The first campaign in Kelley's brief uses a native Higher Intent Instant Form. Keep that campaign in Meta and use its own form, campaign and ad identifiers. Use an untagged link to the website after completion. Count a website inquiry only when the visitor separately submits the website form. Deduplicate families privately before reporting unique inquiries.
+
+For later website destination tests, use all four lowercase tags below. Never place customer data in a link.
+
+| Parameter | Accepted values |
+| --- | --- |
+| utm_source | facebook, instagram |
+| utm_medium | paid_social |
+| utm_campaign | spring_2027 |
+| utm_content | confidence, expertise, local_trust, founder |
+
+A matching visit replaces the prior labels in the tab. An incomplete, ambiguous or unsupported UTM set clears them. Untagged internal navigation keeps them for up to 30 minutes from the tagged visit. The first confirmed submission clears them. Storage restrictions, delays or tab changes can leave an inquiry unattributed. The labels describe the tagged link and cannot prove which platform delivered a visitor.
+
+- Formspree receives websiteForm, inquiryType and available campaign labels. The form names are Homepage, Schedule Page, Regional Form, Parent Questionnaire and Student Questionnaire.
+- The website explicitly sends Meta a Lead with the fixed form name only after a tutoring submission is confirmed. A general question still goes to Formspree. Page visits, retries without success and thank-you reloads generate no explicit Lead. Do not count these events as scheduled sessions or payments.
+- Pixel PageViews still run on initial load. Turning off autoConfig does not establish consent or rule out account-side events or URL collection. Review automatic matching, event setup, the old custom conversion and the privacy wording before advertising.
+- For an authorized live test, compare a synthetic inquiry in Formspree with Meta Test Events. Check one Lead after success, zero after reload and zero for a general question. Verify the K–8 rules with the receiving provider. Keep all contact data and provider screenshots out of Git.

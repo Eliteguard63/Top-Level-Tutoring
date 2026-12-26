@@ -1,11 +1,28 @@
 // Shared by the standalone scheduling page and the React forms.
 (() => {
+  // Keep event labels independent of the URL, free text and student selections.
+  const sources = new Map([
+    ["home", "Homepage"],
+    ["parent", "Parent Questionnaire"],
+    ["student", "Student Questionnaire"],
+    ["schedule", "Schedule Page"],
+    ["region", "Regional Form"],
+  ]);
+
   async function submitInquiry(event, payload) {
     event.preventDefault();
     const form = event.currentTarget;
     if (form.getAttribute("aria-busy") === "true" || !form.reportValidity()) return;
 
     const data = payload || new FormData(form);
+    const source = sources.get(form.dataset.inquiry);
+    const general = data.get("level") === "General inquiry";
+    data.set("inquiryType", general ? "General inquiry" : "Tutoring request");
+    if (source) data.set("websiteForm", source);
+    const campaign = window.websiteCampaign?.current();
+    if (campaign) {
+      for (const [name, value] of Object.entries(campaign)) data.set(name, value);
+    }
     if (data.has("community")) {
       const town = data.get("community").trim();
       if (town) data.set("community", town);
@@ -47,7 +64,8 @@
     // Keep the form locked until navigation. Analytics failures must never invite a retry.
     submit.textContent = "Sent";
     try {
-      window.fbq?.("track", "Lead", { source: "Schedule Page" });
+      window.websiteCampaign?.clear();
+      if (source && !general) window.fbq?.("track", "Lead", { source });
     } catch {
       // Tracking may be blocked by the browser.
     }

@@ -109,11 +109,7 @@ function renderPage(page, bundle) {
   const rate = "$" + business.hourlyRate + " per hour";
   const home = read("public/index.html");
   // Retain the same Pixel initialization, with no second PageView on lab mount.
-  const basePixel = home.match(/<script id="meta-pixel">[\s\S]*?<\/script>/)[0];
-  // On the inline inquiry page opt out of automatic event configuration.
-  const pixel = page.inlineInquiry
-    ? basePixel.replace(/fbq\('init', ('\d+')\);/, "fbq('set', 'autoConfig', false, $1);\n    $&")
-    : basePixel;
+  const pixel = home.match(/<script id="meta-pixel">[\s\S]*?<\/script>/)[0];
   const fallback = home.match(/<noscript id="pixel-fallback">[\s\S]*?<\/noscript>/)[0];
   const schema = {
     "@context": "https://schema.org", "@type": "Service", "@id": url + "#service",
@@ -128,7 +124,18 @@ function renderPage(page, bundle) {
   if (page.audience) schema.audience = { "@type": "Audience", audienceType: page.audience };
   const schedule = page.school ? "/schedule-session.html?from=school"
     : subject ? `/schedule-session.html?subject=${subject}` : "/schedule-session.html";
+  const reviews = `<details class="request-reviews">
+    <summary>Read Google reviews</summary>
+    <div class="review-card">
+      <div role="status" aria-atomic="true"></div>
+      <div class="review-actions">
+        <a href="${business.reviewsUrl}" target="_blank" rel="noopener noreferrer">All reviews on Google Maps →</a>
+        <button type="button" hidden>Next review →</button>
+      </div>
+    </div>
+  </details>`;
   const values = {
+    reviews,
     rate, bundle, schedule, founder: business.founder, company: business.name,
     founderEducation: business.founderEducation, email: business.email,
     meetingFAQ: `<details><summary>Can we meet in person or online?</summary>
@@ -170,6 +177,8 @@ function renderPage(page, bundle) {
   <meta name="twitter:image:alt" content="${business.founder} speaking at an education panel">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   ${pixel}
+  <script defer src="/campaign.js"></script>
+  <script defer src="/landing-reviews.js"></script>
   ${page.inlineInquiry ? '<script defer src="/inquiry.js"></script>' : '<script defer src="/subject-page.js"></script>'}
   <script ${page.module ? 'type="module"' : "defer"} src="/${slug}.js"></script>
 </head>
@@ -191,6 +200,7 @@ function renderPage(page, bundle) {
       <p>Tell us your grade level and topic. We’ll follow up to confirm a time.</p>
       <a class="cta" href="${schedule}">Request a Session →</a>
       <span class="rate">${rate} · Opens the scheduling form</span>
+      ${reviews}
     </section>`}
   </main>
   <footer class="directory">

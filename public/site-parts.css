@@ -32,3 +32,21 @@ footer.directory, .site footer.directory {
   .directory-groups h2, .site .directory-groups h2 { font-size:12px; letter-spacing:1px }
 }
 .directory [aria-current="page"] { color:white; font-weight:bold; padding:6px 0 }
+
+/* Expand in place so families can return to the adjacent request button. */
+.request-reviews { font:16px/1.5 Arial,sans-serif; color:#c8d9ec; overflow-wrap:anywhere }
+.last h2 { text-wrap:balance }
+.last .request-reviews { max-width:580px; margin:12px auto 0 }
+.request-reviews summary { cursor:pointer; color:#57f3dc; font-weight:bold; padding:12px 0 }
+.request-reviews .review-card {
+  padding:clamp(16px,3vw,24px); background:#102946; text-align:left;
+  border:1px solid #325374; border-radius:14px; margin-bottom:12px
+}
+.review-card b { display:block; color:#f5fbff }
+.review-card a { color:#57f3dc; text-underline-offset:3px }
+.review-card [role="img"] { color:#ffca66; letter-spacing:2px }
+.review-card blockquote { margin:12px 0; color:#f5fbff; white-space:pre-line; line-height:1.6 }
+.review-credit { font-size:14px }
+.review-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 16px; margin-top:12px; font-size:15px }
+.review-actions a { padding:11px 0 }
+.review-actions button { min-height:44px; font:inherit; color:#f5fbff }

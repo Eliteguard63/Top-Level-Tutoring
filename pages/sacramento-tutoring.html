@@ -99,6 +99,7 @@
     <small>In person &amp; online &nbsp; / &nbsp; {{rate}}</small>
     <h2>Let’s talk about a session.</h2>
     <p>Tell us what you need help with. We’ll follow up to confirm availability, timing and format.</p>
+    {{reviews}}
     <details>
       <summary>Can we meet in my town?</summary>
       <p>You’re welcome to inquire from any community. In-person sessions take place at a mutually agreed location, subject to scheduling and availability.</p>
@@ -117,7 +118,7 @@
     <p>Call <a href="tel:+15306832309">530-683-2309</a> or email <a href="mailto:arie@topleveltutoring.com">arie@topleveltutoring.com</a>. For K–8, a parent or guardian must get in touch.</p>
   </div>
   <template id="schedule-template">
-    <form class="panel" data-schedule method="post" action="{{action}}">
+    <form class="panel" data-schedule data-inquiry="region" method="post" action="{{action}}">
       <small>Session inquiry</small>
       <label for="city">Community (optional)</label>
       <input id="city" name="community" placeholder="Your town" maxlength="65">

@@ -24,6 +24,8 @@ Arie’s major is Biochemistry and Molecular Biology. He approves either subject
 
 - Open the scheduler directly from subject, school and city pages. Keep the regional form on the Sacramento page. Carry forward relevant editable selections, keeping grade level out of URLs.
 - Show the rate, follow-up expectations and Google reviews link near the scheduling form. Keep the short homepage form available from both optional questionnaire introductions and show progress in each flow.
+- Offer on-demand Google reviews by each landing page request with a direct Google Maps fallback. Leave the resizable message field unchanged.
+- Distinguish the five website forms. Send a Lead only for a confirmed tutoring request, excluding general questions. Preserve the fixed campaign labels and privacy rules described in PHASE_4_MARKETING.md. The website release does not launch advertising.
 
 ## Approved design direction
 

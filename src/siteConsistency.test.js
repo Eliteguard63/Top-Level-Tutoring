@@ -57,3 +57,16 @@ test.each(pages)("$slug opens the form directly from the header, introduction an
     expect(doc.querySelector('a[href="#request"]')).toBeNull();
   }
 });
+
+test.each(pages)("$slug offers reviews at the request and uses the shared website measurement settings", page => {
+  const doc = parse(renderPage(page, "/bundle.js"));
+  const reviews = doc.querySelector("#request .request-reviews");
+  expect(reviews.querySelector("a").href).toBe(business.reviewsUrl);
+  expect(reviews.open).toBe(false);
+  expect(doc.querySelector('script[src="/landing-reviews.js"]')).toBeTruthy();
+  expect(doc.querySelector('script[src="/campaign.js"]')).toBeTruthy();
+  const pixel = doc.querySelector("#meta-pixel").textContent;
+  expect(pixel).toContain("fbq('set', 'autoConfig', false");
+  expect(pixel.match(/'PageView'/g)).toHaveLength(1);
+  expect(pixel).not.toContain("'Lead'");
+});

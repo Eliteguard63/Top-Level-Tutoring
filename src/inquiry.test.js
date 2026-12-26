@@ -28,6 +28,7 @@ beforeEach(() => {
   document.body.innerHTML = '<div id="root"></div>';
   root = createRoot(find("#root"));
   localStorage.clear();
+  sessionStorage.clear();
   jest.isolateModules(() => require("../public/inquiry"));
 });
 
@@ -46,6 +47,7 @@ test.each(["index", "schedule-session", "thank-you"])("%s fires one initial Page
   window.dispatchEvent(new Event("DOMContentLoaded"));
   if (page !== "thank-you") expect(doc.querySelector('script[src="/inquiry.js"]')).toBeTruthy();
   if (page === "index") act(() => root.render(<StrictMode><App /></StrictMode>));
+  expect(window.fbq.mock.calls[0]).toEqual(["set", "autoConfig", false, "1485887896012392"]);
   expect(window.fbq.mock.calls.filter(([type]) => type === "track")).toEqual([["track", "PageView"]]);
 });
 
@@ -155,7 +157,13 @@ test.each([
   }
   submit();
   expect(window.fetch).toHaveBeenCalledTimes(4);
-  expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
+  const source = {
+    student: "Student Questionnaire", parent: "Parent Questionnaire", contact: "Homepage", schedule: "Schedule Page",
+  }[path];
+  const data = window.fetch.mock.calls[3][1].body;
+  expect(data.get("websiteForm")).toBe(source);
+  expect(data.get("inquiryType")).toBe("Tutoring request");
+  expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source }]]);
 });
 
 test("homepage keeps credentials in the founder block and uses company language for requests", () => {
@@ -357,4 +365,51 @@ test("quiz reaches 100% on its last answer", () => {
     }
   }
   expect(find("#quiz [role=progressbar]").getAttribute("aria-valuenow")).toBe("100");
+});
+
+test("general questions reach the inbox without inflating tutoring leads", async () => {
+  const form = openForm("contact");
+  selectOption(form.elements.namedItem("level"), "General inquiry");
+  fillContact(form);
+  window.fetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+  await act(async () => { form.querySelector('[type="submit"]').click(); });
+  const data = window.fetch.mock.calls[0][1].body;
+  expect(data.get("inquiryType")).toBe("General inquiry");
+  expect(data.get("websiteForm")).toBe("Homepage");
+  expect(window.fbq).not.toHaveBeenCalled();
+  expect(form.querySelector('[type="submit"]').textContent).toBe("Sent");
+});
+
+test("ad labels survive navigation and retry, never enter explicit Meta events and clear on success", async () => {
+  window.history.replaceState(null, "", "/math-tutoring?utm_source=instagram&utm_medium=paid_social&utm_campaign=spring_2027&utm_content=founder&utm_term=ignored&fbclid=ignored");
+  jest.isolateModules(() => require("../public/campaign"));
+  window.history.replaceState(null, "", "/schedule-session.html?subject=math");
+  jest.isolateModules(() => require("../public/campaign"));
+  const form = openForm("schedule");
+  window.history.replaceState(null, "", "/");
+  fillContact(form);
+  window.fetch.mockRejectedValueOnce(new Error("offline"))
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) });
+  for (let i = 0; i < 2; i++) {
+    await act(async () => { form.querySelector('[type="submit"]').click(); });
+    const data = window.fetch.mock.calls[i][1].body;
+    expect(data.get("utm_source")).toBe("instagram");
+    expect(data.get("utm_campaign")).toBe("spring_2027");
+    expect(data.has("utm_term")).toBe(false);
+    expect(data.has("fbclid")).toBe(false);
+    if (!i) expect(window.websiteCampaign.current()).toBeTruthy();
+  }
+  expect(window.websiteCampaign.current()).toBeNull();
+  expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
+  delete window.websiteCampaign;
+});
+
+test("blocked analytics cannot turn a confirmed request into a retry", async () => {
+  const form = openForm("contact");
+  fillContact(form);
+  window.fbq.mockImplementation(() => { throw Error("blocked"); });
+  window.fetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+  await act(async () => { form.querySelector('[type="submit"]').click(); });
+  expect(form.querySelector('[type="submit"]').textContent).toBe("Sent");
+  expect(form.querySelector('[role="alert"]').textContent).toBe("");
 });

@@ -31,7 +31,7 @@ export default function Request({ showContact }) {
   const open = expanded || showContact;
   return <section className="frame band split" id="request">
     <Pricing />
-    <form id="contact" className="request-form" action="https://formspree.io/f/xblonwwg"
+    <form id="contact" data-inquiry="home" className="request-form" action="https://formspree.io/f/xblonwwg"
       method="POST" onSubmit={window.submitInquiry}>
       <input type="hidden" name="_subject" value={"New message from " + business.name} />
       <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />

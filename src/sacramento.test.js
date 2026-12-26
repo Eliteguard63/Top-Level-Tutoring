@@ -186,7 +186,7 @@ test.each(levels.flatMap(level => business.formats.map(format => [level.label, f
         expect(submit.disabled).toBe(false);
       }
     }
-    expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Schedule Page" }]]);
+    expect(window.fbq.mock.calls).toEqual([["track", "Lead", { source: "Regional Form" }]]);
     expect(submit.disabled).toBe(true);
   }
 );

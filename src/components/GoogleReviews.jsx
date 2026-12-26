@@ -10,8 +10,9 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-// Public reviewsUri from the business's Google Places listing.
-const listing = "https://www.google.com/maps/place//data=!4m4!3m3!1s0x49234d275d676131:0xe98ae127fa1bb9d3!9m1!1b1?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA";
+import company from "../company.json";
+
+const listing = company.reviewsUrl;
 
 export default function GoogleReviews({ data, loading }) {
   const [currentIndex, setCurrentIndex] = useState(0);
