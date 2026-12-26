@@ -10,7 +10,7 @@ const notFound = require("../api/not-found");
 const types = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
   ".txt": "text/plain", ".xml": "application/xml", ".json": "application/json",
-  ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4",
+  ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4",
 };
 
 function preview(directory, reviews) {

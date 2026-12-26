@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react";
-import { MotionConfig } from "framer-motion";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigation, Hero, SubjectExplorer, Founder, Footer } from "./components/Landing";
 import GoogleReviews from "./components/GoogleReviews";
 import useGoogleReviews from "./components/useGoogleReviews";
 import Request from "./components/Request";
 import ReadinessQuiz from "./components/ReadinessQuiz";
-import StudentFlow from "./components/StudentFlow";
-import ParentFlow from "./components/ParentFlow";
+
+const Questionnaire = lazy(() => import("./components/InquiryFlow").catch(() => ({
+  default: () => <main className="frame band" role="alert">
+    <h1>We couldn’t load the questionnaire.</h1>
+    <a className="cta" href="#request">Use the short request form →</a>
+  </main>,
+})));
 
 const currentRoute = () => window.location.hash.slice(1).toLowerCase();
 const page = route => ["student", "parent"].includes(route) ? route : "home";
@@ -48,7 +52,8 @@ export default function App() {
     else if (page(route) !== "home") window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
 
-  return <MotionConfig reducedMotion="user">
-    {route === "student" ? <StudentFlow /> : route === "parent" ? <ParentFlow /> : <Home route={route} />}
-  </MotionConfig>;
+  if (page(route) === "home") return <Home route={route} />;
+  return <Suspense fallback={<main className="frame band" role="status">Loading questionnaire…</main>}>
+    <Questionnaire key={route} role={route} />
+  </Suspense>;
 }

@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const business = require("../src/company.json");
 const footerLinks = require("../src/footerLinks.json");
+const photo = require("../src/founderPhoto.json");
 const region = require("./sacramento");
 const origin = "https://www.topleveltutoring.com";
 const read = file => fs.readFileSync(path.resolve(__dirname, "..", file), "utf8");
@@ -135,6 +136,10 @@ function renderPage(page, bundle) {
     </div>
   </details>`;
   const values = {
+    founderPhoto: `<picture class="founder-photo">
+      <source type="image/webp" srcset="${photo.srcSet}" sizes="${photo.sizes}">
+      <img loading="lazy" decoding="async" alt="${business.founder} speaking at a panel" src="/arie-keuning.jpg" width="3024" height="4032">
+    </picture>`,
     reviews,
     rate, bundle, schedule, founder: business.founder, company: business.name,
     founderEducation: business.founderEducation, email: business.email,

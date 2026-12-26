@@ -70,3 +70,24 @@ test.each(pages)("$slug offers reviews at the request and uses the shared websit
   expect(pixel.match(/'PageView'/g)).toHaveLength(1);
   expect(pixel).not.toContain("'Lead'");
 });
+
+test("founder images share responsive sources with a lazy original JPEG fallback", () => {
+  const photo = require("./founderPhoto.json");
+  for (const page of pages) {
+    const doc = parse(renderPage(page, "/bundle.js"));
+    const source = doc.querySelector('#arie picture source[type="image/webp"]');
+    expect(source.getAttribute("srcset")).toBe(photo.srcSet);
+    expect(source.getAttribute("sizes")).toBe(photo.sizes);
+    const img = doc.querySelector("#arie picture img");
+    expect(img.getAttribute("loading")).toBe("lazy");
+    expect(img.getAttribute("src")).toBe("/arie-keuning.jpg");
+  }
+  const variants = photo.srcSet.split(", ");
+  expect(variants.length).toBeGreaterThanOrEqual(3);
+  for (const variant of variants) {
+    const [file, width] = variant.split(" ");
+    const image = readFileSync("public" + file);
+    expect(image.toString("ascii", 8, 12)).toBe("WEBP");
+    expect(image.length).toBeLessThan(parseInt(width, 10) <= 1152 ? 150000 : 350000);
+  }
+});

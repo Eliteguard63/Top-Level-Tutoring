@@ -1,5 +1,13 @@
 # Project progress
 
+## Phase 4E — First local optimization pass
+
+- Compared with production 73aabd9. Deferred both questionnaires and Framer Motion. Main JS fell from 101.98 to 59.71 kB gzip. Added a short-form fallback for failed downloads. Kept the original photo and CSS crop. All 12 founder sections chose 116,844 bytes instead of 2,149,372 at 390 px and DPR 2. WebP derivatives use ImageMagick 7 with auto-orientation, resize to widths 640, 1152, 1728 and 2240, metadata stripped and quality 84.
+- Added step focus, persistent labels, one availability heading at H1, stronger outlines, taller questionnaire links and underlined inline contacts. Build and 352 tests passed. Chromium checked 18 views at seven widths from 320 to 1440 with no page overflow. At 390 px axe-core 4.10.3 flagged three links before and none after in the tested views. All 13 sitemap URLs returned 200 locally with distinct titles and descriptions and correct canonicals.
+- Checked keyboard transitions, Back, guardian confirmation, questionnaire download failure, the short form, menu Escape and four labs. Active hero and DNA canvases each drew 30 times in a one-second sample. No draws in the offscreen sample or the settled reduced-motion hero. Simulated reviews or fallback only, external services blocked.
+- Five cold loads per version per profile in Chromium 156 on loopback with 80 ms latency, 1.6 Mbps download and no CPU throttling. Median mobile/desktop headline LCP changed from 340/352 to 340/380 ms. No consistent headline speed gain. Median hero canvas insertion changed from 987/974 to 745/761 ms. No layout shift recorded in these runs. Field performance remains unknown.
+- Local review only. Check physical devices, other browsers, screen readers, zoom and captions. After approval and deployment, check production responses, Search Console and field Core Web Vitals. Retain legacy media pending review. Advertising remains on hold.
+
 ## Phase 4D — Advertising readiness reviewed
 
 - Reviewed the December audit and follow-up against the current offer. Use the $50 rate from the first hour. Keep the first parent campaign in Meta Instant Forms, with an untagged optional website visit. No ads launched or spend authorized.

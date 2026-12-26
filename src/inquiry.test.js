@@ -53,20 +53,23 @@ test.each(["index", "schedule-session", "thank-you"])("%s fires one initial Page
   expect(window.fbq.mock.calls.filter(([type]) => type === "track")).toEqual([["track", "PageView"]]);
 });
 
-test("section links do not duplicate PageViews and questionnaire transitions count once", () => {
+test("section links do not duplicate PageViews and questionnaire transitions count once", async () => {
   const scroll = jest.spyOn(window, "scrollTo").mockImplementation(() => {});
   act(() => root.render(<App />));
-  function visit(hash) {
+  async function visit(hash) {
     const oldURL = window.location.href;
     window.history.replaceState(null, "", "/" + hash);
-    act(() => window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL })));
+    await act(async () => { window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL })); });
   }
-  visit("#request");
-  visit("#subjects");
+  await visit("#request");
+  await visit("#subjects");
   expect(window.fbq).not.toHaveBeenCalled();
-  visit("#student");
-  visit("#parent");
-  visit("");
+  await visit("#student");
+  expect(find("h1").textContent).toContain("students");
+  clickStep();
+  await visit("#parent");
+  expect(find("h1").textContent).toContain("parents and guardians");
+  await visit("");
   scroll.mockRestore();
   expect(window.fbq.mock.calls).toEqual(Array(3).fill(["track", "PageView"]));
 });
@@ -170,6 +173,8 @@ test.each([
 
 test("homepage keeps credentials in the founder block and uses company language for requests", () => {
   act(() => root.render(<App />));
+  expect(find("#arie picture source").getAttribute("srcset")).toBe(require("./founderPhoto.json").srcSet);
+  expect(find("#arie picture img").getAttribute("loading")).toBe("lazy");
   expect(find("#arie").textContent).toContain(business.founderEducation);
   expect(find("#request").textContent).toContain("a parent or guardian must");
   expect(find("#request").textContent).not.toContain("Arie");
@@ -433,4 +438,21 @@ test("blocked analytics cannot turn a confirmed request into a retry", async () 
   await act(async () => { form.querySelector('[type="submit"]').click(); });
   expect(form.querySelector('[type="submit"]').textContent).toBe("Sent");
   expect(form.querySelector('[role="alert"]').textContent).toBe("");
+});
+
+test.each(["student", "parent"])("%s questionnaire keeps one focused heading and visible labels through Back", path => {
+  act(() => root.render(path === "student" ? <StudentFlow /> : <ParentFlow />));
+  function checkStep() {
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(document.activeElement).toBe(find("h1"));
+    for (const field of document.querySelectorAll(".flow-panel :is(textarea,select,input:not([type=hidden],[hidden]))")) {
+      expect(field.labels[0]?.textContent.trim()).toBeTruthy();
+    }
+  }
+  checkStep();
+  for (const index of [0, 0, path === "student" ? 0 : 2, 0, 1, 0, 0]) {
+    clickStep(index);
+    checkStep();
+  }
+  expect(find('[name="guardianConfirmed"]').required).toBe(true);
 });

@@ -229,7 +229,7 @@ export default function GoogleReviews({ data, loading }) {
           </a>
         )}
         {data && <div className="rating">
-          <img src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" />
+          <img width="90" height="34" src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" />
           {Number.isFinite(data.rating) && data.rating >= 1 && data.rating <= 5 &&
             <strong>{data.rating} / 5 <span aria-hidden="true" className="text-amber-400">★</span></strong>}
           {Number.isInteger(data.userRatingCount) && data.userRatingCount > 0 &&

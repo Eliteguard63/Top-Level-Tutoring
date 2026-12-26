@@ -60,6 +60,7 @@ button:disabled { opacity:.6; cursor:default }
 .band { padding:78px 0 }
 .paper { background:#f3f7fc; color:#0a1c36 }
 .site .paper p { color:#39516c }
+.paper :focus-visible { outline-color:#061326 }
 .paper .tag,.paper summary { color:#006969 }
 .split { gap:7% }
 .tabs { display:flex; gap:10px; flex-wrap:wrap; margin:34px 0 0 }
@@ -90,15 +91,15 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 #video iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px }
 .links { flex-wrap:wrap; justify-content:flex-start; gap:10px 20px }
 #request .links { font-size:15px; color:var(--mint); font-weight:700 }
-#request .links a { display:inline-flex; align-items:center; min-height:32px }
-#contact small a { text-decoration:underline; text-underline-offset:3px }
+#request .links a { display:inline-flex; align-items:center; min-height:44px }
+.request-form small a,.site main p a,.legal a { text-decoration:underline; text-underline-offset:3px }
 #request .areas { display:inline-block; padding:3px 0; font-size:15px; color:var(--mint); font-weight:bold }
 #request .areas:hover { text-decoration:underline }
 .request-form,.flow-panel { padding:28px; background:#102a47; border-radius:12px; min-width:0 }
 .request-form label,.flow-panel label { display:block; margin:10px 0 }
 .site :is(select,input:not([type=checkbox]),textarea) {
   display:block; width:100%; margin-top:5px; padding:12px; background:#061326; color:white;
-  border:1px solid #517190; border-radius:6px; font:16px/1.4 Arial,sans-serif;
+  border:1px solid #7294b5; border-radius:6px; font:16px/1.4 Arial,sans-serif;
 }
 .site input[type=checkbox] { width:18px; height:18px; vertical-align:middle; accent-color:var(--mint) }
 .request-form button { margin:15px 0 }
@@ -111,7 +112,7 @@ summary:hover,.paper a:hover,.request-form a:hover { text-decoration:underline }
 #quiz .links { margin-top:24px }
 #quiz [role=progressbar] { height:6px; background:#30537a }
 #quiz [role=progressbar] div { background:var(--mint); height:100% }
-.answer { text-align:left; width:100%; padding:12px; border-radius:8px; border:1px solid #517190; margin-top:8px }
+.answer { text-align:left; width:100%; padding:12px; border-radius:8px; border:1px solid #7294b5; margin-top:8px }
 .site .flow-panel h1,.site .flow-panel h2 { font-size:clamp(26px,3vw,36px); letter-spacing:-.035em }
 .flow-panel .cta { white-space:normal; width:100% }
 .flow-panel .back { padding:10px 0; font-size:16px; color:var(--mint) }

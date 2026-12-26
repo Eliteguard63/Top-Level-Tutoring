@@ -2,7 +2,7 @@ import { business, levels, localArea, RATE } from "../business";
 import TutoringFormat from "./TutoringFormat";
 import React, { useState } from "react";
 import useFlowSteps from "./useFlowSteps";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 
 /* ---------------------------
    Motion / style utilities
@@ -14,7 +14,21 @@ const stepVariants = {
 };
 const stepTransition = { type: "tween", duration: 0.28, ease: "easeInOut" };
 
+// AnimatePresence mounts the next heading after the outgoing step exits.
+function focusStep(heading) {
+  if (!heading) return;
+  heading.focus({ preventScroll: true });
+  const { top, bottom } = heading.getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) {
+    heading.closest(".flow-panel").scrollIntoView?.({ block: "start", behavior: "instant" });
+  }
+}
+
 export default function InquiryFlow({ role }) {
+  return <MotionConfig reducedMotion="user"><Steps role={role} /></MotionConfig>;
+}
+
+function Steps({ role }) {
   const parent = role === "parent";
   const [level, setLevel] = useState(null);
   const [goal, setGoal] = useState("");
@@ -121,7 +135,7 @@ export default function InquiryFlow({ role }) {
                 transition={stepTransition}
                 className="relative w-full"
               >
-                <h1 className="text-3xl font-bold mb-4">
+                <h1 tabIndex={-1} ref={focusStep} className="text-3xl font-bold mb-4">
                   {parent ? "Welcome, parents and guardians!" : "Welcome, students!"}
                 </h1>
                 <p className="text-base mb-8">
@@ -154,7 +168,7 @@ export default function InquiryFlow({ role }) {
                 transition={stepTransition}
                 className="relative w-full"
               >
-                <h1 className="text-3xl font-bold mb-8">
+                <h1 tabIndex={-1} ref={focusStep} className="text-3xl font-bold mb-8">
                   {parent ? "What level is your student in?" : "What level are you in?"}
                 </h1>
 
@@ -196,7 +210,7 @@ export default function InquiryFlow({ role }) {
                 )}
                 {step === "options" ? (
                   <>
-                    <h1 className="text-3xl font-bold mb-4">
+                    <h1 tabIndex={-1} ref={focusStep} className="text-3xl font-bold mb-4">
                       {parent ? "What would help your student most?" : "What would you like help with?"}
                     </h1>
                     <p className="mb-6">{level.subjects.join(" · ")}</p>
@@ -212,10 +226,11 @@ export default function InquiryFlow({ role }) {
                   </>
                 ) : (
                   <>
-                    <h1 className="text-3xl font-bold mb-6">{level[goal]}</h1>
+                    <h1 tabIndex={-1} ref={focusStep} className="text-3xl font-bold mb-6">{level[goal]}</h1>
                     {goal === "study" ? (
                       <>
-                        <textarea aria-label="Subjects to practice" value={studySubjects}
+                        <label htmlFor="subjects-to-practice">Subjects to practice</label>
+                        <textarea id="subjects-to-practice" value={studySubjects}
                           onChange={e => setStudySubjects(e.target.value)}
                           placeholder={level.example}
                           className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg mb-6 resize-none" />
@@ -251,10 +266,12 @@ export default function InquiryFlow({ role }) {
                     ) : (
                       <>
                         <p>{level.example}</p>
-                        <input type="text" aria-label="Subject" value={subject}
+                        <label htmlFor="practice-subject">Subject</label>
+                        <input type="text" id="practice-subject" value={subject}
                           onChange={e => setSubject(e.target.value)} placeholder="Subject"
                           className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg mb-4" />
-                        <textarea aria-label="Topic details (optional)" value={topicDetails}
+                        <label htmlFor="topic-details">Topic details (optional)</label>
+                        <textarea id="topic-details" value={topicDetails}
                           onChange={e => setTopicDetails(e.target.value)} rows={3} placeholder={level.detail}
                           className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg mb-6 resize-none" />
                       </>
@@ -283,37 +300,39 @@ export default function InquiryFlow({ role }) {
                 transition={stepTransition}
                 className="relative w-full"
               >
-                <h1 className="text-3xl font-bold mb-6">
+                <h1 tabIndex={-1} ref={focusStep} className="text-3xl font-bold mb-6">
                   Which days work best for tutoring?
                 </h1>
 
+                <label htmlFor="days">Preferred days</label>
                 <textarea
-                  aria-label="Preferred days" value={days}
+                  id="days" value={days}
                   onChange={(e) => setDays(e.target.value)}
                   placeholder="e.g., Mon and Wed"
                   className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg mb-6 resize-none"
                 />
 
-                <h1 className="text-2xl font-bold mb-4">
+                <h2 className="text-2xl font-bold mb-4">
                   Which times of the day do you prefer?
-                </h1>
+                </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-[1fr_120px] gap-4 mb-6">
-                  <input
-                    type="text"
-                    aria-label="Preferred time" value={time}
-                    onChange={(e) => setTime(e.target.value)}
-                    placeholder="e.g., 4:00"
-                    className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg"
-                  />
-                  <select
-                    aria-label="AM or PM" value={ampm}
-                    onChange={(e) => setAmPm(e.target.value)}
-                    className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg"
-                  >
-                    <option value="AM">AM</option>
-                    <option value="PM">PM</option>
-                  </select>
+                  <label>Preferred time
+                    <input type="text" value={time}
+                      onChange={(e) => setTime(e.target.value)}
+                      placeholder="e.g., 4:00"
+                      className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg"
+                    />
+                  </label>
+                  <label>AM or PM
+                    <select value={ampm}
+                      onChange={(e) => setAmPm(e.target.value)}
+                      className="w-full border border-gray-300 px-4 py-3 rounded-lg text-lg"
+                    >
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </label>
                 </div>
 
                 <motion.button
@@ -349,7 +368,7 @@ export default function InquiryFlow({ role }) {
                 className="relative w-full"
               >
                 <form data-inquiry={role} action="https://formspree.io/f/xblonwwg" method="POST" onSubmit={handleSubmit}>
-                  <h1 className="text-3xl font-bold mb-6">
+                  <h1 tabIndex={-1} ref={focusStep} className="text-3xl font-bold mb-6">
                     {guardian ? "Parent or guardian contact information" : "Your contact information"}
                   </h1>
                   {level.guardian && (
@@ -414,7 +433,7 @@ export default function InquiryFlow({ role }) {
           <h2>{RATE}</h2>
           <p>Meet in person in {localArea}, or online via Zoom with interactive whiteboards.</p>
           <p>Work one-on-one with us to practice challenging problems and build study habits that last.</p>
-          <img src="/Pic2.jpg" alt="Tutoring session" />
+          <img width="1920" height="1080" loading="lazy" src="/Pic2.jpg" alt="Tutoring session" />
         </aside>
       </main>
       <footer className="frame">© {new Date().getFullYear()} {business.name}<a href="/privacy-policy.html">Privacy policy</a></footer>
