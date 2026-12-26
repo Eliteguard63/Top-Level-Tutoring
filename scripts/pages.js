@@ -98,9 +98,18 @@ const pages = [{
   service: "Math and science tutoring in Folsom",
   areaServed: ["Folsom, California"],
   navigation: { lab: "Dam lab", courses: "By grade", arie: "Our founder", faq: "FAQ" },
-  extraStyle: "folsom",
+  extraStyle: "city",
   city: "Folsom",
-  requestCopy: "Tell us your grade level and topic. We’ll follow up to confirm a time.",
+}, {
+  slug: "el-dorado-hills-tutoring",
+  link: "El Dorado Hills tutoring",
+  title: "Math & Science Tutoring in El Dorado Hills, CA",
+  description: "Try a foothill slope experiment and get one-on-one math and science tutoring in El Dorado Hills or online. Explore support from elementary school through college.",
+  service: "Math and science tutoring in El Dorado Hills",
+  areaServed: ["El Dorado Hills, California"],
+  navigation: { lab: "Slope lab", courses: "By grade", arie: "Our founder", faq: "FAQ" },
+  extraStyle: "city",
+  city: "El Dorado Hills",
 }];
 
 function renderPage(page, bundle) {
@@ -129,7 +138,8 @@ function renderPage(page, bundle) {
   if (page.audience) schema.audience = { "@type": "Audience", audienceType: page.audience };
   const schedule = "/schedule-session.html?from=school";
   const values = { rate, bundle, schedule, founder: business.founder, company: business.name, ...page.fields?.(read) };
-  const content = read("pages/" + slug + ".html").replace(/{{(\w+)}}/g, (_, key) => {
+  const template = read("pages/" + slug + ".html");
+  const content = (page.city ? template.replace("{{cityFounder}}", read("pages/city-founder.html")) : template).replace(/{{(\w+)}}/g, (_, key) => {
     if (!values[key]) throw Error("Missing page field " + key);
     return values[key];
   });
@@ -180,7 +190,7 @@ function renderPage(page, bundle) {
     ${page.inlineInquiry || page.school ? "" : `<section class="last" id="request">
       <small>One-on-one ${page.city || subject} tutoring</small>
       <h2>What are you working on?</h2>
-      <p>${page.requestCopy || "Tell Arie your grade level and topic. He’ll follow up to confirm a time."}</p>
+      <p>${page.city ? "Tell us your grade level and topic. We’ll follow up to confirm a time." : "Tell Arie your grade level and topic. He’ll follow up to confirm a time."}</p>
       <a class="cta" href="/schedule-session.html${subject ? "?subject=" + subject : ""}">Request a Session ${page.city ? "→" : "↗"}</a>
       <span class="rate">${rate} · Opens the scheduling form</span>
     </section>`}

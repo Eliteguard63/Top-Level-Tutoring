@@ -163,6 +163,7 @@ export function Footer() {
       {levels.filter(level => level.page).map(level => <a key={level.page} href={level.page}>{level.label}</a>)}
       <a href="/sacramento-tutoring">Service areas</a>
       <a href="/folsom-tutoring">Folsom tutoring</a>
+      <a href="/el-dorado-hills-tutoring">El Dorado Hills tutoring</a>
       <a href={`tel:${business.phone}`}>530-683-2309</a>
       <a href={`mailto:${business.email}`}>{business.email}</a>
     </div>

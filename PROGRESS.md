@@ -146,3 +146,9 @@ The owner approved both Phase 3A and 3B. Local tag `phase-3a-approved` preserves
 - Added /folsom-tutoring with a schematic Folsom Dam pressure sensor, four grade exercises, founder introduction, FAQ and shared scheduler. Added homepage and reciprocal landing links, service metadata, aliases and sitemap entry.
 - Production build and 280 tests passed. Checked Chromium at 320, 390, 768, 861, 1024 and 1440 px, keyboard sensor input, exercise answers and the scheduler link. No live submission or deployment.
 - Owner approved the school coverage, founder section and company voice. Deployment awaits separate approval.
+
+## El Dorado Hills tutoring — Local review
+
+- Preserved approved Folsom at 7690360. Added /el-dorado-hills-tutoring with an illustrative foothill slope lab, four practice questions, local school examples, FAQ, metadata and sitemap. Both cities share the founder section, company voice and links to all other landing pages.
+- Production build and 287 tests passed across 18 suites. Chromium checked both pages at nine widths from 320 to 1920 px, all 51 slope settings, correct and incorrect answers, scheduling links and no-script solutions. Checked switching between cities in the downloadable preview.
+- Awaiting owner approval before any push or deployment. No live inquiries sent. Verify production URLs and indexing after release.

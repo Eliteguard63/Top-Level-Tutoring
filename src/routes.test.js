@@ -53,7 +53,7 @@ test("the final rewrite handles unknown pages without taking over root, API or s
   expect(fallback.destination).toBe("/api/not-found");
   const matches = new RegExp("^" + fallback.source + "$");
   for (const url of ["/", "/api/google-reviews", "/static/js/main.js"]) expect(url).not.toMatch(matches);
-  for (const url of ["/folsom-tutoring/missing", "/el-dorado-hills-tutoring", "/missing/file.html"]) {
+  for (const url of ["/folsom-tutoring/missing", "/el-dorado-hills-tutoring/missing", "/missing/file.html"]) {
     expect(url).toMatch(matches);
   }
 });
@@ -72,6 +72,7 @@ test.each([
   ["/physics-tutoring", "text/html", "What keeps"],
   ["/physics-tutoring?utm_source=test", "text/html", "Same throw."],
   ["/folsom-tutoring", "text/html", "Folsom Dam"],
+  ["/el-dorado-hills-tutoring", "text/html", "Oak Ridge High School"],
   ["/orbit.js", "text/javascript", "circularSpeed"],
   ["/schedule-session.html", "text/html", "Request a Tutoring Session"],
   ["/privacy-policy.html", "text/html", "Privacy Policy"],
@@ -97,7 +98,7 @@ test.each(pages)("landing page aliases for $slug are permanent", async ({ slug }
   }
 });
 
-test.each(["/missing", "/math-tutoring/missing", "/sacramento-tutoring/missing", "/biology-tutoring/missing", "/folsom-tutoring/missing", "/a/b.html", "/static/js/gone.js"])(
+test.each(["/missing", "/math-tutoring/missing", "/sacramento-tutoring/missing", "/biology-tutoring/missing", "/folsom-tutoring/missing", "/el-dorado-hills-tutoring/missing", "/a/b.html", "/static/js/gone.js"])(
   "missing %s returns a branded HTTP 404", async path => {
     const { status, headers, body } = await get(path);
     expect(status).toBe(404);

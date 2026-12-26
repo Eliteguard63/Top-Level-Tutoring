@@ -1,0 +1,159 @@
+<section class="split hero">
+  <div>
+    <small>One-on-one tutoring &nbsp; / &nbsp; California</small>
+    <h1 class="hills-title">Math &amp; science<br>in <b>El Dorado Hills.</b></h1>
+    <p class="lead">How steep is the climb to the next ridge? Try the slope lab, then explore the math and science behind the foothills with us in El Dorado Hills or online.</p>
+    <a class="cta" href="#request">Request a Session →</a>
+    <span class="rate">{{rate}} · Elementary through college</span>
+  </div>
+  <div class="visual" id="lab">
+    <small>Sierra foothills &nbsp; / &nbsp; Trail slope</small>
+    <svg viewBox="0 0 600 338" role="img" aria-label="Side view of a straight trail. A flag marks the top of the climb. The horizontal distance stays at 100 meters as you change the elevation gain.">
+      <defs>
+        <linearGradient id="dusk" x2="0" y2="1">
+          <stop stop-color="#243767"/><stop offset=".35" stop-color="#d17883"/>
+          <stop offset=".63" stop-color="#ffbc71"/><stop offset="1" stop-color="#ffe8ae"/>
+        </linearGradient>
+        <linearGradient id="hill" x2=".3" y2="1">
+          <stop stop-color="#19767a"/><stop offset="1" stop-color="#071b36"/>
+        </linearGradient>
+        <pattern id="grid" width="40" height="40" x="16" y="36" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" stroke="#a2f9ef" stroke-opacity=".22" fill="none"/>
+        </pattern>
+        <g id="oak" fill="#102e42">
+          <path d="M-5 0l3-28-18-14 4-2 15 10 2-18 4 1-1 20 21-16 2 4-23 21L6 0Z"/>
+          <path d="M-17-40c-26 6-32-18-12-21 0-13 16-18 23-14 7-15 30-10 31 4 21-5 27 18 14 23-4 12-21 11-28 6-11 7-20 7-28 2Z"/>
+        </g>
+      </defs>
+      <path fill="url(#dusk)" d="M0 0H600V285H0Z"/>
+      <circle cx="160" cy="115" r="72" fill="#ffce91" opacity=".18"/>
+      <circle cx="160" cy="115" r="43" fill="#ffe6ac"/>
+      <path fill="#925f79" d="M0 122l63-30 91 67 64-42 31 8 63-42 30 12 33-16 38 24 109-43 78 39v193H0Z"/>
+      <path fill="#524f72" d="M0 108q64 11 119 48l30-6 61 25 84-58 37 9 34-12 50 16 99-40 86 29v166H0Z"/>
+      <path fill="#284963" d="M0 152q63-22 187 47 91-48 170-45 79 0 243-62v188H0Z"/>
+      <path fill="#34a0ad" d="M0 181l309 18-113 12 59 17L0 254Z"/>
+      <path fill="none" stroke="#ffd9a4" stroke-width="3" d="M113 192h82m-62 7h42m-17 8h38"/>
+      <path fill="#102e42" d="M0 187q128 72 209 34t174-27l217-65v209H0Z"/>
+      <use href="#oak" transform="translate(40 219) scale(1.2)"/>
+      <use href="#oak" transform="translate(106 238) scale(.55)"/>
+      <path id="ground" fill="url(#hill)" d="M0 276H56L456 156H600V338H0Z"/>
+      <path id="mesh" fill="url(#grid)" d="M56 276L456 156V276Z"/>
+      <path id="riseLine" stroke="#ffda8f" stroke-width="3" stroke-dasharray="7 5" d="M456 276V156"/>
+      <path stroke="#a3d9ed" stroke-width="2" stroke-dasharray="8 6" d="M56 276H456"/>
+      <path id="trail" d="M56 276L456 156" stroke="#57f3dc" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="56" cy="276" r="8" stroke="#57f3dc" stroke-width="4" fill="#071b36"/>
+      <g id="summit" transform="translate(456 156)">
+        <path stroke="#fff4d6" stroke-width="4" d="M0 0V-54"/>
+        <path fill="#ffba54" d="M2-54l50 12-50 14Z"/>
+        <circle r="8" stroke="#ffda8f" stroke-width="4" fill="#071b36"/>
+      </g>
+      <g font-family="monospace" font-size="23" text-anchor="middle">
+        <text x="256" y="315" fill="#d4f0ff">100 m</text>
+        <g id="heightLabel" transform="translate(522 216)">
+          <rect x="-50" y="-19" width="100" height="38" rx="9" fill="#061326"/>
+          <text id="heightText" y="8" fill="#ffda8f">30 m</text>
+        </g>
+      </g>
+    </svg>
+    <label for="rise">Elevation gain <b id="riseValue">30 m</b></label>
+    <input type="range" min="0" max="50" value="30" id="rise" disabled>
+    <output for="rise" class="slope-results">
+      <span>Grade <b id="grade">30%</b></span>
+      <span>Angle <b id="angle">16.7°</b></span>
+    </output>
+    <details><summary>Why isn’t a 30% grade a 30° angle?</summary>
+      <p>A 30% grade means you climb 30 meters for every 100 meters you move horizontally. The angle measures the tilt of the trail above level ground. To get it, take the inverse tangent of 30 ÷ 100 in degrees.</p>
+      <p>Try doubling the climb from 20 to 40 meters. The grade doubles. Does the angle? This straight trail is an illustration, with the same scale in both directions. It doesn’t represent a specific local route.</p>
+    </details>
+  </div>
+</section>
+<section class="band" id="courses">
+  <small>Try a problem by grade</small>
+  <h2>How would you measure the climb?</h2>
+  <div id="levels" role="group" aria-label="Grade level" hidden>
+    <button aria-controls="elementary">Elementary</button>
+    <button aria-controls="middle-school">Middle school</button>
+    <button aria-controls="high-school">High school</button>
+    <button aria-controls="college">College</button>
+  </div>
+  <div class="sample split" id="elementary">
+    <div>
+      <h3>Find the change in height</h3>
+      <p>A trail starts at 120 meters above sea level and ends at 150 meters.</p>
+      <a href="/elementary-tutoring">Elementary tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-0">
+      <small>Elementary</small>
+      <p id="question-0">How many meters did you climb?</p>
+      <button data-correct>30 m</button><button>270 m</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>Subtract the starting height from the ending height.</span>
+      <p data-solution>150 − 120 = 30 meters. Try that climb in the slope lab.</p>
+    </div>
+  </div>
+  <div class="sample split" id="middle-school">
+    <div>
+      <h3>Compare two trails</h3>
+      <p>Trail A climbs 20 meters over 100 horizontal meters. Trail B climbs 30 meters over 200 horizontal meters.</p>
+      <a href="/middle-school-tutoring">Middle school tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-1">
+      <small>Middle school</small>
+      <p id="question-1">Which trail has the steeper average grade?</p>
+      <button>Trail B</button><button data-correct>Trail A</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>Compare the climbs over the same horizontal distance.</span>
+      <p data-solution>Trail A has a 20% grade. Trail B climbs just 15 meters per 100 horizontal meters, a 15% grade.</p>
+    </div>
+  </div>
+  <div class="sample split" id="high-school">
+    <div>
+      <h3>Find the trail length</h3>
+      <p>A straight trail rises 30 meters over a horizontal distance of 100 meters. Sketch a right triangle.</p>
+      <a href="/high-school-tutoring">High school tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-2">
+      <small>High school</small>
+      <p id="question-2">How far do you walk along the trail, to the nearest meter?</p>
+      <button data-correct>104 m</button><button>130 m</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>The trail is the hypotenuse. Square the two legs, add them and take the square root.</span>
+      <p data-solution>√(100² + 30²) is about 104.4 meters.</p>
+    </div>
+  </div>
+  <div class="sample split" id="college">
+    <div>
+      <h3>Energy on the ascent</h3>
+      <p>A cyclist and bike have a combined mass of 80 kg. They climb 30 vertical meters. Use g = 9.81 m/s².</p>
+      <a href="/college-tutoring">College tutoring →</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="question-3">
+      <small>College</small>
+      <p id="question-3">How much gravitational potential energy do they gain?</p>
+      <button>78.5 kJ</button><button data-correct>23.5 kJ</button>
+      <p role="status">Choose an answer.</p>
+      <span hidden data-hint>Multiply mass by gravity and vertical height, then divide by 1,000 to convert joules to kilojoules.</span>
+      <p data-solution>80 × 9.81 × 30 = 23,544 joules, or about 23.5 kJ. The vertical gain determines the change in gravitational potential energy.</p>
+    </div>
+  </div>
+</section>
+<section class="band split" aria-labelledby="schools">
+  <div>
+    <small>Local schools</small>
+    <h2 id="schools">Tutoring for El Dorado Hills students</h2>
+  </div>
+  <div>
+    <p>At Oak Ridge High School or another local high school? Our <a href="/high-school-tutoring">high school sessions</a> can help you connect algebra to physics, practice chemistry calculations or prepare for a biology exam.</p>
+    <p>We also welcome <a href="/elementary-tutoring">elementary</a> and <a href="/middle-school-tutoring">middle school</a> students from Buckeye Union School District and Rescue Union School District, as well as families from other districts, private schools and homeschool programs.</p>
+  </div>
+</section>
+{{cityFounder}}
+<section id="faq" class="faq">
+  <small>For El Dorado Hills families and students</small>
+  <h2>Planning your first session</h2>
+  <details><summary>Where can we meet in El Dorado Hills?</summary><p>Select in-person tutoring and mention El Dorado Hills in your request. We’ll check availability and agree on a time and place with you. If another community is more convenient, explore <a href="/folsom-tutoring">Folsom</a> or our <a href="/sacramento-tutoring">Greater Sacramento service area</a>.</p></details>
+  <details><summary>Can we practice graphs and diagrams online?</summary><p>Yes. On Zoom, we can sketch a hillside on a shared whiteboard, label the rise and run together, then turn your drawing into an equation.</p></details>
+  <details><summary>What if we’re unsure where to start?</summary><p>Tell us the course and what you want to improve. If graphing feels difficult, for example, we can start by checking how you read the axes and plot points before moving on to slope.</p></details>
+  <details><summary>What does tutoring cost?</summary><p>One-on-one tutoring is {{rate}} from your first session, whether you meet with us in El Dorado Hills or online.</p></details>
+  <details><summary>Who should request a session?</summary><p>For grades K–8, a parent or guardian must submit the request with their own contact details. We’ll follow up to confirm availability before your session is booked.</p></details>
+</section>
